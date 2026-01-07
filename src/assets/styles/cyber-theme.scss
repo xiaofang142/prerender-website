@@ -1,0 +1,63 @@
+// 赛博科技风主题变量
+:root {
+  --cyber-primary: #00ff88;
+  --cyber-secondary: #0099ff;
+  --cyber-accent: #ff0066;
+  --cyber-bg-dark: #1a1a2e;
+  --cyber-bg-darker: #121220;
+  --cyber-bg-light: #2a2a4a;
+  --cyber-text-primary: #ffffff;
+  --cyber-text-secondary: #d0d0d0;
+  --cyber-glow: 0 0 10px var(--cyber-primary);
+  --cyber-border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+// 全局样式
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, var(--cyber-bg-dark) 0%, var(--cyber-bg-darker) 100%);
+  color: var(--cyber-text-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+// 赛博科技风通用类
+.cyber-glow {
+  text-shadow: var(--cyber-glow);
+}
+
+.cyber-border {
+  border: var(--cyber-border);
+  box-shadow: var(--cyber-glow);
+}
+
+.cyber-card {
+  background: rgba(26, 26, 46, 0.8);
+  backdrop-filter: blur(10px);
+  border: var(--cyber-border);
+  border-radius: 8px;
+  padding: 2rem;
+  margin: 1rem 0;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 0 20px var(--cyber-primary);
+    transform: translateY(-2px);
+  }
+}
+
+// 动画效果
+@keyframes cyberPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.cyber-pulse {
+  animation: cyberPulse 2s infinite;
+}
