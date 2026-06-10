@@ -364,11 +364,11 @@ watch(article, (newArticle: typeof article.value) => {
   gap: 10px;
   margin-bottom: 30px;
   font-size: 14px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
 }
 
 .breadcrumb a {
-  color: var(--cyber-primary);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -377,7 +377,7 @@ watch(article, (newArticle: typeof article.value) => {
 }
 
 .breadcrumb .current {
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
 }
 
 .page-title {
@@ -388,7 +388,7 @@ watch(article, (newArticle: typeof article.value) => {
 
 .page-subtitle {
   font-size: 1.2rem;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   margin-bottom: 20px;
 }
 
@@ -404,7 +404,7 @@ watch(article, (newArticle: typeof article.value) => {
   border: 1px solid rgba(0, 255, 136, 0.3);
   border-radius: 20px;
   font-size: 14px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
 }
 
 .article-content-section {
@@ -428,26 +428,26 @@ watch(article, (newArticle: typeof article.value) => {
 .article-body {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
 }
 
 .article-body h2 {
   font-size: 1.8rem;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
   margin: 30px 0 20px;
   padding-bottom: 10px;
-  border-bottom: 2px solid var(--cyber-primary);
+  border-bottom: 2px solid var(--accent);
 }
 
 .article-body h3 {
   font-size: 1.4rem;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
   margin: 25px 0 15px;
 }
 
 .article-body h4 {
   font-size: 1.2rem;
-  color: var(--cyber-primary);
+  color: var(--accent);
   margin: 20px 0 10px;
 }
 
@@ -466,7 +466,7 @@ watch(article, (newArticle: typeof article.value) => {
 }
 
 .article-body strong {
-  color: var(--cyber-primary);
+  color: var(--accent);
 }
 
 .article-sidebar {
@@ -477,7 +477,7 @@ watch(article, (newArticle: typeof article.value) => {
 
 .sidebar-title {
   font-size: 1.2rem;
-  color: var(--cyber-primary);
+  color: var(--accent);
   margin-bottom: 20px;
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(0, 255, 136, 0.3);
@@ -495,7 +495,7 @@ watch(article, (newArticle: typeof article.value) => {
   background: rgba(26, 26, 46, 0.5);
   border: 1px solid rgba(0, 255, 136, 0.2);
   border-radius: 8px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   text-decoration: none;
   transition: all 0.3s ease;
   font-size: 14px;
@@ -503,8 +503,8 @@ watch(article, (newArticle: typeof article.value) => {
 
 .related-item:hover {
   background: rgba(0, 255, 136, 0.1);
-  border-color: var(--cyber-primary);
-  color: var(--cyber-primary);
+  border-color: var(--accent);
+  color: var(--accent);
   transform: translateX(5px);
 }
 
@@ -516,14 +516,14 @@ watch(article, (newArticle: typeof article.value) => {
 .cta-title {
   font-size: 2rem;
   margin-bottom: 20px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
   text-align: center;
 }
 
 .cta-description {
   font-size: 1.1rem;
   margin-bottom: 30px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   text-align: center;
   max-width: 600px;
   margin-left: auto;

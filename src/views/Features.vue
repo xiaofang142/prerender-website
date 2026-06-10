@@ -269,7 +269,7 @@ const otherFeatures = ref([
 
 .page-subtitle {
   font-size: 1.2rem;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   max-width: 600px;
   margin: 0 auto;
 }
@@ -282,7 +282,7 @@ const otherFeatures = ref([
 .intro-text {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   margin-bottom: 20px;
 }
 
@@ -322,7 +322,7 @@ const otherFeatures = ref([
 
 .feature-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 25px var(--cyber-primary);
+  box-shadow: 0 0 25px var(--accent);
 }
 
 .feature-header {
@@ -336,7 +336,7 @@ const otherFeatures = ref([
 
 .feature-icon {
   font-size: 2.5rem;
-  color: var(--cyber-primary);
+  color: var(--accent);
   width: 60px;
   height: 60px;
   display: flex;
@@ -349,13 +349,13 @@ const otherFeatures = ref([
 .feature-title {
   font-size: 1.4rem;
   margin: 0;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .feature-description {
   font-size: 1.1rem;
   line-height: 1.6;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   margin-bottom: 25px;
 }
 
@@ -371,24 +371,24 @@ const otherFeatures = ref([
   gap: 10px;
   margin-bottom: 15px;
   padding-left: 10px;
-  border-left: 3px solid var(--cyber-primary);
+  border-left: 3px solid var(--accent);
   transition: all 0.3s ease;
 }
 
 .feature-detail-item:hover {
-  border-left-color: var(--cyber-accent);
+  border-left-color: var(--accent-red);
   padding-left: 15px;
   transform: translateX(5px);
 }
 
 .detail-bullet {
-  color: var(--cyber-primary);
+  color: var(--accent);
   font-weight: bold;
   margin-top: 5px;
 }
 
 .detail-text {
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 
@@ -400,14 +400,14 @@ const otherFeatures = ref([
 .cta-title {
   font-size: 2rem;
   margin-bottom: 20px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
   text-align: center;
 }
 
 .cta-description {
   font-size: 1.1rem;
   margin-bottom: 30px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   text-align: center;
   line-height: 1.6;
   max-width: 800px;

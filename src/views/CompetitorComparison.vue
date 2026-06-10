@@ -292,7 +292,7 @@ const scenarios = ref([
 
 .page-subtitle {
   font-size: 1.2rem;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   max-width: 600px;
   margin: 0 auto;
 }
@@ -305,7 +305,7 @@ const scenarios = ref([
 .intro-text {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
 }
 
 /* Comparison Table */
@@ -341,7 +341,7 @@ const scenarios = ref([
 .comparison-table th {
   background: rgba(0, 255, 136, 0.1);
   font-weight: bold;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -350,7 +350,7 @@ const scenarios = ref([
 .feature-header {
   min-width: 200px;
   background: rgba(255, 0, 102, 0.1) !important;
-  color: var(--cyber-accent) !important;
+  color: var(--accent-red) !important;
   font-weight: bold;
 }
 
@@ -359,7 +359,7 @@ const scenarios = ref([
 }
 
 .product-header.prerender-shield {
-  color: var(--cyber-primary);
+  color: var(--accent);
   font-weight: bold;
 }
 
@@ -372,7 +372,7 @@ const scenarios = ref([
 }
 
 .product-cell.prerender-shield {
-  color: var(--cyber-primary);
+  color: var(--accent);
   font-weight: bold;
 }
 
@@ -396,23 +396,23 @@ const scenarios = ref([
 
 .advantage-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 25px var(--cyber-primary);
+  box-shadow: 0 0 25px var(--accent);
 }
 
 .advantage-icon {
   font-size: 3rem;
   margin-bottom: 20px;
-  color: var(--cyber-primary);
+  color: var(--accent);
 }
 
 .advantage-title {
   font-size: 1.5rem;
   margin-bottom: 15px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .advantage-description {
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
@@ -435,13 +435,13 @@ const scenarios = ref([
 
 .cost-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 25px var(--cyber-primary);
+  box-shadow: 0 0 25px var(--accent);
 }
 
 .cost-title {
   font-size: 1.5rem;
   margin-bottom: 15px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .cost-value {
@@ -451,7 +451,7 @@ const scenarios = ref([
 }
 
 .cost-details {
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
@@ -482,7 +482,7 @@ const scenarios = ref([
 
 .scenario-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 25px var(--cyber-primary);
+  box-shadow: 0 0 25px var(--accent);
 }
 
 .scenario-header {
@@ -496,13 +496,13 @@ const scenarios = ref([
 
 .scenario-icon {
   font-size: 2rem;
-  color: var(--cyber-primary);
+  color: var(--accent);
 }
 
 .scenario-title {
   font-size: 1.3rem;
   margin: 0;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .scenario-list {
@@ -517,24 +517,24 @@ const scenarios = ref([
   gap: 10px;
   margin-bottom: 15px;
   padding-left: 10px;
-  border-left: 3px solid var(--cyber-primary);
+  border-left: 3px solid var(--accent);
   transition: all 0.3s ease;
 }
 
 .scenario-item:hover {
-  border-left-color: var(--cyber-accent);
+  border-left-color: var(--accent-red);
   padding-left: 15px;
   transform: translateX(5px);
 }
 
 .scenario-bullet {
-  color: var(--cyber-primary);
+  color: var(--accent);
   font-weight: bold;
   margin-top: 5px;
 }
 
 .scenario-text {
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
@@ -546,14 +546,14 @@ const scenarios = ref([
 .cta-title {
   font-size: 2rem;
   margin-bottom: 20px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
   text-align: center;
 }
 
 .cta-description {
   font-size: 1.1rem;
   margin-bottom: 30px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   text-align: center;
   line-height: 1.6;
   max-width: 800px;

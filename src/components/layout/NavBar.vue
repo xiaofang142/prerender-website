@@ -81,7 +81,7 @@ const handleSelect = (path: string) => {
 }
 
 .brand-text {
-  background: linear-gradient(45deg, var(--cyber-primary), var(--cyber-secondary));
+  background: linear-gradient(45deg, var(--accent), var(--accent-blue));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -100,22 +100,22 @@ const handleSelect = (path: string) => {
   
   &:hover {
     background: rgba(0, 255, 136, 0.1);
-    color: var(--cyber-primary);
+    color: var(--accent);
   }
   
   &.active {
     background: rgba(0, 255, 136, 0.2);
-    color: var(--cyber-primary);
-    box-shadow: 0 0 10px var(--cyber-primary);
+    color: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
   }
 }
 
 .cyber-button {
-  background: linear-gradient(45deg, var(--cyber-primary), var(--cyber-secondary));
+  background: linear-gradient(45deg, var(--accent), var(--accent-blue));
   border: none;
   padding: 0.75rem 1.5rem;
   border-radius: 4px;
-  color: var(--cyber-bg-dark);
+  color: var(--bg-primary);
   font-weight: bold;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -126,7 +126,7 @@ const handleSelect = (path: string) => {
   }
   
   &.primary {
-    background: linear-gradient(45deg, var(--cyber-primary), var(--cyber-secondary));
+    background: linear-gradient(45deg, var(--accent), var(--accent-blue));
   }
 }
 

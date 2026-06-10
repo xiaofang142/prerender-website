@@ -172,7 +172,7 @@ const solutionHighlights = ref([
 
 .page-subtitle {
   font-size: 1.2rem;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   max-width: 600px;
   margin: 0 auto;
 }
@@ -185,7 +185,7 @@ const solutionHighlights = ref([
 .intro-text {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   margin-bottom: 20px;
 }
 
@@ -206,7 +206,7 @@ const solutionHighlights = ref([
 
 .pain-point-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 25px var(--cyber-primary);
+  box-shadow: 0 0 25px var(--accent);
 }
 
 .pain-point-header {
@@ -218,13 +218,13 @@ const solutionHighlights = ref([
 
 .pain-point-icon {
   font-size: 2rem;
-  color: var(--cyber-accent);
+  color: var(--accent-red);
 }
 
 .pain-point-title {
   font-size: 1.5rem;
   margin: 0;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .problem-list {
@@ -239,23 +239,23 @@ const solutionHighlights = ref([
   gap: 10px;
   margin-bottom: 15px;
   padding-left: 10px;
-  border-left: 3px solid var(--cyber-accent);
+  border-left: 3px solid var(--accent-red);
   transition: all 0.3s ease;
 }
 
 .problem-item:hover {
-  border-left-color: var(--cyber-primary);
+  border-left-color: var(--accent);
   padding-left: 15px;
 }
 
 .problem-bullet {
-  color: var(--cyber-accent);
+  color: var(--accent-red);
   font-weight: bold;
   margin-top: 5px;
 }
 
 .problem-text {
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
@@ -268,7 +268,7 @@ const solutionHighlights = ref([
 .solution-title {
   font-size: 1.5rem;
   margin-bottom: 20px;
-  color: var(--cyber-primary);
+  color: var(--accent);
 }
 
 .solution-highlights {
@@ -295,12 +295,12 @@ const solutionHighlights = ref([
 }
 
 .highlight-icon {
-  color: var(--cyber-primary);
+  color: var(--accent);
   font-weight: bold;
 }
 
 .highlight-text {
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
   line-height: 1.5;
 }
 
@@ -324,7 +324,7 @@ const solutionHighlights = ref([
 .comparison-item {
   padding: 30px;
   background: rgba(26, 26, 46, 0.8);
-  border: var(--cyber-border);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
 }
 
@@ -332,7 +332,7 @@ const solutionHighlights = ref([
   font-size: 1.5rem;
   margin-bottom: 20px;
   text-align: center;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .comparison-list {
@@ -349,7 +349,7 @@ const solutionHighlights = ref([
   margin-bottom: 15px;
   border-radius: 8px;
   transition: all 0.3s ease;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .comparison-point.positive {
@@ -367,7 +367,7 @@ const solutionHighlights = ref([
 }
 
 .comparison-divider {
-  background: linear-gradient(to bottom, transparent, var(--cyber-primary), transparent);
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
   width: 1px;
 }
 
@@ -394,7 +394,7 @@ const solutionHighlights = ref([
   .comparison-divider {
     width: 100%;
     height: 1px;
-    background: linear-gradient(to right, transparent, var(--cyber-primary), transparent);
+    background: linear-gradient(to right, transparent, var(--accent), transparent);
   }
 }
 </style>

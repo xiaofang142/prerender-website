@@ -171,7 +171,7 @@ const techArticles = ref([
 
 .page-subtitle {
   font-size: 1.2rem;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   max-width: 600px;
   margin: 0 auto;
 }
@@ -184,7 +184,7 @@ const techArticles = ref([
 .intro-text {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   text-align: center;
   max-width: 800px;
   margin: 0 auto;
@@ -236,24 +236,24 @@ const techArticles = ref([
   border: 1px solid rgba(0, 255, 136, 0.3);
   border-radius: 20px;
   font-size: 12px;
-  color: var(--cyber-primary);
+  color: var(--accent);
 }
 
 .article-title {
   font-size: 1.4rem;
   margin-bottom: 8px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .article-subtitle {
   font-size: 1rem;
-  color: var(--cyber-secondary);
+  color: var(--accent-blue);
   margin-bottom: 15px;
 }
 
 .article-excerpt {
   font-size: 0.95rem;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   line-height: 1.6;
   flex-grow: 1;
   margin-bottom: 20px;
@@ -269,18 +269,18 @@ const techArticles = ref([
 
 .article-date {
   font-size: 13px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
 }
 
 .read-more {
-  color: var(--cyber-primary);
+  color: var(--accent);
   text-decoration: none;
   font-size: 14px;
   transition: all 0.3s ease;
 }
 
 .read-more:hover {
-  text-shadow: 0 0 10px var(--cyber-primary);
+  text-shadow: 0 0 10px var(--accent);
 }
 
 /* Related Section */
@@ -303,7 +303,7 @@ const techArticles = ref([
 
 .related-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 25px var(--cyber-primary);
+  box-shadow: 0 0 25px var(--accent);
 }
 
 .related-icon {
@@ -314,13 +314,13 @@ const techArticles = ref([
 
 .related-title {
   font-size: 1.3rem;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
   margin-bottom: 10px;
 }
 
 .related-desc {
   font-size: 0.95rem;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
 }
 
 /* CTA Section */
@@ -331,14 +331,14 @@ const techArticles = ref([
 .cta-title {
   font-size: 2rem;
   margin-bottom: 20px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
   text-align: center;
 }
 
 .cta-description {
   font-size: 1.1rem;
   margin-bottom: 30px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   text-align: center;
   max-width: 600px;
   margin-left: auto;

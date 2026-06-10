@@ -134,28 +134,28 @@ function copyCommand() {
   padding: 80px 20px; text-align: center;
 }
 .hero-title { font-size: 3.5rem; margin-bottom: 16px; }
-.hero-subtitle { font-size: 1.3rem; color: var(--cyber-text-secondary); margin-bottom: 40px; }
+.hero-subtitle { font-size: 1.3rem; color: var(--text-secondary); margin-bottom: 40px; }
 
 .install-box {
-  background: rgba(0, 255, 136, 0.08); border: 1px solid var(--cyber-primary);
+  background: rgba(0, 255, 136, 0.08); border: 1px solid var(--accent);
   border-radius: 12px; padding: 24px; max-width: 700px; margin: 0 auto 32px;
 }
-.install-label { font-size: 0.9rem; color: var(--cyber-primary); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 2px; }
+.install-label { font-size: 0.9rem; color: var(--accent); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 2px; }
 .install-command {
   display: flex; align-items: center; gap: 12px;
   background: rgba(0,0,0,0.6); border-radius: 8px; padding: 14px 20px;
 }
 .install-command code {
-  flex: 1; font-size: 0.95rem; color: var(--cyber-primary);
+  flex: 1; font-size: 0.95rem; color: var(--accent);
   font-family: 'Courier New', monospace; text-align: left;
 }
 .copy-btn {
-  background: var(--cyber-primary); color: #000; border: none;
+  background: var(--accent); color: #000; border: none;
   padding: 6px 16px; border-radius: 4px; cursor: pointer; font-weight: bold;
   transition: all 0.3s;
 }
-.copy-btn:hover { box-shadow: 0 0 15px var(--cyber-primary); }
-.install-hint { font-size: 0.85rem; color: var(--cyber-text-secondary); margin-top: 10px; }
+.copy-btn:hover { box-shadow: 0 0 15px var(--accent); }
+.install-hint { font-size: 0.85rem; color: var(--text-secondary); margin-top: 10px; }
 
 .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 
@@ -171,38 +171,38 @@ function copyCommand() {
   background: rgba(26,26,46,0.8); border: 1px solid rgba(0,255,136,0.2);
   border-radius: 8px; padding: 32px 24px; text-align: center; transition: all 0.3s;
 }
-.feature-card:hover { border-color: var(--cyber-primary); box-shadow: 0 0 20px rgba(0,255,136,0.3); transform: translateY(-4px); }
+.feature-card:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(0,255,136,0.3); transform: translateY(-4px); }
 .feature-icon { font-size: 3rem; margin-bottom: 16px; }
-.feature-card h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--cyber-text-primary); }
-.feature-card p { font-size: 0.95rem; color: var(--cyber-text-secondary); line-height: 1.5; }
+.feature-card h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--text-primary); }
+.feature-card p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; }
 
 /* Firewall Guide */
 .firewall-section { padding: 80px 0; background: rgba(0,0,0,0.2); }
 .section-title { font-size: 2.2rem; text-align: center; margin-bottom: 16px; font-weight: bold; }
-.section-desc { text-align: center; color: var(--cyber-text-secondary); margin-bottom: 40px; font-size: 1.1rem; }
-.subsection-title { font-size: 1.4rem; margin: 48px 0 24px; color: var(--cyber-text-primary); }
+.section-desc { text-align: center; color: var(--text-secondary); margin-bottom: 40px; font-size: 1.1rem; }
+.subsection-title { font-size: 1.4rem; margin: 48px 0 24px; color: var(--text-primary); }
 
 .port-table { margin-bottom: 40px; }
 .port-row { display: grid; grid-template-columns: 120px 1fr 2fr; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(0,255,136,0.15); }
-.port-row.header { color: var(--cyber-primary); font-weight: bold; border-bottom: 2px solid var(--cyber-primary); }
-.port-num { font-weight: bold; color: var(--cyber-primary); font-family: monospace; font-size: 1.1rem; }
+.port-row.header { color: var(--accent); font-weight: bold; border-bottom: 2px solid var(--accent); }
+.port-num { font-weight: bold; color: var(--accent); font-family: monospace; font-size: 1.1rem; }
 
 .cloud-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
 .cloud-card {
   background: rgba(26,26,46,0.8); border: 1px solid rgba(0,255,136,0.2);
   border-radius: 8px; padding: 24px; transition: all 0.3s;
 }
-.cloud-card:hover { border-color: var(--cyber-primary); }
-.cloud-card h4 { font-size: 1.2rem; margin-bottom: 12px; color: var(--cyber-primary); }
-.cloud-card p { font-size: 0.95rem; color: var(--cyber-text-secondary); margin-bottom: 8px; line-height: 1.6; }
+.cloud-card:hover { border-color: var(--accent); }
+.cloud-card h4 { font-size: 1.2rem; margin-bottom: 12px; color: var(--accent); }
+.cloud-card p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.6; }
 .port-info { margin-top: 12px; }
-.doc-link { color: var(--cyber-accent); font-size: 0.9rem; display: inline-block; margin-top: 8px; }
+.doc-link { color: var(--accent-red); font-size: 0.9rem; display: inline-block; margin-top: 8px; }
 
 /* CTA */
 .cta-section { padding: 80px 0; text-align: center; }
 .cta-card { max-width: 700px; margin: 0 auto; }
 .cta-card h2 { font-size: 2rem; margin-bottom: 12px; }
-.cta-card p { color: var(--cyber-text-secondary); margin-bottom: 24px; }
+.cta-card p { color: var(--text-secondary); margin-bottom: 24px; }
 .install-command.large code { font-size: 1.05rem; }
 
 @media (max-width: 768px) {

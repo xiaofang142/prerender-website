@@ -428,7 +428,7 @@ const deploymentOptions = ref([
 
 .page-subtitle {
   font-size: 1.2rem;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   max-width: 600px;
   margin: 0 auto;
 }
@@ -441,7 +441,7 @@ const deploymentOptions = ref([
 .intro-text {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
 }
 
 /* Architecture Section */
@@ -459,7 +459,7 @@ const deploymentOptions = ref([
 
 .architecture-layer {
   background: rgba(0, 255, 136, 0.1);
-  border: var(--cyber-border);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 20px 40px;
   text-align: center;
@@ -477,7 +477,7 @@ const deploymentOptions = ref([
   display: flex;
   gap: 20px;
   background: rgba(0, 153, 255, 0.1);
-  border-color: var(--cyber-secondary);
+  border-color: var(--accent-blue);
 }
 
 .layer-subsection {
@@ -487,16 +487,16 @@ const deploymentOptions = ref([
 .layer-title {
   font-size: 1.3rem;
   margin-bottom: 10px;
-  color: var(--cyber-primary);
+  color: var(--accent);
   font-weight: bold;
 }
 
 .architecture-layer.multi-layer .layer-title {
-  color: var(--cyber-secondary);
+  color: var(--accent-blue);
 }
 
 .layer-description {
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   font-size: 1rem;
 }
 
@@ -505,13 +505,13 @@ const deploymentOptions = ref([
   align-items: center;
   gap: 20px;
   font-size: 2rem;
-  color: var(--cyber-primary);
+  color: var(--accent);
   margin: 10px 0;
 }
 
 .connector-branch {
   font-size: 1rem;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
 }
 
 /* Core Components */
@@ -533,19 +533,19 @@ const deploymentOptions = ref([
 
 .component-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 25px var(--cyber-primary);
+  box-shadow: 0 0 25px var(--accent);
 }
 
 .component-title {
   font-size: 1.4rem;
   margin-bottom: 15px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .component-description {
   font-size: 1.1rem;
   line-height: 1.6;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   margin-bottom: 20px;
 }
 
@@ -561,19 +561,19 @@ const deploymentOptions = ref([
 
 .tech-label {
   font-weight: bold;
-  color: var(--cyber-primary);
+  color: var(--accent);
   font-size: 0.9rem;
 }
 
 .tech-value {
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   font-size: 0.9rem;
 }
 
 .responsibilities-title {
   font-size: 1.1rem;
   margin-bottom: 10px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .responsibilities-list {
@@ -588,24 +588,24 @@ const deploymentOptions = ref([
   gap: 10px;
   margin-bottom: 10px;
   padding-left: 10px;
-  border-left: 3px solid var(--cyber-primary);
+  border-left: 3px solid var(--accent);
   transition: all 0.3s ease;
 }
 
 .responsibility-item:hover {
-  border-left-color: var(--cyber-accent);
+  border-left-color: var(--accent-red);
   padding-left: 15px;
   transform: translateX(5px);
 }
 
 .resp-bullet {
-  color: var(--cyber-primary);
+  color: var(--accent);
   font-weight: bold;
   margin-top: 5px;
 }
 
 .resp-text {
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   line-height: 1.5;
   font-size: 0.95rem;
 }
@@ -628,13 +628,13 @@ const deploymentOptions = ref([
 
 .tech-stack-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 25px var(--cyber-primary);
+  box-shadow: 0 0 25px var(--accent);
 }
 
 .tech-stack-title {
   font-size: 1.3rem;
   margin-bottom: 20px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
   text-align: center;
 }
 
@@ -661,12 +661,12 @@ const deploymentOptions = ref([
 }
 
 .tech-icon {
-  color: var(--cyber-primary);
+  color: var(--accent);
   font-weight: bold;
 }
 
 .tech-text {
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 
@@ -689,19 +689,19 @@ const deploymentOptions = ref([
 
 .deployment-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 25px var(--cyber-primary);
+  box-shadow: 0 0 25px var(--accent);
 }
 
 .deployment-title {
   font-size: 1.3rem;
   margin-bottom: 15px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .deployment-description {
   font-size: 1.1rem;
   line-height: 1.6;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   margin-bottom: 25px;
 }
 
@@ -712,7 +712,7 @@ const deploymentOptions = ref([
 .deployment-subtitle {
   font-size: 1.1rem;
   margin-bottom: 15px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .deployment-steps {
@@ -722,13 +722,13 @@ const deploymentOptions = ref([
 
 .step-item {
   margin-bottom: 10px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 
 .step-number {
   font-weight: bold;
-  color: var(--cyber-primary);
+  color: var(--accent);
   margin-right: 10px;
 }
 
@@ -741,7 +741,7 @@ const deploymentOptions = ref([
 .pros-cons-title {
   font-size: 1.1rem;
   margin-bottom: 15px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
 }
 
 .pros-list,
@@ -764,12 +764,12 @@ const deploymentOptions = ref([
 
 .pro-item {
   background: rgba(0, 255, 136, 0.1);
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
 }
 
 .con-item {
   background: rgba(255, 0, 102, 0.1);
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
 }
 
 .pro-item:hover,
@@ -778,12 +778,12 @@ const deploymentOptions = ref([
 }
 
 .pro-icon {
-  color: var(--cyber-primary);
+  color: var(--accent);
   font-weight: bold;
 }
 
 .con-icon {
-  color: var(--cyber-accent);
+  color: var(--accent-red);
   font-weight: bold;
 }
 
@@ -801,7 +801,7 @@ const deploymentOptions = ref([
 .development-title {
   font-size: 1.3rem;
   margin-bottom: 15px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
   border-bottom: 1px solid rgba(0, 255, 136, 0.2);
   padding-bottom: 10px;
 }
@@ -809,7 +809,7 @@ const deploymentOptions = ref([
 .development-text {
   font-size: 1.1rem;
   line-height: 1.6;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   margin-bottom: 20px;
 }
 
@@ -820,7 +820,7 @@ const deploymentOptions = ref([
 
 .dev-step {
   margin-bottom: 10px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 
@@ -839,7 +839,7 @@ const deploymentOptions = ref([
   padding: 8px 12px;
   background: rgba(0, 255, 136, 0.1);
   border-radius: 4px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   transition: all 0.3s ease;
 }
 
@@ -850,7 +850,7 @@ const deploymentOptions = ref([
 
 .dev-deps-item::before {
   content: '▶';
-  color: var(--cyber-primary);
+  color: var(--accent);
   font-weight: bold;
 }
 
@@ -864,18 +864,18 @@ const deploymentOptions = ref([
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
 }
 
 .contact-item a {
-  color: var(--cyber-primary);
+  color: var(--accent);
   text-decoration: none;
   transition: all 0.3s ease;
 }
 
 .contact-item a:hover {
-  color: var(--cyber-accent);
-  text-shadow: var(--cyber-glow);
+  color: var(--accent-red);
+  text-shadow: 0 0 10px var(--accent-dim);
 }
 
 /* CTA Section */
@@ -886,14 +886,14 @@ const deploymentOptions = ref([
 .cta-title {
   font-size: 2rem;
   margin-bottom: 20px;
-  color: var(--cyber-text-primary);
+  color: var(--text-primary);
   text-align: center;
 }
 
 .cta-description {
   font-size: 1.1rem;
   margin-bottom: 30px;
-  color: var(--cyber-text-secondary);
+  color: var(--text-secondary);
   text-align: center;
   line-height: 1.6;
   max-width: 800px;
