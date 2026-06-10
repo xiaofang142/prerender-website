@@ -1,23 +1,23 @@
 <script setup lang="ts">
 const hotTags = [
+  { name: '一键安装', link: '/installation' },
   { name: '前后端分离', link: '/article/spa-seo' },
   { name: 'SEO优化', link: '/article/spa-seo' },
   { name: '预渲染', link: '/article/prerender-tech' },
-  { name: '安全防护', link: '/article/security-threats' },
-  { name: 'OWASP', link: '/article/security-threats' },
-  { name: 'WAF防火墙', link: '/article/waf-firewall' },
+  { name: '功能特性', link: '/features' },
+  { name: '竞品对比', link: '/competitor-comparison' },
   { name: '爬虫识别', link: '/article/crawler-identification' },
   { name: '智能路由', link: '/article/smart-routing' },
+  { name: 'WAF技术', link: '/article/waf-technology' },
   { name: '渲染预热', link: '/article/rendering-warming' },
   { name: 'Headless', link: '/article/headless-chromium' },
-  { name: 'Redis缓存', link: '/article/redis-cache' },
-  { name: '开源自托管', link: '/article/open-source' }
+  { name: 'Redis缓存', link: '/article/redis-cache' }
 ]
 
 const friendLinks = [
-  { name: '一站营销平台', url: 'https://marketing.xapptool.cn/' },
-  { name: '免邀请安装方案', url: 'https://www.xapptool.cn/' },
-  { name: '前后端分离渲染', url: 'https://prerender.websitetool.cn/' }
+  { name: '在线文档', url: 'https://prerender.websitetool.cn/' },
+  { name: 'Gitee 仓库', url: 'https://gitee.com/xhpmayun/prerender-shield' },
+  { name: 'GitHub 仓库', url: 'https://github.com/xiaofang142/PrerenderShield' }
 ]
 
 const contactInfo = [

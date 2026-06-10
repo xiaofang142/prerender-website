@@ -6,71 +6,71 @@ const comparisonData = ref([
     feature: '一体化解决方案',
     prerenderShield: '✅ 是',
     cloudflarePrerender: '❌ 否（需要多个服务组合）',
-    rendertron: '❌ 否（仅预渲染）',
-    leichiWaf: '❌ 否（仅安全防护）'
+    selfBuilt: '❌ 否（需自行集成）',
+    apisix: '❌ 否（仅API网关）'
   },
   {
     feature: '企业级安全防护',
     prerenderShield: '✅ OWASP Top 10 全面防护',
     cloudflarePrerender: '✅ Cloudflare WAF',
-    rendertron: '❌ 无',
-    leichiWaf: '✅ 雷池 WAF'
+    selfBuilt: '❌ 无',
+    apisix: '⚠️ 需插件扩展'
   },
   {
     feature: '智能预渲染',
     prerenderShield: '✅ 基于 Headless Chromium',
     cloudflarePrerender: '✅ Prerender.io',
-    rendertron: '✅ 基于 Headless Chromium',
-    leichiWaf: '❌ 无'
+    selfBuilt: '✅ 可自建',
+    apisix: '❌ 无'
   },
   {
     feature: '智能爬虫识别',
     prerenderShield: '✅ 基于 User-Agent 和行为模式',
     cloudflarePrerender: '✅ 基本识别',
-    rendertron: '✅ 基本识别',
-    leichiWaf: '❌ 无'
+    selfBuilt: '✅ 需自研',
+    apisix: '❌ 无'
   },
   {
     feature: '多级缓存系统',
-    prerenderShield: '✅ 内存 + Redis + 本地文件',
+    prerenderShield: '✅ Redis 高性能缓存',
     cloudflarePrerender: '✅ Cloudflare CDN 缓存',
-    rendertron: '✅ 基本缓存',
-    leichiWaf: '❌ 无'
+    selfBuilt: '✅ 需自建',
+    apisix: '❌ 无'
   },
   {
     feature: '开源自托管',
     prerenderShield: '✅ 完全开源，支持私有化部署',
     cloudflarePrerender: '❌ 闭源 SaaS',
-    rendertron: '✅ 开源，但配置复杂',
-    leichiWaf: '✅ 开源，但仅安全防护'
+    selfBuilt: '✅ 开源，需自行维护',
+    apisix: '✅ 开源，但仅网关'
   },
   {
     feature: '成本结构',
     prerenderShield: '✅ 免费开源',
     cloudflarePrerender: '❌ 年费数千美元',
-    rendertron: '✅ 免费开源，但需自行部署维护',
-    leichiWaf: '✅ 开源免费，但需自行部署维护'
+    selfBuilt: '✅ 免费，需自行维护',
+    apisix: '✅ 开源，需自行维护'
   },
   {
     feature: '配置复杂度',
     prerenderShield: '✅ 简单易用，统一配置',
     cloudflarePrerender: '❌ 复杂，需要多个服务配置',
-    rendertron: '❌ 复杂，需要专业运维',
-    leichiWaf: '❌ 复杂，需要专业运维'
+    selfBuilt: '❌ 复杂，需自行搭建',
+    apisix: '❌ 复杂，需K8s运维'
   },
   {
     feature: '资源利用率',
     prerenderShield: '✅ 智能路由，按需渲染',
     cloudflarePrerender: '✅ 较好，但成本高',
-    rendertron: '❌ 可能过度渲染，浪费资源',
-    leichiWaf: '✅ 较好，但无预渲染'
+    selfBuilt: '❌ 可能过度渲染，浪费资源',
+    apisix: '✅ 较好，但无预渲染'
   },
   {
     feature: '响应延迟',
     prerenderShield: '✅ 低延迟，本地部署',
     cloudflarePrerender: '✅ 较好，但依赖网络',
-    rendertron: '❌ 可能较高，取决于部署',
-    leichiWaf: '✅ 低延迟，本地部署'
+    selfBuilt: '❌ 可能较高，取决于部署',
+    apisix: '✅ 低延迟，本地部署'
   }
 ])
 
@@ -164,7 +164,7 @@ const scenarios = ref([
                 <th class="feature-header">功能特性</th>
                 <th class="product-header prerender-shield">Prerender Shield</th>
                 <th class="product-header cloudflare">Cloudflare WAF + Prerender.io</th>
-                <th class="product-header rendertron">Rendertron</th>
+                <th class="product-header selfBuilt">Rendertron</th>
                 <th class="product-header leichi">雷池 WAF</th>
               </tr>
             </thead>
@@ -173,8 +173,8 @@ const scenarios = ref([
                 <td class="feature-cell">{{ item.feature }}</td>
                 <td class="product-cell prerender-shield">{{ item.prerenderShield }}</td>
                 <td class="product-cell cloudflare">{{ item.cloudflarePrerender }}</td>
-                <td class="product-cell rendertron">{{ item.rendertron }}</td>
-                <td class="product-cell leichi">{{ item.leichiWaf }}</td>
+                <td class="product-cell selfBuilt">{{ item.selfBuilt }}</td>
+                <td class="product-cell leichi">{{ item.apisix }}</td>
               </tr>
             </tbody>
           </table>

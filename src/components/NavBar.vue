@@ -13,12 +13,12 @@ const isMenuOpen = ref(false)
       
       <div class="nav-menu" :class="{ 'active': isMenuOpen }">
         <router-link to="/" class="nav-link">首页</router-link>
-        <router-link to="/pain-points" class="nav-link">行业痛点</router-link>
-        <router-link to="/tech-principle" class="nav-link">技术原理</router-link>
-        <router-link to="/competitor-comparison" class="nav-link">竞品对比</router-link>
+        <router-link to="/installation" class="nav-link">🚀 安装指南</router-link>
         <router-link to="/features" class="nav-link">功能特性</router-link>
+        <router-link to="/competitor-comparison" class="nav-link">竞品对比</router-link>
+        <router-link to="/tech-principle" class="nav-link">技术原理</router-link>
+        <router-link to="/pain-points" class="nav-link">行业痛点</router-link>
         <router-link to="/tech-doc" class="nav-link">技术文档</router-link>
-        <router-link to="/installation" class="nav-link">安装指南</router-link>
       </div>
 
       <button class="menu-toggle" @click="isMenuOpen = !isMenuOpen">
@@ -88,6 +88,14 @@ const isMenuOpen = ref(false)
 
 .nav-link:hover::after {
   width: 100%;
+}
+
+.router-link-active {
+  color: var(--cyber-primary) !important;
+}
+
+.router-link-active::after {
+  width: 100% !important;
 }
 
 .menu-toggle {

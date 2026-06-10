@@ -39,7 +39,7 @@ const architectureComponents = ref([
   {
     title: '渲染引擎层',
     description: '对爬虫请求进行预渲染处理，生成静态 HTML 内容',
-    tech: 'Headless Chromium + Puppeteer',
+    tech: 'chromedp (Go)',
     responsibilities: [
       'Chromium 实例池管理',
       '页面加载和渲染',
@@ -51,7 +51,7 @@ const architectureComponents = ref([
   {
     title: '缓存系统层',
     description: '多级缓存架构，提供高效的缓存策略',
-    tech: '内存缓存 + Redis + 本地文件缓存',
+    tech: 'Redis 高性能缓存',
     responsibilities: [
       '缓存存储和管理',
       '缓存失效策略',
@@ -76,7 +76,7 @@ const techStack = ref({
   backend: [
     'Go 1.20+ - 高性能、高并发、内存安全',
     'Echo 框架 - 高性能 Web 框架',
-    'Puppeteer Go - Headless Chromium 控制库',
+    'chromedp - Headless Chromium 控制库',
     'Redis - 分布式缓存',
     'SQLite - 轻量级数据库',
     'Prometheus - 监控系统',
