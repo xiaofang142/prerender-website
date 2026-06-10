@@ -9,10 +9,10 @@ const stats = ref([
 ])
 
 const features = ref([
-  { icon: '🛡️', title: 'OWASP Top 10 防护', desc: 'SQL注入、XSS、CSRF等全面防护' },
-  { icon: '🚀', title: '智能渲染预热', desc: 'Headless Chromium 引擎，自动缓存预热' },
-  { icon: '🔄', title: '智能流量路由', desc: '自动识别爬虫，按需渲染' },
-  { icon: '🔧', title: '开源自托管', desc: '私有化部署，数据完全自主可控' },
+  { icon: '🛡️', title: 'WAF 硬防护', desc: 'SQL 注入、XSS、CSRF — 见面就拦，不废话' },
+  { icon: '🚀', title: '预渲染引擎', desc: 'Chromium 无头浏览器，爬虫来一个喂一个' },
+  { icon: '🔄', title: '流量路由', desc: '是爬虫还是人？一眼识别，分别对待' },
+  { icon: '🔧', title: '自托管', desc: '代码全开源，你的数据你自己看管' },
 ])
 
 const cloudFirewallGuide = ref([
@@ -36,7 +36,7 @@ function copyCommand() {
         <h1 class="hero-title">
           <span class="gradient-text">Prerender Shield</span>
         </h1>
-        <p class="hero-subtitle">企业级 WAF 防火墙 + 智能渲染预热 — 一体化 Web 中间件</p>
+        <p class="hero-subtitle">WAF 防火墙 + 预渲染引擎。一个二进制，全部搞定。</p>
 
         <div class="install-box">
           <p class="install-label">🚀 一键安装</p>
