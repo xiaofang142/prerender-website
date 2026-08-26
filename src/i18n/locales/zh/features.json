@@ -1,0 +1,212 @@
+{
+  "hero": {
+    "title": "功能特性",
+    "subtitle": "一个二进制拆开看，都有什么"
+  },
+  "intro": {
+    "line1": "Prerender Shield 就干两件事：拦攻击、喂爬虫。",
+    "line2": "不需要组合 Cloudflare + Prerender.io + Nginx 三件套，一个二进制搞定。"
+  },
+  "sections": {
+    "security": "企业级安全防护",
+    "rendering": "智能预渲染",
+    "other": "其他核心功能"
+  },
+  "cards": {
+    "security": {
+      "owasp": {
+        "title": "OWASP Top 10 防护",
+        "description": "SQL 注入、XSS、CSRF、反序列化攻击 — 常见的 Web 攻击手段全覆盖",
+        "details": [
+          "注入攻击：SQL 注入、NoSQL 注入、命令注入实时检测",
+          "XSS：存储型、反射型、DOM 型一网打尽",
+          "CSRF：令牌验证 + Origin 检查双层防护",
+          "反序列化：类型检查 + 白名单过滤"
+        ]
+      },
+      "threatDetection": {
+        "title": "威胁检测",
+        "description": "HTTP 请求进来，毫秒级判定是敌是友",
+        "details": [
+          "全量监控：每个请求过筛子",
+          "规则引擎：正则 + 行为模式匹配",
+          "自动拦截：发现即阻断，不留情面",
+          "告警推送：Webhook、钉钉、Slack 多渠道通知"
+        ]
+      },
+      "ruleEngine": {
+        "title": "规则引擎",
+        "description": "正则表达式写规则，想拦什么你说了算",
+        "details": [
+          "自定义规则：正则匹配任意请求维度",
+          "优先级控制：规则打架？优先级高的赢",
+          "热加载：改完规则不用重启，实时生效",
+          "规则测试：上线前先试试会不会误杀"
+        ]
+      },
+      "auditLog": {
+        "title": "审计日志",
+        "description": "谁、什么时候、干了什么 — 全部记下来",
+        "details": [
+          "全量日志：所有请求和拦截事件归档",
+          "多维查询：按 IP、时间、类型任意组合筛选",
+          "溯源分析：从攻击入口到拦截，完整链路追踪",
+          "日志导出：JSON 格式，丢给 SIEM 系统去分析"
+        ]
+      },
+      "multiChannelAlerts": {
+        "title": "多渠道告警",
+        "description": "Webhook、邮件、Slack、钉钉，想接哪接哪",
+        "details": [
+          "Webhook 自定义推送",
+          "邮件 SMTP 通知",
+          "Slack Webhook",
+          "钉钉机器人推送"
+        ]
+      }
+    },
+    "rendering": {
+      "prerender": {
+        "title": "预渲染",
+        "description": "Headless Chromium 渲染，爬虫看到的跟真人看到的一样",
+        "details": [
+          "Chromium 内核：跟你的 Chrome 是同一个东西，渲染结果完全一致",
+          "并发池：实例复用，不会每个请求都 new 一个浏览器",
+          "等待策略：页面加载完再返回，异步数据也能等到",
+          "流式输出：首屏先出，不用等全页面渲染完"
+        ]
+      },
+      "botDetection": {
+        "title": "爬虫识别",
+        "description": "是 Googlebot 还是恶意扫描器？一眼看穿",
+        "details": [
+          "UA 库：Google、Bing、百度、Yandex 等主流爬虫内置识别",
+          "行为分析：请求频率、路径模式异常？标记",
+          "自定义规则：你的爬虫你认识，加个规则就行",
+          "白名单：信任的爬虫直接放行，不废话"
+        ]
+      },
+      "redisCache": {
+        "title": "Redis 缓存",
+        "description": "渲染结果缓存到 Redis，下次命中直接返回",
+        "details": [
+          "Redis 存储：持久化 + 集群，随便你怎么搞",
+          "预热：Sitemap 一丢，自动批量渲染缓存",
+          "失效策略：内容变了？哈希对比，自动失效",
+          "命中率统计：缓存有没有用，数据说话"
+        ]
+      },
+      "warmup": {
+        "title": "预热",
+        "description": "等你爬虫来再渲染？太慢了。提前预热好放缓存里",
+        "details": [
+          "Sitemap 解析：丢个 sitemap.xml 过来，自动扫一遍",
+          "定时任务：每天凌晨自动预热，上班前缓存就绪",
+          "手动触发：改完内容想马上生效？点一下预热",
+          "并行：多个页面同时渲染，不等"
+        ]
+      },
+      "requestCoalescing": {
+        "title": "请求合并",
+        "description": "同一 URL 的并发请求自动合并，避免重复渲染",
+        "details": [
+          "并发请求自动去重",
+          "首个请求处理，后续等待复用",
+          "大幅降低 Chromium 负载",
+          "毫秒级合并窗口，不误伤正常请求"
+        ]
+      },
+      "cacheHitStats": {
+        "title": "缓存命中统计",
+        "description": "每条 URL 的缓存命中情况一目了然，按小时聚合",
+        "details": [
+          "逐 URL 命中追踪",
+          "按小时聚合统计",
+          "Prometheus 指标暴露",
+          "Grafana 直接接"
+        ]
+      }
+    },
+    "other": {
+      "trafficRouting": {
+        "title": "流量路由",
+        "description": "爬虫走渲染通道，用户走反向代理，互不干扰",
+        "details": [
+          "自动分流：爬虫 vs 真人，不需要你手动配置",
+          "反向代理：用户请求直接转发到你的源站",
+          "健康检查：源站挂了自动熔断，不转发垃圾流量",
+          "零信任：风险请求自动触发设备验证"
+        ]
+      },
+      "openSource": {
+        "title": "开源",
+        "description": "MIT 协议，代码摆在那儿，随便看随便改",
+        "details": [
+          "MIT 许可证：商用没问题，改完闭源也没问题",
+          "自托管：数据不出你的服务器",
+          "API：所有功能都有 API，想怎么集成都行",
+          "社区：Issue 提了有人回，PR 提了有人看"
+        ]
+      },
+      "goBinary": {
+        "title": "Go 写的",
+        "description": "一个二进制编译完扔服务器上就能跑",
+        "details": [
+          "编译成单文件：不需要装 JDK、不需要装 Python 运行时",
+          "并发：goroutine 比线程轻量，撑得住高并发",
+          "内存安全：没有段错误、没有野指针",
+          "配置加密：AES-256-GCM 加密存储敏感配置",
+          "跨平台：Linux、macOS 都支持，ARM 也行"
+        ]
+      },
+      "admin": {
+        "title": "管理",
+        "description": "浏览器打开 9597，所有配置一目了然",
+        "details": [
+          "Web UI：Ant Design 写的，该有的都有",
+          "YAML 配置：习惯写配置文件的也可以",
+          "REST API：curl 也能管理，适合自动化",
+          "监控大盘：Prometheus 指标全暴露，Grafana 可以直接接"
+        ]
+      },
+      "seoEngine": {
+        "title": "SEO 优化引擎",
+        "description": "Meta 标签优化 + Schema.org 结构化数据 + AI 爬虫优化",
+        "details": [
+          "Meta 标签：标题/描述自动优化，关键词智能提取",
+          "OpenGraph / Twitter Card 自动生成",
+          "结构化数据：Article/Product/FAQ/Breadcrumb 等 6 种 Schema 类型",
+          "AI 爬虫优化(AEO)：识别 GPTBot/ClaudeBot 等 8 种 AI 爬虫",
+          "页面类型自动检测，JSON-LD 格式注入"
+        ]
+      },
+      "geoip": {
+        "title": "GeoIP 地理位置",
+        "description": "IP 地理位置解析，国家级访问控制",
+        "details": [
+          "3 个 API 提供商轮询：ip-api.com / ipapi.co / geojs.io",
+          "内存缓存加速，内网 IP 自动回退",
+          "国家级封锁/允许列表",
+          "自动封禁违规 IP"
+        ]
+      },
+      "sslTls": {
+        "title": "SSL/TLS 证书管理",
+        "description": "Let's Encrypt 自动申请续期，零运维成本",
+        "details": [
+          "自动申请免费证书",
+          "TLS 1.2/1.3 支持",
+          "通配符证书 (DNS-01 挑战)",
+          "自动续期免运维",
+          "ACME 协议集成"
+        ]
+      }
+    }
+  },
+  "cta": {
+    "title": "体验 Prerender Shield 的强大功能",
+    "description": "立即部署 Prerender Shield，为您的 Web 应用提供企业级安全防护和 SEO 优化。",
+    "installButton": "开始安装",
+    "docsButton": "查看技术文档"
+  }
+}

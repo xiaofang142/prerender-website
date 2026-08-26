@@ -15,3 +15,6 @@ https://prerender.websitetool.cn/article/rendering-warming
 https://prerender.websitetool.cn/article/headless-chromium
 https://prerender.websitetool.cn/article/redis-cache
 https://prerender.websitetool.cn/article/open-source
+https://prerender.websitetool.cn/article/system-requirements
+https://prerender.websitetool.cn/article/config-management
+https://prerender.websitetool.cn/pricing

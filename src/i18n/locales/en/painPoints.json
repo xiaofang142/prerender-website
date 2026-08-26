@@ -1,0 +1,89 @@
+{
+  "hero": {
+    "title": "Industry Pain Points",
+    "subtitle": "A deep dive into the challenges of decoupled front-end / back-end architectures"
+  },
+  "intro": {
+    "para1": "In modern web development, decoupled SPA architectures have become the norm. Frameworks like React, Vue, and Angular deliver an outstanding development experience — but they also introduce significant SEO challenges and security risks.",
+    "para2": "Prerender Shield was designed specifically to solve these problems. It deeply integrates enterprise-grade security protection with intelligent prerendering, delivering an all-in-one solution."
+  },
+  "points": {
+    "crawler": {
+      "title": "Crawler Compatibility Issues",
+      "problems": [
+        "Search engine crawlers can't execute JavaScript: traditional crawlers struggle to parse dynamically generated content",
+        "First-paint delays: SPAs must load and run JavaScript before rendering content, hurting crawl efficiency",
+        "Incomplete indexing: content behind dynamic routes and async loading may never be fully indexed",
+        "Stale metadata: page titles and descriptions can't update promptly, hurting search rankings",
+        "Empty AJAX content: asynchronously loaded data is completely invisible to crawlers"
+      ]
+    },
+    "security": {
+      "title": "Missing Security Protection",
+      "problems": [
+        "Exposed APIs: decoupled architectures put API endpoints directly on the public internet",
+        "OWASP Top 10 threats: XSS, CSRF, SQL injection, and deserialization attack surfaces grow wider",
+        "No unified defense: security policies must be configured across multiple layers, making management complex",
+        "Expanded attack surface: exposed front-end JS source lets attackers analyze client logic for entry points",
+        "No audit trail: after a security incident, pinpointing and tracing the source is difficult"
+      ]
+    },
+    "fragmentation": {
+      "title": "Fragmented Tech Stacks",
+      "problems": [
+        "Multiple components required: WAF firewall + prerender service + reverse proxy",
+        "Scattered, complex configuration: every system has its own config format and monitoring UI",
+        "High ops costs: deploying, monitoring, and updating multiple services",
+        "Hard troubleshooting: chained middleware means long problem-tracing paths",
+        "Version compatibility: components upgrade independently with no compatibility guarantees"
+      ]
+    },
+    "cost": {
+      "title": "Cost and Efficiency Issues",
+      "problems": [
+        "Expensive commercial services: Cloudflare WAF + Prerender.io combos can cost thousands of dollars per year",
+        "Underutilized resources: standalone rendering services may render every request, wasting compute",
+        "Added latency: chained middleware increases request latency at every hop",
+        "Duplicate investment: security and SEO teams buy overlapping infrastructure separately",
+        "Steep learning curve: teams must master multiple unrelated tech stacks"
+      ]
+    }
+  },
+  "solution": {
+    "title": "The Prerender Shield Solution",
+    "valueProposition": "Core Value Proposition",
+    "highlights": [
+      "All-in-one solution: security protection + SEO optimization — one system solves both core problems",
+      "Smart traffic routing: automatically detects crawler requests and renders on demand, avoiding 30%+ wasted compute",
+      "Open source, self-hosted: fully open source under MIT, supports private deployment with full data control",
+      "High-performance rendering engine: built on Headless Chromium, first render completes in 300-500ms",
+      "Enterprise-grade security: comprehensive OWASP Top 10 protection with millisecond real-time detection",
+      "Multi-level caching: in-memory + Redis two-tier cache with 95%+ hit rate",
+      "Modern management UI: web console + REST API + YAML configuration for full flexibility"
+    ],
+    "cta": "Explore Features"
+  },
+  "comparison": {
+    "title": "Traditional Stack vs Prerender Shield",
+    "traditional": {
+      "title": "Traditional Stack",
+      "items": [
+        "Multiple independent services glued together",
+        "Complex, scattered configuration",
+        "High cost (thousands per year)",
+        "Low resource utilization",
+        "High response latency"
+      ]
+    },
+    "shield": {
+      "title": "Prerender Shield",
+      "items": [
+        "One integrated solution",
+        "Unified configuration management",
+        "Open source and free",
+        "Smart resource scheduling",
+        "Low-latency responses"
+      ]
+    }
+  }
+}

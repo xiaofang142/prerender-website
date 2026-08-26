@@ -1,0 +1,317 @@
+{
+  "hero": {
+    "title": "竞品对比",
+    "subtitle": "了解 Prerender Shield 与其他解决方案的优势对比"
+  },
+  "intro": {
+    "text": "Prerender Shield 是一款创新的企业级 Web 应用中间件，将 OWASP Top 10 安全防护与智能渲染预热功能深度集成。与传统的多服务组合方案相比，Prerender Shield 提供了更简单、更高效、更经济的一体化解决方案。"
+  },
+  "featureComparison": {
+    "title": "功能对比表",
+    "headers": {
+      "feature": "功能特性",
+      "prerenderShield": "Prerender Shield",
+      "cloudflarePrerender": "Cloudflare WAF + Prerender.io",
+      "rendertron": "Rendertron",
+      "leichiWaf": "雷池 WAF"
+    },
+    "rows": [
+      {
+        "feature": "一体化解决方案",
+        "prerenderShield": "✅ 是",
+        "cloudflarePrerender": "❌ 否（需要多个服务组合）",
+        "rendertron": "❌ 否（需自行集成）",
+        "leichiWaf": "❌ 否（仅API网关）"
+      },
+      {
+        "feature": "企业级安全防护",
+        "prerenderShield": "✅ OWASP Top 10 全面防护",
+        "cloudflarePrerender": "✅ Cloudflare WAF",
+        "rendertron": "❌ 无",
+        "leichiWaf": "⚠️ 需插件扩展"
+      },
+      {
+        "feature": "智能预渲染",
+        "prerenderShield": "✅ 基于 Headless Chromium",
+        "cloudflarePrerender": "✅ Prerender.io",
+        "rendertron": "✅ 可自建",
+        "leichiWaf": "❌ 无"
+      },
+      {
+        "feature": "智能爬虫识别",
+        "prerenderShield": "✅ 基于 User-Agent 和行为模式",
+        "cloudflarePrerender": "✅ 基本识别",
+        "rendertron": "✅ 需自研",
+        "leichiWaf": "❌ 无"
+      },
+      {
+        "feature": "多级缓存系统",
+        "prerenderShield": "✅ Redis 高性能缓存",
+        "cloudflarePrerender": "✅ Cloudflare CDN 缓存",
+        "rendertron": "✅ 需自建",
+        "leichiWaf": "❌ 无"
+      },
+      {
+        "feature": "开源自托管",
+        "prerenderShield": "✅ 完全开源，支持私有化部署",
+        "cloudflarePrerender": "❌ 闭源 SaaS",
+        "rendertron": "✅ 开源，需自行维护",
+        "leichiWaf": "✅ 开源，但仅网关"
+      },
+      {
+        "feature": "成本结构",
+        "prerenderShield": "✅ 免费开源",
+        "cloudflarePrerender": "❌ 年费数千美元",
+        "rendertron": "✅ 免费，需自行维护",
+        "leichiWaf": "✅ 开源，需自行维护"
+      },
+      {
+        "feature": "配置复杂度",
+        "prerenderShield": "✅ 简单易用，统一配置",
+        "cloudflarePrerender": "❌ 复杂，需要多个服务配置",
+        "rendertron": "❌ 复杂，需自行搭建",
+        "leichiWaf": "❌ 复杂，需K8s运维"
+      },
+      {
+        "feature": "资源利用率",
+        "prerenderShield": "✅ 智能路由，按需渲染",
+        "cloudflarePrerender": "✅ 较好，但成本高",
+        "rendertron": "❌ 可能过度渲染，浪费资源",
+        "leichiWaf": "✅ 较好，但无预渲染"
+      },
+      {
+        "feature": "响应延迟",
+        "prerenderShield": "✅ 低延迟，本地部署",
+        "cloudflarePrerender": "✅ 较好，但依赖网络",
+        "rendertron": "❌ 可能较高，取决于部署",
+        "leichiWaf": "✅ 低延迟，本地部署"
+      }
+    ]
+  },
+  "advantages": {
+    "title": "核心优势对比",
+    "items": [
+      {
+        "title": "一体化设计",
+        "description": "将安全防护与预渲染功能深度集成，避免了多个服务组合的复杂性"
+      },
+      {
+        "title": "智能流量路由",
+        "description": "自动识别爬虫请求，按需渲染，提高资源利用率，降低成本"
+      },
+      {
+        "title": "开源自托管",
+        "description": "完全开源，支持私有化部署，数据完全自主可控，降低长期成本"
+      },
+      {
+        "title": "企业级安全",
+        "description": "全面防护 OWASP Top 10 威胁，提供实时威胁检测和详细审计日志"
+      },
+      {
+        "title": "高性能渲染",
+        "description": "基于 Headless Chromium 的高性能渲染引擎，支持并发控制和实例池管理"
+      },
+      {
+        "title": "多级缓存优化",
+        "description": "内存缓存 + Redis 缓存 + 本地文件缓存，提供高效的缓存策略"
+      }
+    ]
+  },
+  "marketPositioning": {
+    "title": "市场定位矩阵",
+    "description": "Prerender Shield 在市场上具有独特的定位，填补了现有产品的功能空白",
+    "headers": {
+      "type": "产品类型",
+      "product": "代表产品",
+      "security": "安全防护",
+      "rendering": "渲染预热",
+      "gateway": "综合网关",
+      "cost": "成本模式"
+    },
+    "rows": [
+      {
+        "type": "Prerender Shield",
+        "product": "本项目",
+        "security": "✅ 完整OWASP防护",
+        "rendering": "✅ 智能渲染预热",
+        "gateway": "✅ 多站点代理",
+        "cost": "1 站点免费"
+      },
+      {
+        "type": "纯WAF产品",
+        "product": "雷池、Cloudflare WAF",
+        "security": "✅ 企业级防护",
+        "rendering": "❌ 不支持",
+        "gateway": "❌ 仅安全检测",
+        "cost": "商业付费"
+      },
+      {
+        "type": "纯渲染产品",
+        "product": "Rendertron、Prerender.io",
+        "security": "❌ 无安全功能",
+        "rendering": "✅ 专业渲染",
+        "gateway": "❌ 仅渲染服务",
+        "cost": "开源/SAAS"
+      },
+      {
+        "type": "综合网关",
+        "product": "Nginx、Envoy、Traefik",
+        "security": "⚠️ 基础防护",
+        "rendering": "❌ 不支持",
+        "gateway": "✅ 完整网关",
+        "cost": "1 站点免费"
+      },
+      {
+        "type": "商业云服务",
+        "product": "AWS WAF + CloudFront",
+        "security": "✅ 云端防护",
+        "rendering": "⚠️ 有限支持",
+        "gateway": "✅ 完整CDN",
+        "cost": "按量付费"
+      }
+    ]
+  },
+  "performance": {
+    "title": "性能对比",
+    "description": "Prerender Shield 在缓存命中率和并发处理方面表现优异",
+    "headers": {
+      "metric": "指标",
+      "prerenderShield": "Prerender Shield",
+      "rendertron": "Rendertron",
+      "prerenderIo": "Prerender.io"
+    },
+    "rows": [
+      {
+        "metric": "首次渲染延迟",
+        "prerenderShield": "300-500ms",
+        "rendertron": "500-800ms",
+        "prerenderIo": "200-400ms"
+      },
+      {
+        "metric": "缓存命中率",
+        "prerenderShield": "95%+",
+        "rendertron": "85%+",
+        "prerenderIo": "90%+"
+      },
+      {
+        "metric": "内存消耗",
+        "prerenderShield": "中等（资源池优化）",
+        "rendertron": "较高（每次新建实例）",
+        "prerenderIo": "云服务托管"
+      },
+      {
+        "metric": "并发处理能力",
+        "prerenderShield": "50+ 请求/秒",
+        "rendertron": "20+ 请求/秒",
+        "prerenderIo": "按套餐限制"
+      }
+    ]
+  },
+  "security": {
+    "title": "安全能力对比",
+    "description": "Prerender Shield 提供完整 OWASP Top 10 防护，同时具备开源自托管优势",
+    "headers": {
+      "feature": "安全特性",
+      "prerenderShield": "Prerender Shield",
+      "cloudflareWaf": "Cloudflare WAF",
+      "leichiWaf": "雷池 WAF"
+    },
+    "rows": [
+      {
+        "feature": "OWASP 覆盖",
+        "prerenderShield": "Top 10 完整覆盖",
+        "cloudflareWaf": "Top 10 完整覆盖",
+        "leichiWaf": "Top 10 完整覆盖"
+      },
+      {
+        "feature": "自定义规则",
+        "prerenderShield": "✅ 支持",
+        "cloudflareWaf": "✅ 支持",
+        "leichiWaf": "✅ 支持"
+      },
+      {
+        "feature": "实时更新",
+        "prerenderShield": "社区更新",
+        "cloudflareWaf": "✅ 云端实时更新",
+        "leichiWaf": "✅ 定期更新"
+      },
+      {
+        "feature": "审计日志",
+        "prerenderShield": "✅ 完整记录",
+        "cloudflareWaf": "✅ 企业版",
+        "leichiWaf": "✅ 支持"
+      },
+      {
+        "feature": "DDoS 防护",
+        "prerenderShield": "基础限流",
+        "cloudflareWaf": "✅ 专业防护",
+        "leichiWaf": "✅ 专业防护"
+      },
+      {
+        "feature": "开源自托管",
+        "prerenderShield": "✅ 完全开源",
+        "cloudflareWaf": "❌ 闭源SaaS",
+        "leichiWaf": "❌ 闭源"
+      }
+    ]
+  },
+  "cost": {
+    "title": "成本对比",
+    "description": "Prerender Shield 单站点免费使用，显著降低企业长期运维成本",
+    "headers": {
+      "plan": "对比方案",
+      "annualCost": "年化成本",
+      "deploymentComplexity": "部署复杂度",
+      "maintenanceCost": "运维成本"
+    },
+    "rows": [
+      {
+        "plan": "Prerender Shield",
+        "annualCost": "0元",
+        "deploymentComplexity": "低（一键部署）",
+        "maintenanceCost": "低（单系统运维）"
+      },
+      {
+        "plan": "雷池WAF + Rendertron",
+        "annualCost": "约2000元+",
+        "deploymentComplexity": "高（多系统集成）",
+        "maintenanceCost": "高（多系统运维）"
+      },
+      {
+        "plan": "Cloudflare + Prerender.io",
+        "annualCost": "5000元+",
+        "deploymentComplexity": "中（云服务配置）",
+        "maintenanceCost": "中（云服务管理）"
+      }
+    ]
+  },
+  "scenarios": {
+    "title": "适用场景分析",
+    "cards": {
+      "suitable": {
+        "title": "适合使用 Prerender Shield 的场景",
+        "items": [
+          "前后端分离架构的企业级 Web 应用",
+          "需要同时进行 SEO 优化和安全防护的网站",
+          "对数据隐私要求高，需要私有化部署的场景",
+          "希望降低运维成本，简化架构的团队",
+          "需要高性能预渲染的大型网站"
+        ]
+      },
+      "alternatives": {
+        "title": "适合其他解决方案的场景",
+        "items": [
+          "仅需要简单预渲染的小型网站（Rendertron）",
+          "仅需要安全防护的传统网站（雷池 WAF）",
+          "不介意高成本且需要全球 CDN 的场景（Cloudflare WAF + Prerender.io）"
+        ]
+      }
+    }
+  },
+  "cta": {
+    "title": "为什么选择 Prerender Shield？",
+    "description": "Prerender Shield 提供了一体化的解决方案，将企业级安全防护与智能预渲染功能深度集成，帮助您降低运维成本，提高 Web 应用的安全性和 SEO 表现。",
+    "deploy": "立即部署",
+    "source": "查看源码"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "startInstall": "Get Started",
+  "viewSource": "View Source",
+  "learnMore": "Learn More",
+  "copy": "Copy",
+  "copied": "Copied ✓",
+  "close": "Close",
+  "getStarted": "Get Started",
+  "readDocs": "Read Docs",
+  "contactUs": "Contact Us",
+  "backHome": "Back Home",
+  "articleNotFound": "Article Not Found",
+  "uncategorized": "Uncategorized",
+  "articleNotFoundDesc": "No article found with ID {id}. The content may have been moved or the link is incorrect.",
+  "articleNotFoundHint": "Please choose another article from the documentation.",
+  "relatedArticles": "Related Articles",
+  "ctaTitle": "Ready to use Prerender Shield?",
+  "ctaDescription": "Deploy Prerender Shield now for enterprise-grade security and SEO optimization for your web apps"
+}

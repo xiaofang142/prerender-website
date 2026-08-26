@@ -1,134 +1,90 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-const comparisonData = ref([
-  {
-    feature: '一体化解决方案',
-    prerenderShield: '✅ 是',
-    cloudflarePrerender: '❌ 否（需要多个服务组合）',
-    selfBuilt: '❌ 否（需自行集成）',
-    apisix: '❌ 否（仅API网关）'
-  },
-  {
-    feature: '企业级安全防护',
-    prerenderShield: '✅ OWASP Top 10 全面防护',
-    cloudflarePrerender: '✅ Cloudflare WAF',
-    selfBuilt: '❌ 无',
-    apisix: '⚠️ 需插件扩展'
-  },
-  {
-    feature: '智能预渲染',
-    prerenderShield: '✅ 基于 Headless Chromium',
-    cloudflarePrerender: '✅ Prerender.io',
-    selfBuilt: '✅ 可自建',
-    apisix: '❌ 无'
-  },
-  {
-    feature: '智能爬虫识别',
-    prerenderShield: '✅ 基于 User-Agent 和行为模式',
-    cloudflarePrerender: '✅ 基本识别',
-    selfBuilt: '✅ 需自研',
-    apisix: '❌ 无'
-  },
-  {
-    feature: '多级缓存系统',
-    prerenderShield: '✅ Redis 高性能缓存',
-    cloudflarePrerender: '✅ Cloudflare CDN 缓存',
-    selfBuilt: '✅ 需自建',
-    apisix: '❌ 无'
-  },
-  {
-    feature: '开源自托管',
-    prerenderShield: '✅ 完全开源，支持私有化部署',
-    cloudflarePrerender: '❌ 闭源 SaaS',
-    selfBuilt: '✅ 开源，需自行维护',
-    apisix: '✅ 开源，但仅网关'
-  },
-  {
-    feature: '成本结构',
-    prerenderShield: '✅ 免费开源',
-    cloudflarePrerender: '❌ 年费数千美元',
-    selfBuilt: '✅ 免费，需自行维护',
-    apisix: '✅ 开源，需自行维护'
-  },
-  {
-    feature: '配置复杂度',
-    prerenderShield: '✅ 简单易用，统一配置',
-    cloudflarePrerender: '❌ 复杂，需要多个服务配置',
-    selfBuilt: '❌ 复杂，需自行搭建',
-    apisix: '❌ 复杂，需K8s运维'
-  },
-  {
-    feature: '资源利用率',
-    prerenderShield: '✅ 智能路由，按需渲染',
-    cloudflarePrerender: '✅ 较好，但成本高',
-    selfBuilt: '❌ 可能过度渲染，浪费资源',
-    apisix: '✅ 较好，但无预渲染'
-  },
-  {
-    feature: '响应延迟',
-    prerenderShield: '✅ 低延迟，本地部署',
-    cloudflarePrerender: '✅ 较好，但依赖网络',
-    selfBuilt: '❌ 可能较高，取决于部署',
-    apisix: '✅ 低延迟，本地部署'
-  }
-])
+const { t, tm } = useI18n()
 
-const coreAdvantages = ref([
-  {
-    title: '一体化设计',
-    description: '将安全防护与预渲染功能深度集成，避免了多个服务组合的复杂性',
-    icon: '🔄'
-  },
-  {
-    title: '智能流量路由',
-    description: '自动识别爬虫请求，按需渲染，提高资源利用率，降低成本',
-    icon: '🤖'
-  },
-  {
-    title: '开源自托管',
-    description: '完全开源，支持私有化部署，数据完全自主可控，降低长期成本',
-    icon: '🔓'
-  },
-  {
-    title: '企业级安全',
-    description: '全面防护 OWASP Top 10 威胁，提供实时威胁检测和详细审计日志',
-    icon: '🛡️'
-  },
-  {
-    title: '高性能渲染',
-    description: '基于 Headless Chromium 的高性能渲染引擎，支持并发控制和实例池管理',
-    icon: '⚡'
-  },
-  {
-    title: '多级缓存优化',
-    description: '内存缓存 + Redis 缓存 + 本地文件缓存，提供高效的缓存策略',
-    icon: '💾'
-  }
-])
+interface FeatureRow {
+  feature: string
+  prerenderShield: string
+  cloudflarePrerender: string
+  rendertron: string
+  leichiWaf: string
+}
 
-const scenarios = ref([
-  {
-    type: '适合使用 Prerender Shield 的场景',
-    icon: '✅',
-    items: [
-      '前后端分离架构的企业级 Web 应用',
-      '需要同时进行 SEO 优化和安全防护的网站',
-      '对数据隐私要求高，需要私有化部署的场景',
-      '希望降低运维成本，简化架构的团队',
-      '需要高性能预渲染的大型网站'
-    ]
-  },
-  {
-    type: '适合其他解决方案的场景',
-    icon: '🔄',
-    items: [
-      '仅需要简单预渲染的小型网站（Rendertron）',
-      '仅需要安全防护的传统网站（雷池 WAF）',
-      '不介意高成本且需要全球 CDN 的场景（Cloudflare WAF + Prerender.io）'
-    ]
-  }
-])
+const featureRows = computed(() =>
+  tm('competitorComparison.featureComparison.rows') as unknown as FeatureRow[],
+)
+
+const ADVANTAGE_ICONS = ['🔄', '🤖', '🔓', '🛡️', '⚡', '💾']
+
+const advantages = computed(() =>
+  (tm('competitorComparison.advantages.items') as unknown as { title: string; description: string }[])
+    .map((item, index) => ({ ...item, icon: ADVANTAGE_ICONS[index] })),
+)
+
+interface MarketRow {
+  type: string
+  product: string
+  security: string
+  rendering: string
+  gateway: string
+  cost: string
+}
+
+const marketRows = computed(() =>
+  (tm('competitorComparison.marketPositioning.rows') as unknown as MarketRow[]).map((row, index) => ({
+    ...row,
+    highlight: index === 0,
+  })),
+)
+
+interface PerformanceRow {
+  metric: string
+  prerenderShield: string
+  rendertron: string
+  prerenderIo: string
+}
+
+const performanceRows = computed(() =>
+  tm('competitorComparison.performance.rows') as unknown as PerformanceRow[],
+)
+
+interface SecurityRow {
+  feature: string
+  prerenderShield: string
+  cloudflareWaf: string
+  leichiWaf: string
+}
+
+const securityRows = computed(() =>
+  tm('competitorComparison.security.rows') as unknown as SecurityRow[],
+)
+
+interface CostRow {
+  plan: string
+  annualCost: string
+  deploymentComplexity: string
+  maintenanceCost: string
+}
+
+const costRows = computed(() =>
+  (tm('competitorComparison.cost.rows') as unknown as CostRow[]).map((row, index) => ({
+    ...row,
+    highlight: index === 0,
+  })),
+)
+
+const SCENARIO_CARDS = [
+  { key: 'suitable', icon: '✅' },
+  { key: 'alternatives', icon: '🔄' },
+]
+
+const scenarioCards = SCENARIO_CARDS.map((card) => ({
+  ...card,
+  title: t(`competitorComparison.scenarios.cards.${card.key}.title`),
+  items: tm(`competitorComparison.scenarios.cards.${card.key}.items`) as unknown as string[],
+}))
 </script>
 
 <template>
@@ -136,8 +92,8 @@ const scenarios = ref([
     <!-- Hero Section -->
     <section class="page-hero">
       <div class="container">
-        <h1 class="page-title gradient-text">竞品对比</h1>
-        <p class="page-subtitle">了解 Prerender Shield 与其他解决方案的优势对比</p>
+        <h1 class="page-title gradient-text">{{ t('competitorComparison.hero.title') }}</h1>
+        <p class="page-subtitle">{{ t('competitorComparison.hero.subtitle') }}</p>
       </div>
     </section>
 
@@ -145,10 +101,7 @@ const scenarios = ref([
     <section class="introduction-section">
       <div class="container">
         <div class="cyber-card">
-          <p class="intro-text">
-            Prerender Shield 是一款创新的企业级 Web 应用中间件，将 OWASP Top 10 安全防护与智能渲染预热功能深度集成。
-            与传统的多服务组合方案相比，Prerender Shield 提供了更简单、更高效、更经济的一体化解决方案。
-          </p>
+          <p class="intro-text">{{ t('competitorComparison.intro.text') }}</p>
         </div>
       </div>
     </section>
@@ -156,25 +109,25 @@ const scenarios = ref([
     <!-- Comparison Table -->
     <section class="comparison-table-section">
       <div class="container">
-        <h2 class="section-title gradient-text">功能对比表</h2>
+        <h2 class="section-title gradient-text">{{ t('competitorComparison.featureComparison.title') }}</h2>
         <div class="comparison-table-wrapper">
           <table class="comparison-table cyber-card">
             <thead>
               <tr>
-                <th class="feature-header">功能特性</th>
-                <th class="product-header prerender-shield">Prerender Shield</th>
-                <th class="product-header cloudflare">Cloudflare WAF + Prerender.io</th>
-                <th class="product-header selfBuilt">Rendertron</th>
-                <th class="product-header leichi">雷池 WAF</th>
+                <th class="feature-header">{{ t('competitorComparison.featureComparison.headers.feature') }}</th>
+                <th class="product-header prerender-shield">{{ t('competitorComparison.featureComparison.headers.prerenderShield') }}</th>
+                <th class="product-header cloudflare">{{ t('competitorComparison.featureComparison.headers.cloudflarePrerender') }}</th>
+                <th class="product-header selfBuilt">{{ t('competitorComparison.featureComparison.headers.rendertron') }}</th>
+                <th class="product-header leichi">{{ t('competitorComparison.featureComparison.headers.leichiWaf') }}</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(item, index) in comparisonData" :key="index" class="comparison-row">
+              <tr v-for="(item, index) in featureRows" :key="index" class="comparison-row">
                 <td class="feature-cell">{{ item.feature }}</td>
                 <td class="product-cell prerender-shield">{{ item.prerenderShield }}</td>
                 <td class="product-cell cloudflare">{{ item.cloudflarePrerender }}</td>
-                <td class="product-cell selfBuilt">{{ item.selfBuilt }}</td>
-                <td class="product-cell leichi">{{ item.apisix }}</td>
+                <td class="product-cell selfBuilt">{{ item.rendertron }}</td>
+                <td class="product-cell leichi">{{ item.leichiWaf }}</td>
               </tr>
             </tbody>
           </table>
@@ -185,9 +138,9 @@ const scenarios = ref([
     <!-- Core Advantages -->
     <section class="advantages-section">
       <div class="container">
-        <h2 class="section-title gradient-text">核心优势对比</h2>
+        <h2 class="section-title gradient-text">{{ t('competitorComparison.advantages.title') }}</h2>
         <div class="advantages-grid">
-          <div v-for="(advantage, index) in coreAdvantages" :key="index" class="advantage-card cyber-card">
+          <div v-for="(advantage, index) in advantages" :key="index" class="advantage-card cyber-card">
             <div class="advantage-icon">{{ advantage.icon }}</div>
             <h3 class="advantage-title">{{ advantage.title }}</h3>
             <p class="advantage-description">{{ advantage.description }}</p>
@@ -196,38 +149,118 @@ const scenarios = ref([
       </div>
     </section>
 
+    <!-- Market Positioning Matrix -->
+    <section class="market-positioning-section">
+      <div class="container">
+        <h2 class="section-title gradient-text">{{ t('competitorComparison.marketPositioning.title') }}</h2>
+        <p class="section-description">{{ t('competitorComparison.marketPositioning.description') }}</p>
+        <div class="comparison-table-wrapper">
+          <table class="comparison-table cyber-card">
+            <thead>
+              <tr>
+                <th class="feature-header">{{ t('competitorComparison.marketPositioning.headers.type') }}</th>
+                <th class="feature-header">{{ t('competitorComparison.marketPositioning.headers.product') }}</th>
+                <th class="feature-header">{{ t('competitorComparison.marketPositioning.headers.security') }}</th>
+                <th class="feature-header">{{ t('competitorComparison.marketPositioning.headers.rendering') }}</th>
+                <th class="feature-header">{{ t('competitorComparison.marketPositioning.headers.gateway') }}</th>
+                <th class="feature-header">{{ t('competitorComparison.marketPositioning.headers.cost') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(item, index) in marketRows" :key="index" class="comparison-row" :class="{ 'highlight-row': item.highlight }">
+                <td class="feature-cell" :class="{ 'highlight-text': item.highlight }">{{ item.type }}</td>
+                <td>{{ item.product }}</td>
+                <td>{{ item.security }}</td>
+                <td>{{ item.rendering }}</td>
+                <td>{{ item.gateway }}</td>
+                <td>{{ item.cost }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Comparison -->
+    <section class="performance-section">
+      <div class="container">
+        <h2 class="section-title gradient-text">{{ t('competitorComparison.performance.title') }}</h2>
+        <p class="section-description">{{ t('competitorComparison.performance.description') }}</p>
+        <div class="comparison-table-wrapper">
+          <table class="comparison-table cyber-card">
+            <thead>
+              <tr>
+                <th class="feature-header">{{ t('competitorComparison.performance.headers.metric') }}</th>
+                <th class="product-header prerender-shield">{{ t('competitorComparison.performance.headers.prerenderShield') }}</th>
+                <th class="product-header selfBuilt">{{ t('competitorComparison.performance.headers.rendertron') }}</th>
+                <th class="product-header cloudflare">{{ t('competitorComparison.performance.headers.prerenderIo') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(item, index) in performanceRows" :key="index" class="comparison-row">
+                <td class="feature-cell">{{ item.metric }}</td>
+                <td class="product-cell prerender-shield">{{ item.prerenderShield }}</td>
+                <td class="product-cell selfBuilt">{{ item.rendertron }}</td>
+                <td class="product-cell cloudflare">{{ item.prerenderIo }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Capability Comparison -->
+    <section class="security-section">
+      <div class="container">
+        <h2 class="section-title gradient-text">{{ t('competitorComparison.security.title') }}</h2>
+        <p class="section-description">{{ t('competitorComparison.security.description') }}</p>
+        <div class="comparison-table-wrapper">
+          <table class="comparison-table cyber-card">
+            <thead>
+              <tr>
+                <th class="feature-header">{{ t('competitorComparison.security.headers.feature') }}</th>
+                <th class="product-header prerender-shield">{{ t('competitorComparison.security.headers.prerenderShield') }}</th>
+                <th class="product-header cloudflare">{{ t('competitorComparison.security.headers.cloudflareWaf') }}</th>
+                <th class="product-header leichi">{{ t('competitorComparison.security.headers.leichiWaf') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(item, index) in securityRows" :key="index" class="comparison-row">
+                <td class="feature-cell">{{ item.feature }}</td>
+                <td class="product-cell prerender-shield">{{ item.prerenderShield }}</td>
+                <td class="product-cell cloudflare">{{ item.cloudflareWaf }}</td>
+                <td class="product-cell leichi">{{ item.leichiWaf }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- Cost Comparison -->
     <section class="cost-section">
       <div class="container">
-        <h2 class="section-title gradient-text">成本对比</h2>
-        <div class="cost-cards">
-          <div class="cost-card cyber-card">
-            <h3 class="cost-title">Prerender Shield</h3>
-            <div class="cost-value gradient-text">免费开源</div>
-            <div class="cost-details">
-              <p>完全开源，支持私有化部署</p>
-              <p>无订阅费用，仅需服务器成本</p>
-              <p>适合长期使用，成本可控</p>
-            </div>
-          </div>
-          <div class="cost-card cyber-card">
-            <h3 class="cost-title">Cloudflare WAF + Prerender.io</h3>
-            <div class="cost-value gradient-text">年费数千美元</div>
-            <div class="cost-details">
-              <p>Cloudflare Enterprise 套餐：$200+ 每月</p>
-              <p>Prerender.io 企业版：$199+ 每月</p>
-              <p>长期使用成本高昂</p>
-            </div>
-          </div>
-          <div class="cost-card cyber-card">
-            <h3 class="cost-title">Rendertron + 自建 WAF</h3>
-            <div class="cost-value gradient-text">中等成本</div>
-            <div class="cost-details">
-              <p>Rendertron 开源免费</p>
-              <p>需要自行部署和维护</p>
-              <p>需要额外配置 WAF 服务</p>
-            </div>
-          </div>
+        <h2 class="section-title gradient-text">{{ t('competitorComparison.cost.title') }}</h2>
+        <p class="section-description">{{ t('competitorComparison.cost.description') }}</p>
+        <div class="comparison-table-wrapper">
+          <table class="comparison-table cyber-card">
+            <thead>
+              <tr>
+                <th class="feature-header">{{ t('competitorComparison.cost.headers.plan') }}</th>
+                <th class="feature-header">{{ t('competitorComparison.cost.headers.annualCost') }}</th>
+                <th class="feature-header">{{ t('competitorComparison.cost.headers.deploymentComplexity') }}</th>
+                <th class="feature-header">{{ t('competitorComparison.cost.headers.maintenanceCost') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(item, index) in costRows" :key="index" class="comparison-row" :class="{ 'highlight-row': item.highlight }">
+                <td class="feature-cell" :class="{ 'highlight-text': item.highlight }">{{ item.plan }}</td>
+                <td :class="{ 'highlight-text': item.highlight }">{{ item.annualCost }}</td>
+                <td>{{ item.deploymentComplexity }}</td>
+                <td>{{ item.maintenanceCost }}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -235,12 +268,12 @@ const scenarios = ref([
     <!-- Scenarios -->
     <section class="scenarios-section">
       <div class="container">
-        <h2 class="section-title gradient-text">适用场景分析</h2>
+        <h2 class="section-title gradient-text">{{ t('competitorComparison.scenarios.title') }}</h2>
         <div class="scenarios-grid">
-          <div v-for="(scenario, index) in scenarios" :key="index" class="scenario-card cyber-card">
+          <div v-for="(scenario, index) in scenarioCards" :key="index" class="scenario-card cyber-card">
             <div class="scenario-header">
               <span class="scenario-icon">{{ scenario.icon }}</span>
-              <h3 class="scenario-title">{{ scenario.type }}</h3>
+              <h3 class="scenario-title">{{ scenario.title }}</h3>
             </div>
             <ul class="scenario-list">
               <li v-for="(item, itemIndex) in scenario.items" :key="itemIndex" class="scenario-item">
@@ -257,18 +290,15 @@ const scenarios = ref([
     <section class="cta-section">
       <div class="container">
         <div class="cyber-card">
-          <h2 class="cta-title">为什么选择 Prerender Shield？</h2>
-          <p class="cta-description">
-            Prerender Shield 提供了一体化的解决方案，将企业级安全防护与智能预渲染功能深度集成，
-            帮助您降低运维成本，提高 Web 应用的安全性和 SEO 表现。
-          </p>
+          <h2 class="cta-title">{{ t('competitorComparison.cta.title') }}</h2>
+          <p class="cta-description">{{ t('competitorComparison.cta.description') }}</p>
           <div class="cta-actions">
             <router-link to="/installation" class="cyber-button">
-              立即部署
+              {{ t('competitorComparison.cta.deploy') }}
             </router-link>
-            <router-link to="https://gitee.com/xhpmayun/prerender-shield" target="_blank" class="cyber-button">
-              查看源码
-            </router-link>
+            <a href="https://gitee.com/xhpmayun/prerender-shield" target="_blank" rel="noopener" class="cyber-button">
+              {{ t('competitorComparison.cta.source') }}
+            </a>
           </div>
         </div>
       </div>
@@ -306,6 +336,47 @@ const scenarios = ref([
   font-size: 1.1rem;
   line-height: 1.8;
   color: var(--text-secondary);
+}
+
+/* Section Description */
+.section-description {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+}
+
+/* Market Positioning Matrix */
+.market-positioning-section {
+  padding: 60px 0;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Performance Comparison */
+.performance-section {
+  padding: 60px 0;
+}
+
+/* Security Capability Comparison */
+.security-section {
+  padding: 60px 0;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Highlight Row */
+.highlight-row {
+  background: rgba(0, 255, 136, 0.08) !important;
+}
+
+.highlight-row:hover {
+  background: rgba(0, 255, 136, 0.12) !important;
+}
+
+.highlight-text {
+  color: var(--accent) !important;
+  font-weight: bold;
 }
 
 /* Comparison Table */
@@ -419,48 +490,6 @@ const scenarios = ref([
 /* Cost Comparison */
 .cost-section {
   padding: 60px 0;
-}
-
-.cost-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-  margin-top: 40px;
-}
-
-.cost-card {
-  text-align: center;
-  transition: all 0.3s ease;
-}
-
-.cost-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 0 25px var(--accent);
-}
-
-.cost-title {
-  font-size: 1.5rem;
-  margin-bottom: 15px;
-  color: var(--text-primary);
-}
-
-.cost-value {
-  font-size: 2.5rem;
-  font-weight: bold;
-  margin-bottom: 20px;
-}
-
-.cost-details {
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
-.cost-details p {
-  margin-bottom: 10px;
-}
-
-.cost-details p:last-child {
-  margin-bottom: 0;
 }
 
 /* Scenarios */
@@ -579,28 +608,23 @@ const scenarios = ref([
   .page-title {
     font-size: 2.5rem;
   }
-  
+
   .advantages-grid,
-  .cost-cards,
   .scenarios-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .comparison-table th,
   .comparison-table td {
     padding: 12px 15px;
     font-size: 0.9rem;
   }
-  
+
   .feature-header,
   .product-header {
     min-width: 150px;
   }
-  
-  .cost-value {
-    font-size: 2rem;
-  }
-  
+
   .cta-actions {
     flex-direction: column;
     align-items: center;
@@ -613,7 +637,7 @@ const scenarios = ref([
     padding: 10px 8px;
     font-size: 0.85rem;
   }
-  
+
   .feature-header,
   .product-header {
     min-width: 120px;

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import LanguageSwitcher from './LanguageSwitcher.vue'
+
 const isMenuOpen = ref(false)
 </script>
 
@@ -11,22 +13,28 @@ const isMenuOpen = ref(false)
         <span class="brand-text">Prerender Shield</span>
       </router-link>
 
-      <div class="nav-links" :class="{ open: isMenuOpen }">
-        <router-link to="/" class="nav-link">首页</router-link>
-        <router-link to="/installation" class="nav-link">安装</router-link>
-        <router-link to="/features" class="nav-link">功能</router-link>
-        <router-link to="/competitor-comparison" class="nav-link">对比</router-link>
-        <router-link to="/tech-doc" class="nav-link">文档</router-link>
+      <div class="nav-links" :class="{ open: isMenuOpen }" @click="isMenuOpen = false">
+        <router-link to="/" class="nav-link">{{ $t('nav.home') }}</router-link>
+        <router-link to="/features" class="nav-link">{{ $t('nav.features') }}</router-link>
+        <router-link to="/pain-points" class="nav-link">{{ $t('nav.painPoints') }}</router-link>
+        <router-link to="/tech-principle" class="nav-link">{{ $t('nav.techPrinciple') }}</router-link>
+        <router-link to="/competitor-comparison" class="nav-link">{{ $t('nav.comparison') }}</router-link>
+        <router-link to="/pricing" class="nav-link">{{ $t('nav.pricing') }}</router-link>
+        <router-link to="/installation" class="nav-link">{{ $t('nav.installation') }}</router-link>
+        <router-link to="/tech-doc" class="nav-link">{{ $t('nav.docs') }}</router-link>
+        <LanguageSwitcher />
       </div>
 
-      <button class="menu-btn" @click="isMenuOpen = !isMenuOpen">☰</button>
+      <button class="menu-btn" :aria-expanded="isMenuOpen" :aria-label="$t('nav.toggleMenu')" @click="isMenuOpen = !isMenuOpen">☰</button>
     </div>
   </nav>
 </template>
 
 <style scoped>
 .navbar {
-  background: var(--bg-secondary);
+  background: color-mix(in srgb, var(--bg-secondary) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-color);
   position: sticky; top: 0; z-index: 100;
 }
@@ -39,7 +47,7 @@ const isMenuOpen = ref(false)
 .brand-icon { font-size: 1.3rem; }
 .brand-text { font-size: 1rem; font-weight: 600; }
 
-.nav-links { display: flex; gap: 24px; }
+.nav-links { display: flex; gap: 24px; align-items: center; }
 .nav-link {
   color: var(--text-muted); text-decoration: none; font-size: 0.9rem;
   padding: 4px 0; border-bottom: 1px solid transparent; transition: all 0.2s;

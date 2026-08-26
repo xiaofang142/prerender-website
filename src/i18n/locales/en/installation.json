@@ -1,0 +1,213 @@
+{
+  "hero": {
+    "title": "One-Click Install",
+    "subtitle": "Copy the command to your server terminal and let it handle the deployment"
+  },
+  "quickStart": {
+    "label": "🚀 Deploy in One Minute",
+    "copy": "Copy",
+    "autoDetectLabel": "Auto-detected by the script:",
+    "tags": [
+      "Docker found → Docker Compose",
+      "Go + Node found → Build from source",
+      "Clean environment → Precompiled binary"
+    ],
+    "steps": [
+      {
+        "title": "Connect to Your Server",
+        "desc": "SSH into your Linux server"
+      },
+      {
+        "title": "Paste the Command",
+        "desc": "Paste the one-click install command above and press Enter"
+      },
+      {
+        "title": "Open the Ports",
+        "desc": "Configure your firewall / security group as guided below"
+      },
+      {
+        "title": "Access the Console",
+        "desc": "Open http://YOUR_SERVER_IP:9597 in your browser"
+      }
+    ]
+  },
+  "requirements": {
+    "title": "System Requirements",
+    "subtitle": "Make sure your server meets these minimum requirements before deploying",
+    "columns": {
+      "component": "Component",
+      "minimum": "Minimum",
+      "recommended": "Recommended"
+    },
+    "rows": [
+      {
+        "component": "OS",
+        "minimum": "Linux Ubuntu 20.04+ / CentOS 8+ / macOS 12+",
+        "recommended": "Ubuntu 22.04 LTS"
+      },
+      {
+        "component": "CPU",
+        "minimum": "2 cores",
+        "recommended": "4 cores"
+      },
+      {
+        "component": "Memory",
+        "minimum": "4 GB",
+        "recommended": "8 GB"
+      },
+      {
+        "component": "Disk",
+        "minimum": "10 GB",
+        "recommended": "20 GB (SSD)"
+      },
+      {
+        "component": "Architecture",
+        "minimum": "x86_64, arm64",
+        "recommended": "x86_64"
+      }
+    ]
+  },
+  "scripts": {
+    "title": "Script System",
+    "subtitle": "Prerender Shield uses a three-stage deployment model: developer builds → user installs → user starts",
+    "columns": {
+      "script": "Script",
+      "role": "Role",
+      "function": "Function"
+    },
+    "rows": {
+      "build.sh": {
+        "role": "Developer build script",
+        "desc": "Builds frontend and backend, producing multi-platform binaries"
+      },
+      "install.sh": {
+        "role": "User install script",
+        "desc": "Installs dependencies and configures the app from precompiled packages"
+      },
+      "start.sh": {
+        "role": "User start script",
+        "desc": "Starts, stops, and restarts the app with built-in health checks"
+      }
+    }
+  },
+  "directory": {
+    "title": "Directory Structure",
+    "subtitle": "Overview of the core project directories",
+    "tree": "prerender-shield/\n├── bin/                        # Build artifacts (multi-platform binaries)\n│   ├── linux-amd64/            # Linux x86_64\n│   ├── linux-arm64/            # Linux ARM64\n│   └── darwin-arm64/           # macOS ARM64\n├── cmd/api/main.go             # Main entry point\n├── configs/config.example.yml  # Config template\n├── data/                       # Data directory (generated at runtime)\n│   ├── prerender-shield.pid    # Process PID\n│   └── prerender-shield.log    # Log file\n├── web/                        # Frontend source\n│   └── dist/                   # Frontend build output\n├── build.sh                    # Developer build script\n├── install.sh                  # User install script\n└── start.sh                    # User start script"
+  },
+  "services": {
+    "title": "Service Management",
+    "subtitle": "Manage the service lifecycle with the start.sh script",
+    "actions": {
+      "start": "Start Service",
+      "restart": "Restart Service",
+      "stop": "Stop Service",
+      "status": "Check Status"
+    },
+    "portsTitle": "Service Ports",
+    "columns": {
+      "service": "Service",
+      "port": "Port",
+      "desc": "Description"
+    },
+    "rows": [
+      {
+        "service": "Admin UI",
+        "port": "9597",
+        "desc": "Web admin console"
+      },
+      {
+        "service": "API Server",
+        "port": "9598",
+        "desc": "Backend REST API"
+      },
+      {
+        "service": "Redis",
+        "port": "6379",
+        "desc": "Cache database (local only)"
+      },
+      {
+        "service": "Prometheus",
+        "port": "9090",
+        "desc": "Metrics exposure (optional)"
+      }
+    ]
+  },
+  "firewall": {
+    "title": "Firewall & Port Configuration",
+    "subtitle": "The following ports must be open after installation to access the admin console and API",
+    "columns": {
+      "port": "Port",
+      "service": "Service",
+      "required": "Required?"
+    },
+    "rows": [
+      {
+        "port": "9597",
+        "service": "Admin Console (Web)",
+        "required": "✅ Required",
+        "openToPublic": true
+      },
+      {
+        "port": "9598",
+        "service": "API Server",
+        "required": "✅ Required",
+        "openToPublic": true
+      },
+      {
+        "port": "6379",
+        "service": "Redis",
+        "required": "Internal network only",
+        "openToPublic": false
+      },
+      {
+        "port": "80/443",
+        "service": "Nginx (optional)",
+        "required": "As needed",
+        "openToPublic": false
+      }
+    ],
+    "systemTitle": "System Firewall",
+    "cloudTitle": "Cloud Security Groups",
+    "cloudGuides": {
+      "aliyun": {
+        "platform": "Alibaba Cloud ECS",
+        "step": "Security Groups → Inbound → Add Rule"
+      },
+      "tencent": {
+        "platform": "Tencent Cloud CVM",
+        "step": "Security Groups → Inbound Rules → Add Rule"
+      },
+      "aws": {
+        "platform": "AWS EC2",
+        "step": "Security Groups → Inbound Rules → Add Rule"
+      },
+      "huawei": {
+        "platform": "Huawei Cloud ECS",
+        "step": "Security Groups → Inbound → Add Rule"
+      }
+    },
+    "actionLabel": "Steps:",
+    "portsLabel": "Ports:",
+    "viewDocs": "View docs →"
+  },
+  "verify": {
+    "title": "Verify the Installation",
+    "subtitle": "Run the following commands to confirm the service is running properly",
+    "status": {
+      "title": "1. Check Service Status"
+    },
+    "health": {
+      "title": "2. Health Check Endpoint",
+      "expect": "# Expected response: {'{\"status\":\"ok\",\"timestamp\":\"...\"}'}"
+    },
+    "version": {
+      "title": "3. Version Info Endpoint",
+      "expect": "# Expected response: {'{\"version\":\"3.0.0\",\"build\":\"...\"}'}"
+    },
+    "console": {
+      "title": "4. Access the Admin Console",
+      "code": "# Open in your browser: http://YOUR_SERVER_IP:9597\n# On first visit, enter the username and password you want to use on the login page; the system will create it as the admin account (there is no preset default account)."
+    }
+  }
+}

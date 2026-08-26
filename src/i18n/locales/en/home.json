@@ -1,0 +1,124 @@
+{
+  "hero": {
+    "badge": "Open Source · Self-Hosted · MIT Licensed",
+    "subtitle": "WAF firewall + prerendering engine. One binary, done.",
+    "installLabel": "🚀 One-Line Install",
+    "copy": "Copy",
+    "copied": "✓ Copied",
+    "installHint": "Linux / macOS supported · Auto-detects Docker / source / binary",
+    "deployGuide": "View Deployment Guide →",
+    "featuresAnchor": "Features"
+  },
+  "stats": {
+    "cacheHitRate": "Cache hit rate",
+    "firstRenderLatency": "First-render latency",
+    "concurrency": "Concurrent req/sec",
+    "knownVulnerabilities": "Known vulnerabilities",
+    "currentVersion": "Current version",
+    "featureCount": "Features shipped"
+  },
+  "featuresSection": {
+    "title": "Core Features"
+  },
+  "features": {
+    "waf": {
+      "title": "Hardened WAF",
+      "desc": "Full OWASP Top 10 coverage — SQL injection, XSS, CSRF, command injection, deserialization, XXE, sensitive data leaks"
+    },
+    "prerender": {
+      "title": "Prerender Engine",
+      "desc": "Headless Chromium rendering that serves every crawler on arrival, with 95%+ cache hit rate"
+    },
+    "routing": {
+      "title": "Smart Traffic Routing",
+      "desc": "Instantly distinguishes bots, users, and APIs — renders on demand and saves 30%+ compute"
+    },
+    "auditLog": {
+      "title": "Audit Logging",
+      "desc": "15 operation types fully covered — complete security event records with traceable analysis"
+    },
+    "configEncryption": {
+      "title": "Config Encryption",
+      "desc": "AES-256-GCM encrypted storage for sensitive configs, secure key rotation, zero plaintext exposure"
+    },
+    "ssl": {
+      "title": "SSL/TLS Certificates",
+      "desc": "Automated Let's Encrypt issuance and renewal, TLS 1.2/1.3, wildcard certificate support"
+    },
+    "aeo": {
+      "title": "AI Crawler Optimization (AEO)",
+      "desc": "Detects 8 AI crawlers including GPTBot/ClaudeBot/PerplexityBot and serves clean content"
+    },
+    "seo": {
+      "title": "End-to-End SEO",
+      "desc": "Meta tag optimization + Schema.org structured data + OpenGraph + Twitter Card auto-injection"
+    },
+    "selfHosted": {
+      "title": "Self-Hosted & Open Source",
+      "desc": "MIT licensed, fully open codebase, your data stays under your control"
+    }
+  },
+  "useCasesSection": {
+    "title": "Use Cases",
+    "desc": "Whatever your business scale, Prerender Shield has the right solution"
+  },
+  "useCases": {
+    "enterprise": {
+      "title": "Enterprise Web Apps",
+      "desc": "SEO optimization and security protection for decoupled front-end/back-end architectures, all in one place"
+    },
+    "ecommerce": {
+      "title": "E-commerce Platforms",
+      "desc": "Prerendered product pages boost search rankings while WAF safeguards transactions"
+    },
+    "saas": {
+      "title": "SaaS Platforms",
+      "desc": "Independent multi-site configuration, compliant audit logs, self-hosted data control"
+    },
+    "cms": {
+      "title": "Content Management Sites",
+      "desc": "Automatic CMS content prerendering, crawler-friendly indexing, Redis-level caching"
+    }
+  },
+  "techStackSection": {
+    "title": "Tech Stack",
+    "desc": "A modern architecture balancing high performance with maintainability",
+    "versionInfo": "Current version v1.0.1 · MIT licensed · Production-ready"
+  },
+  "firewall": {
+    "title": "Post-Install Setup — Firewall / Security Groups",
+    "desc": "After installation, open the following ports in your server firewall or cloud security group:",
+    "table": {
+      "port": "Port",
+      "service": "Service",
+      "description": "Description",
+      "consoleService": "Admin Console",
+      "consoleDesc": "Web management UI, browser-based access",
+      "apiService": "API Service",
+      "apiDesc": "Back-end REST API",
+      "redisService": "Redis",
+      "redisDesc": "Internal network only, no public exposure needed"
+    },
+    "cloudTitle": "Security Group Setup for Major Cloud Providers",
+    "openPorts": "Open ports:",
+    "viewDocs": "View official docs →",
+    "clouds": {
+      "aliyun": {
+        "platform": "Alibaba Cloud",
+        "desc": "ECS Console → Security Groups → Add inbound rule"
+      },
+      "tencent": {
+        "platform": "Tencent Cloud",
+        "desc": "CVM Console → Security Groups → Add inbound rule"
+      },
+      "aws": {
+        "platform": "AWS",
+        "desc": "EC2 Console → Security Groups → Add inbound rule"
+      }
+    }
+  },
+  "cta": {
+    "title": "Get Started Now",
+    "desc": "Paste the command into your server terminal — deployed in under a minute"
+  }
+}

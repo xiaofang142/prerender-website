@@ -1,0 +1,37 @@
+{
+  "home": "Home",
+  "features": "Features",
+  "painPoints": "Pain Points",
+  "techPrinciple": "How It Works",
+  "comparison": "Compare",
+  "pricing": "Pricing",
+  "installation": "Install",
+  "docs": "Docs",
+  "toggleMenu": "Toggle navigation menu",
+  "language": "Language",
+  "footer": {
+    "hotTags": "Hot Tags",
+    "site": "Site",
+    "repos": "Repos",
+    "contact": "Contact",
+    "links": {
+      "installGuide": "Installation Guide",
+      "features": "Features",
+      "comparison": "Comparison",
+      "pricing": "Pricing",
+      "techDoc": "Documentation"
+    },
+    "tags": {
+      "oneClickInstall": "One-click Install",
+      "frontendPainPoints": "SPA Pain Points",
+      "prerender": "Prerendering",
+      "wafProtection": "WAF Protection",
+      "crawlerIdentification": "Bot Detection",
+      "competitorComparison": "Comparison",
+      "systemRequirements": "System Requirements",
+      "openSource": "Open Source",
+      "techDoc": "Docs",
+      "configManagement": "Config Management"
+    }
+  }
+}

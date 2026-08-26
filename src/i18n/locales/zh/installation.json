@@ -1,0 +1,213 @@
+{
+  "hero": {
+    "title": "一键安装",
+    "subtitle": "复制命令到服务器终端，自动完成部署"
+  },
+  "quickStart": {
+    "label": "🚀 一分钟部署",
+    "copy": "复制",
+    "autoDetectLabel": "脚本自动检测：",
+    "tags": [
+      "有 Docker → Docker Compose",
+      "有 Go + Node → 源码构建",
+      "纯净环境 → 预编译二进制"
+    ],
+    "steps": [
+      {
+        "title": "连接服务器",
+        "desc": "SSH 登录到你的 Linux 服务器"
+      },
+      {
+        "title": "粘贴命令",
+        "desc": "粘贴上面的一键安装命令，回车执行"
+      },
+      {
+        "title": "开放端口",
+        "desc": "按下方指引配置防火墙 / 安全组"
+      },
+      {
+        "title": "访问控制台",
+        "desc": "浏览器打开 http://服务器IP:9597"
+      }
+    ]
+  },
+  "requirements": {
+    "title": "系统要求",
+    "subtitle": "部署前请确认服务器满足以下最低配置",
+    "columns": {
+      "component": "组件",
+      "minimum": "最低要求",
+      "recommended": "推荐配置"
+    },
+    "rows": [
+      {
+        "component": "操作系统",
+        "minimum": "Linux Ubuntu 20.04+ / CentOS 8+ / macOS 12+",
+        "recommended": "Ubuntu 22.04 LTS"
+      },
+      {
+        "component": "CPU",
+        "minimum": "2 核",
+        "recommended": "4 核"
+      },
+      {
+        "component": "内存",
+        "minimum": "4 GB",
+        "recommended": "8 GB"
+      },
+      {
+        "component": "磁盘空间",
+        "minimum": "10 GB",
+        "recommended": "20 GB (SSD)"
+      },
+      {
+        "component": "架构",
+        "minimum": "x86_64, arm64",
+        "recommended": "x86_64"
+      }
+    ]
+  },
+  "scripts": {
+    "title": "脚本体系",
+    "subtitle": "Prerender Shield 采用三阶段部署模式：开发者构建 → 用户安装 → 用户启动",
+    "columns": {
+      "script": "脚本",
+      "role": "角色",
+      "function": "功能"
+    },
+    "rows": {
+      "build.sh": {
+        "role": "开发者构建脚本",
+        "desc": "构建前后端，生成多平台二进制文件"
+      },
+      "install.sh": {
+        "role": "用户安装脚本",
+        "desc": "依赖安装和配置，从预编译包安装应用"
+      },
+      "start.sh": {
+        "role": "用户启动脚本",
+        "desc": "启动、停止、重启应用，执行健康检查"
+      }
+    }
+  },
+  "directory": {
+    "title": "目录结构",
+    "subtitle": "项目核心目录说明",
+    "tree": "prerender-shield/\n├── bin/                        # 构建产物（多平台二进制）\n│   ├── linux-amd64/            # Linux x86_64\n│   ├── linux-arm64/            # Linux ARM64\n│   └── darwin-arm64/           # macOS ARM64\n├── cmd/api/main.go             # 主程序入口\n├── configs/config.example.yml  # 配置模板\n├── data/                       # 数据目录（运行时生成）\n│   ├── prerender-shield.pid    # 进程 PID\n│   └── prerender-shield.log    # 日志文件\n├── web/                        # 前端代码\n│   └── dist/                   # 前端构建产物\n├── build.sh                    # 开发者构建脚本\n├── install.sh                  # 用户安装脚本\n└── start.sh                    # 用户启动脚本"
+  },
+  "services": {
+    "title": "服务管理",
+    "subtitle": "使用 start.sh 脚本管理服务生命周期",
+    "actions": {
+      "start": "启动服务",
+      "restart": "重启服务",
+      "stop": "停止服务",
+      "status": "查看状态"
+    },
+    "portsTitle": "服务端口说明",
+    "columns": {
+      "service": "服务",
+      "port": "端口",
+      "desc": "说明"
+    },
+    "rows": [
+      {
+        "service": "管理界面",
+        "port": "9597",
+        "desc": "Web 管理控制台"
+      },
+      {
+        "service": "API 服务",
+        "port": "9598",
+        "desc": "后端 REST API"
+      },
+      {
+        "service": "Redis",
+        "port": "6379",
+        "desc": "缓存数据库（本地服务）"
+      },
+      {
+        "service": "Prometheus",
+        "port": "9090",
+        "desc": "监控指标暴露（可选）"
+      }
+    ]
+  },
+  "firewall": {
+    "title": "防火墙端口配置",
+    "subtitle": "安装后需开放以下端口才能正常访问管理控制台和 API",
+    "columns": {
+      "port": "端口",
+      "service": "服务",
+      "required": "必需?"
+    },
+    "rows": [
+      {
+        "port": "9597",
+        "service": "管理控制台 (Web)",
+        "required": "✅ 必需",
+        "openToPublic": true
+      },
+      {
+        "port": "9598",
+        "service": "API 服务",
+        "required": "✅ 必需",
+        "openToPublic": true
+      },
+      {
+        "port": "6379",
+        "service": "Redis",
+        "required": "内网即可",
+        "openToPublic": false
+      },
+      {
+        "port": "80/443",
+        "service": "Nginx (可选)",
+        "required": "按需",
+        "openToPublic": false
+      }
+    ],
+    "systemTitle": "系统防火墙",
+    "cloudTitle": "云平台安全组",
+    "cloudGuides": {
+      "aliyun": {
+        "platform": "阿里云 ECS",
+        "step": "安全组 → 入方向 → 添加规则"
+      },
+      "tencent": {
+        "platform": "腾讯云 CVM",
+        "step": "安全组 → 入站规则 → 添加规则"
+      },
+      "aws": {
+        "platform": "AWS EC2",
+        "step": "安全组 → 入站规则 → 添加规则"
+      },
+      "huawei": {
+        "platform": "华为云 ECS",
+        "step": "安全组 → 入方向 → 添加规则"
+      }
+    },
+    "actionLabel": "操作:",
+    "portsLabel": "端口:",
+    "viewDocs": "查看文档 →"
+  },
+  "verify": {
+    "title": "验证安装",
+    "subtitle": "执行以下命令确认服务正常运行",
+    "status": {
+      "title": "1. 检查服务状态"
+    },
+    "health": {
+      "title": "2. 健康检查接口",
+      "expect": "# 预期返回: {'{\"status\":\"ok\",\"timestamp\":\"...\"}'}"
+    },
+    "version": {
+      "title": "3. 版本信息接口",
+      "expect": "# 预期返回: {'{\"version\":\"3.0.0\",\"build\":\"...\"}'}"
+    },
+    "console": {
+      "title": "4. 访问管理控制台",
+      "code": "# 浏览器打开: http://你的服务器IP:9597\n# 首次访问时在登录页输入你想使用的账号和密码，\n# 系统会自动将其创建为管理员账号（无预置默认账号）"
+    }
+  }
+}

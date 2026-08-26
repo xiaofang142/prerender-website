@@ -1,117 +1,99 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import Home from '../views/Home.vue'
-import PainPoints from '../views/PainPoints.vue'
-import TechPrinciple from '../views/TechPrinciple.vue'
-import CompetitorComparison from '../views/CompetitorComparison.vue'
-import Features from '../views/Features.vue'
-import TechDoc from '../views/TechDoc.vue'
-import Installation from '../views/Installation.vue'
-import Article from '../views/Article.vue'
+import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router'
+import i18n from '../i18n'
+
+// 页面组件懒加载：首屏只加载 Home，其余按需拉取
+const Home = () => import('../views/Home.vue')
+const PainPoints = () => import('../views/PainPoints.vue')
+const TechPrinciple = () => import('../views/TechPrinciple.vue')
+const CompetitorComparison = () => import('../views/CompetitorComparison.vue')
+const Features = () => import('../views/Features.vue')
+const TechDoc = () => import('../views/TechDoc.vue')
+const Installation = () => import('../views/Installation.vue')
+const Article = () => import('../views/Article.vue')
+const Pricing = () => import('../views/Pricing.vue')
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior(_to, _from, savedPosition) {
-    if (savedPosition) {
-      return savedPosition
-    } else {
-      return { top: 0 }
-    }
+    return savedPosition ?? { top: 0 }
   },
   routes: [
     {
       path: '/',
       name: 'home',
       component: Home,
-      meta: {
-        title: 'Prerender Shield - 企业级 Web 应用中间件 | 安全防护 + SEO 优化',
-        keywords: '预渲染, SEO优化, Web安全, WAF防火墙, OWASP防护, 爬虫识别, 前后端分离',
-        description: 'Prerender Shield 是一款企业级 Web 应用中间件，提供安全防护与预渲染功能。一体化解决前后端分离架构下的 SEO 优化和安全防护需求。'
-      }
+      meta: { seoKey: 'home' }
     },
     {
       path: '/pain-points',
       name: 'pain-points',
       component: PainPoints,
-      meta: {
-        title: '行业痛点 - Prerender Shield',
-        keywords: '前后端分离痛点, SPA SEO问题, Web安全威胁, 渲染性能问题',
-        description: '深入分析前后端分离架构下的 SEO 挑战和安全风险，包括爬虫兼容性、安全防护缺失、技术栈碎片化等问题。'
-      }
+      meta: { seoKey: 'painPoints' }
     },
     {
       path: '/tech-principle',
       name: 'tech-principle',
       component: TechPrinciple,
-      meta: {
-        title: '技术原理 - Prerender Shield',
-        keywords: '预渲染技术, Headless Chromium, 智能路由, 渲染引擎原理',
-        description: '了解 Prerender Shield 的核心技术原理，包括 Headless Chromium 渲染、智能流量路由、实例池管理等。'
-      }
+      meta: { seoKey: 'techPrinciple' }
     },
     {
       path: '/article/:id',
       name: 'article',
       component: Article,
-      meta: {
-        title: '文章详情 - Prerender Shield',
-        keywords: '预渲染, SEO优化, Web安全',
-        description: 'Prerender Shield 技术文章，详细解析预渲染技术、安全防护、SEO 优化等话题。'
-      }
+      meta: { seoKey: 'article' }
     },
     {
       path: '/competitor-comparison',
       name: 'competitor-comparison',
       component: CompetitorComparison,
-      meta: {
-        title: '竞品对比 - Prerender Shield',
-        keywords: 'Prerender.io对比, Cloudflare对比, WAF方案对比, 预渲染服务对比',
-        description: 'Prerender Shield 与 Prerender.io、Cloudflare 等竞品的详细对比，展示在功能、性能、成本等方面的优势。'
-      }
+      meta: { seoKey: 'competitorComparison' }
     },
     {
       path: '/features',
       name: 'features',
       component: Features,
-      meta: {
-        title: '功能特性 - Prerender Shield',
-        keywords: 'OWASP防护, 爬虫识别, 多级缓存, 规则引擎, 威胁检测',
-        description: 'Prerender Shield 提供 OWASP Top 10 防护、智能爬虫识别、多级缓存优化、自定义规则引擎等企业级功能特性。'
-      }
+      meta: { seoKey: 'features' }
     },
     {
       path: '/tech-doc',
       name: 'tech-doc',
       component: TechDoc,
-      meta: {
-        title: '技术文档 - Prerender Shield',
-        keywords: 'API文档, 配置说明, 部署指南, 开发文档',
-        description: 'Prerender Shield 完整技术文档，包括架构说明、API参考、配置指南、部署教程等。'
-      }
+      meta: { seoKey: 'techDoc' }
     },
     {
       path: '/installation',
       name: 'installation',
       component: Installation,
-      meta: {
-        title: '安装指南 - Prerender Shield',
-        keywords: '安装部署, Docker部署, 一键安装, 环境配置',
-        description: 'Prerender Shield 安装部署指南，支持 Docker、脚本安装等多种方式，快速开始使用。'
-      }
+      meta: { seoKey: 'installation' }
+    },
+    {
+      path: '/pricing',
+      name: 'pricing',
+      component: Pricing,
+      meta: { seoKey: 'pricing' }
     }
   ]
 })
 
-router.beforeEach((to, from, next) => {
-  if (to.meta.title) {
-    document.title = to.meta.title as string
+const SITE_URL = 'https://prerender.websitetool.cn'
+
+/** 按当前 locale 从 i18n 取路由 SEO 文案并写入 document（路由切换与语言切换时都会调用） */
+export function applyRouteMeta(to: RouteLocationNormalized) {
+  const key = to.meta.seoKey as string | undefined
+  const t = (path: string): string =>
+    key ? (i18n.global.t as (k: string) => string)(`seo.${key}.${path}`) : ''
+
+  const title = t('title')
+  const keywords = t('keywords')
+  const description = t('description')
+
+  if (title) {
+    document.title = title
   }
-  
-  let keywords = to.meta.keywords as string | undefined
-  let description = to.meta.description as string | undefined
-  
+
   const existingKeywords = document.querySelector('meta[name="keywords"]')
   const existingDescription = document.querySelector('meta[name="description"]')
-  
+
   if (existingKeywords) {
     existingKeywords.setAttribute('content', keywords || '')
   } else {
@@ -120,7 +102,7 @@ router.beforeEach((to, from, next) => {
     metaKeywords.content = keywords || ''
     document.head.appendChild(metaKeywords)
   }
-  
+
   if (existingDescription) {
     existingDescription.setAttribute('content', description || '')
   } else {
@@ -129,7 +111,45 @@ router.beforeEach((to, from, next) => {
     metaDesc.content = description || ''
     document.head.appendChild(metaDesc)
   }
-  
+
+  // Open Graph 标签随路由更新（分享/抓取展示）
+  const ogTitle = document.querySelector('meta[property="og:title"]')
+  if (ogTitle && title) ogTitle.setAttribute('content', title)
+  const ogDesc = document.querySelector('meta[property="og:description"]')
+  if (ogDesc && description) ogDesc.setAttribute('content', description)
+  const ogUrl = document.querySelector('meta[property="og:url"]')
+  const pageUrl = `${SITE_URL}${to.path}`
+  if (ogUrl) ogUrl.setAttribute('content', pageUrl)
+
+  // canonical 链接随路由更新，避免重复收录
+  let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
+  if (!canonical) {
+    canonical = document.createElement('link')
+    canonical.rel = 'canonical'
+    document.head.appendChild(canonical)
+  }
+  canonical.href = pageUrl
+
+  // hreflang 备用链接：告知搜索引擎 zh/en 双语版本对应关系（内容同 URL，语言由客户端协商）
+  const hreflangs = [
+    { lang: 'zh-CN', existing: true },
+    { lang: 'en', existing: false },
+    { lang: 'x-default', existing: false },
+  ]
+  for (const { lang } of hreflangs) {
+    let link = document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`) as HTMLLinkElement | null
+    if (!link) {
+      link = document.createElement('link')
+      link.rel = 'alternate'
+      link.setAttribute('hreflang', lang)
+      document.head.appendChild(link)
+    }
+    link.href = pageUrl
+  }
+}
+
+router.beforeEach((to, _from, next) => {
+  applyRouteMeta(to)
   next()
 })
 

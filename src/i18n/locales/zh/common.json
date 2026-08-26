@@ -1,0 +1,19 @@
+{
+  "startInstall": "开始安装",
+  "viewSource": "查看源码",
+  "learnMore": "了解更多",
+  "copy": "复制",
+  "copied": "已复制 ✓",
+  "close": "关闭",
+  "getStarted": "立即使用",
+  "readDocs": "阅读文档",
+  "contactUs": "联系我们",
+  "backHome": "返回首页",
+  "articleNotFound": "文章不存在",
+  "uncategorized": "未分类",
+  "articleNotFoundDesc": "未找到 ID 为 {id} 的文章，内容可能已迁移或链接有误。",
+  "articleNotFoundHint": "请从技术文档目录重新选择文章。",
+  "relatedArticles": "相关文章",
+  "ctaTitle": "准备好使用 Prerender Shield 了吗？",
+  "ctaDescription": "立即部署 Prerender Shield，为您的 Web 应用提供企业级安全防护和 SEO 优化"
+}

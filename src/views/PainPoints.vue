@@ -1,56 +1,43 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-const painPoints = ref([
-  {
-    id: 1,
-    title: '爬虫兼容性问题',
-    icon: '🔍',
-    problems: [
-      '搜索引擎爬虫无法执行 JavaScript：传统搜索引擎爬虫难以解析动态生成的内容',
-      '首屏加载延迟：SPA 应用需要先加载 JavaScript 再渲染内容，影响爬虫抓取效率',
-      '内容索引不完整：动态路由和异步加载的内容可能无法被完整索引'
-    ]
-  },
-  {
-    id: 2,
-    title: '安全防护缺失',
-    icon: '🛡️',
-    problems: [
-      'API 暴露风险：前后端分离架构使得 API 接口直接暴露在外网',
-      'OWASP Top 10 威胁：XSS、CSRF、SQL 注入等攻击面扩大',
-      '缺乏统一防护：需要在多个层面配置安全策略，管理复杂'
-    ]
-  },
-  {
-    id: 3,
-    title: '技术栈碎片化',
-    icon: '🔄',
-    problems: [
-      '需要多个组件组合：WAF 防火墙 + 渲染预热服务 + 反向代理',
-      '配置复杂分散：不同系统有不同的配置方式和监控界面',
-      '运维成本高昂：需要维护多个服务的部署、监控和更新'
-    ]
-  },
-  {
-    id: 4,
-    title: '成本与效率问题',
-    icon: '💰',
-    problems: [
-      '商业服务费用高昂：Cloudflare WAF + Prerender.io 等组合年费可达数千美元',
-      '资源利用不充分：单独部署的渲染服务可能对所有请求进行渲染，浪费计算资源',
-      '响应延迟增加：多个中间件串联增加请求延迟'
-    ]
-  }
-])
+const { t, tm } = useI18n()
 
-const solutionHighlights = ref([
-  '一体化解决方案：安全防护 + SEO 优化，一套系统解决两个核心问题',
-  '智能流量路由：自动识别爬虫请求，按需渲染，避免资源浪费',
-  '开源自托管：完全开源，支持私有化部署，数据完全自主可控',
-  '高性能渲染引擎：基于 Headless Chromium，确保渲染兼容性',
-  '企业级安全防护：全面防护 OWASP Top 10 威胁'
-])
+interface PainPoint {
+  id: number
+  icon: string
+  title: string
+  problems: string[]
+}
+
+const pointMeta: { key: string; icon: string }[] = [
+  { key: 'crawler', icon: '🔍' },
+  { key: 'security', icon: '🛡️' },
+  { key: 'fragmentation', icon: '🔄' },
+  { key: 'cost', icon: '💰' }
+]
+
+const painPoints = computed<PainPoint[]>(() =>
+  pointMeta.map((meta, index) => ({
+    id: index + 1,
+    icon: meta.icon,
+    title: t(`painPoints.points.${meta.key}.title`),
+    problems: tm(`painPoints.points.${meta.key}.problems`) as unknown as string[]
+  }))
+)
+
+const solutionHighlights = computed(() =>
+  tm('painPoints.solution.highlights') as unknown as string[]
+)
+
+const comparisonTraditional = computed(() =>
+  tm('painPoints.comparison.traditional.items') as unknown as string[]
+)
+
+const comparisonShield = computed(() =>
+  tm('painPoints.comparison.shield.items') as unknown as string[]
+)
 </script>
 
 <template>
@@ -58,8 +45,8 @@ const solutionHighlights = ref([
     <!-- Hero Section -->
     <section class="page-hero">
       <div class="container">
-        <h1 class="page-title gradient-text">行业痛点</h1>
-        <p class="page-subtitle">深入分析前后端分离架构下的挑战与问题</p>
+        <h1 class="page-title gradient-text">{{ $t('painPoints.hero.title') }}</h1>
+        <p class="page-subtitle">{{ $t('painPoints.hero.subtitle') }}</p>
       </div>
     </section>
 
@@ -68,10 +55,10 @@ const solutionHighlights = ref([
       <div class="container">
         <div class="cyber-card">
           <p class="intro-text">
-            在现代化的 Web 开发中，前后端分离架构（SPA - 单页应用）已成为主流，React、Vue、Angular 等框架带来了极佳的开发体验。然而，这种架构也带来了显著的 SEO 挑战和安全风险。
+            {{ $t('painPoints.intro.para1') }}
           </p>
           <p class="intro-text">
-            Prerender Shield 正是为了解决这些问题而设计，它将企业级安全防护与智能渲染预热功能深度集成，为用户提供一站式的解决方案。
+            {{ $t('painPoints.intro.para2') }}
           </p>
         </div>
       </div>
@@ -102,9 +89,9 @@ const solutionHighlights = ref([
     <!-- Solution Preview -->
     <section class="solution-preview-section">
       <div class="container">
-        <h2 class="section-title gradient-text">Prerender Shield 解决方案</h2>
+        <h2 class="section-title gradient-text">{{ $t('painPoints.solution.title') }}</h2>
         <div class="cyber-card">
-          <h3 class="solution-title">核心价值主张</h3>
+          <h3 class="solution-title">{{ $t('painPoints.solution.valueProposition') }}</h3>
           <div class="solution-highlights">
             <div v-for="(highlight, index) in solutionHighlights" :key="index" class="highlight-item">
               <span class="highlight-icon">✅</span>
@@ -113,7 +100,7 @@ const solutionHighlights = ref([
           </div>
           <div class="solution-cta">
             <router-link to="/features" class="cyber-button">
-              了解更多功能
+              {{ $t('painPoints.solution.cta') }}
             </router-link>
           </div>
         </div>
@@ -123,27 +110,19 @@ const solutionHighlights = ref([
     <!-- Stats Comparison -->
     <section class="stats-comparison-section">
       <div class="container">
-        <h2 class="section-title gradient-text">传统方案 vs Prerender Shield</h2>
+        <h2 class="section-title gradient-text">{{ $t('painPoints.comparison.title') }}</h2>
         <div class="comparison-grid">
           <div class="comparison-item">
-            <h3 class="comparison-title">传统方案</h3>
+            <h3 class="comparison-title">{{ $t('painPoints.comparison.traditional.title') }}</h3>
             <ul class="comparison-list">
-              <li class="comparison-point negative">多个独立服务组合</li>
-              <li class="comparison-point negative">配置复杂分散</li>
-              <li class="comparison-point negative">高成本（年费数千美元）</li>
-              <li class="comparison-point negative">资源利用率低</li>
-              <li class="comparison-point negative">响应延迟高</li>
+              <li v-for="(item, index) in comparisonTraditional" :key="index" class="comparison-point negative">{{ item }}</li>
             </ul>
           </div>
           <div class="comparison-divider"></div>
           <div class="comparison-item">
-            <h3 class="comparison-title">Prerender Shield</h3>
+            <h3 class="comparison-title">{{ $t('painPoints.comparison.shield.title') }}</h3>
             <ul class="comparison-list">
-              <li class="comparison-point positive">一体化解决方案</li>
-              <li class="comparison-point positive">统一配置管理</li>
-              <li class="comparison-point positive">开源免费</li>
-              <li class="comparison-point positive">智能资源调度</li>
-              <li class="comparison-point positive">低延迟响应</li>
+              <li v-for="(item, index) in comparisonShield" :key="index" class="comparison-point positive">{{ item }}</li>
             </ul>
           </div>
         </div>

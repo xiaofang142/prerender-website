@@ -1,0 +1,317 @@
+{
+  "hero": {
+    "title": "Competitor Comparison",
+    "subtitle": "See how Prerender Shield stacks up against alternative solutions"
+  },
+  "intro": {
+    "text": "Prerender Shield is an innovative enterprise-grade web application middleware that deeply integrates OWASP Top 10 security protection with intelligent rendering warm-up. Compared with traditional multi-service combinations, Prerender Shield delivers a simpler, more efficient, and more cost-effective all-in-one solution."
+  },
+  "featureComparison": {
+    "title": "Feature Comparison",
+    "headers": {
+      "feature": "Feature",
+      "prerenderShield": "Prerender Shield",
+      "cloudflarePrerender": "Cloudflare WAF + Prerender.io",
+      "rendertron": "Rendertron",
+      "leichiWaf": "SafeLine WAF"
+    },
+    "rows": [
+      {
+        "feature": "All-in-one solution",
+        "prerenderShield": "✅ Yes",
+        "cloudflarePrerender": "❌ No (requires multiple services)",
+        "rendertron": "❌ No (manual integration required)",
+        "leichiWaf": "❌ No (API gateway only)"
+      },
+      {
+        "feature": "Enterprise-grade security",
+        "prerenderShield": "✅ Full OWASP Top 10 protection",
+        "cloudflarePrerender": "✅ Cloudflare WAF",
+        "rendertron": "❌ None",
+        "leichiWaf": "⚠️ Requires plugins"
+      },
+      {
+        "feature": "Smart prerendering",
+        "prerenderShield": "✅ Headless Chromium based",
+        "cloudflarePrerender": "✅ Prerender.io",
+        "rendertron": "✅ Self-hostable",
+        "leichiWaf": "❌ None"
+      },
+      {
+        "feature": "Smart crawler detection",
+        "prerenderShield": "✅ User-Agent and behavior-based",
+        "cloudflarePrerender": "✅ Basic detection",
+        "rendertron": "✅ Build your own",
+        "leichiWaf": "❌ None"
+      },
+      {
+        "feature": "Multi-level caching",
+        "prerenderShield": "✅ High-performance Redis cache",
+        "cloudflarePrerender": "✅ Cloudflare CDN cache",
+        "rendertron": "✅ Build your own",
+        "leichiWaf": "❌ None"
+      },
+      {
+        "feature": "Open-source self-hosting",
+        "prerenderShield": "✅ Fully open source, on-premise deployment supported",
+        "cloudflarePrerender": "❌ Closed-source SaaS",
+        "rendertron": "✅ Open source, self-maintained",
+        "leichiWaf": "✅ Open source, gateway only"
+      },
+      {
+        "feature": "Cost structure",
+        "prerenderShield": "✅ Free and open source",
+        "cloudflarePrerender": "❌ Thousands of USD per year",
+        "rendertron": "✅ Free, self-maintained",
+        "leichiWaf": "✅ Open source, self-maintained"
+      },
+      {
+        "feature": "Configuration complexity",
+        "prerenderShield": "✅ Simple, unified configuration",
+        "cloudflarePrerender": "❌ Complex multi-service setup",
+        "rendertron": "❌ Complex, build from scratch",
+        "leichiWaf": "❌ Complex, requires K8s ops"
+      },
+      {
+        "feature": "Resource utilization",
+        "prerenderShield": "✅ Smart routing, render on demand",
+        "cloudflarePrerender": "✅ Good, but costly",
+        "rendertron": "❌ May over-render and waste resources",
+        "leichiWaf": "✅ Good, but no prerendering"
+      },
+      {
+        "feature": "Response latency",
+        "prerenderShield": "✅ Low latency, local deployment",
+        "cloudflarePrerender": "✅ Good, but network-dependent",
+        "rendertron": "❌ May be high, depends on deployment",
+        "leichiWaf": "✅ Low latency, local deployment"
+      }
+    ]
+  },
+  "advantages": {
+    "title": "Core Advantages",
+    "items": [
+      {
+        "title": "Integrated Design",
+        "description": "Deep integration of security protection and prerendering eliminates the complexity of combining multiple services"
+      },
+      {
+        "title": "Smart Traffic Routing",
+        "description": "Automatically detects crawler requests and renders on demand, improving resource utilization and reducing costs"
+      },
+      {
+        "title": "Open-source Self-hosting",
+        "description": "Fully open source with on-premise deployment support — full data control and lower long-term costs"
+      },
+      {
+        "title": "Enterprise-grade Security",
+        "description": "Comprehensive protection against OWASP Top 10 threats with real-time detection and detailed audit logs"
+      },
+      {
+        "title": "High-performance Rendering",
+        "description": "Headless Chromium rendering engine with concurrency control and instance pool management"
+      },
+      {
+        "title": "Multi-level Caching",
+        "description": "In-memory cache + Redis + local file cache for an efficient caching strategy"
+      }
+    ]
+  },
+  "marketPositioning": {
+    "title": "Market Positioning Matrix",
+    "description": "Prerender Shield occupies a unique market position, filling the gaps left by existing products",
+    "headers": {
+      "type": "Product Type",
+      "product": "Representative Products",
+      "security": "Security Protection",
+      "rendering": "Rendering Warm-up",
+      "gateway": "Full Gateway",
+      "cost": "Pricing Model"
+    },
+    "rows": [
+      {
+        "type": "Prerender Shield",
+        "product": "This project",
+        "security": "✅ Full OWASP protection",
+        "rendering": "✅ Smart rendering warm-up",
+        "gateway": "✅ Multi-site proxy",
+        "cost": "1 站点免费"
+      },
+      {
+        "type": "Pure WAF products",
+        "product": "SafeLine, Cloudflare WAF",
+        "security": "✅ Enterprise-grade protection",
+        "rendering": "❌ Not supported",
+        "gateway": "❌ Security inspection only",
+        "cost": "Commercial"
+      },
+      {
+        "type": "Pure rendering products",
+        "product": "Rendertron, Prerender.io",
+        "security": "❌ No security features",
+        "rendering": "✅ Professional rendering",
+        "gateway": "❌ Rendering service only",
+        "cost": "Open source / SaaS"
+      },
+      {
+        "type": "General-purpose gateways",
+        "product": "Nginx, Envoy, Traefik",
+        "security": "⚠️ Basic protection",
+        "rendering": "❌ Not supported",
+        "gateway": "✅ Full gateway capabilities",
+        "cost": "1 站点免费"
+      },
+      {
+        "type": "Commercial cloud services",
+        "product": "AWS WAF + CloudFront",
+        "security": "✅ Cloud-based protection",
+        "rendering": "⚠️ Limited support",
+        "gateway": "✅ Full CDN",
+        "cost": "Pay as you go"
+      }
+    ]
+  },
+  "performance": {
+    "title": "Performance Comparison",
+    "description": "Prerender Shield excels in cache hit rate and concurrent request handling",
+    "headers": {
+      "metric": "Metric",
+      "prerenderShield": "Prerender Shield",
+      "rendertron": "Rendertron",
+      "prerenderIo": "Prerender.io"
+    },
+    "rows": [
+      {
+        "metric": "First-render latency",
+        "prerenderShield": "300-500ms",
+        "rendertron": "500-800ms",
+        "prerenderIo": "200-400ms"
+      },
+      {
+        "metric": "Cache hit rate",
+        "prerenderShield": "95%+",
+        "rendertron": "85%+",
+        "prerenderIo": "90%+"
+      },
+      {
+        "metric": "Memory consumption",
+        "prerenderShield": "Moderate (resource pool optimized)",
+        "rendertron": "High (new instance per request)",
+        "prerenderIo": "Managed cloud service"
+      },
+      {
+        "metric": "Concurrency capacity",
+        "prerenderShield": "50+ requests/sec",
+        "rendertron": "20+ requests/sec",
+        "prerenderIo": "Plan-dependent limits"
+      }
+    ]
+  },
+  "security": {
+    "title": "Security Capabilities Comparison",
+    "description": "Prerender Shield provides full OWASP Top 10 protection plus the advantages of open-source self-hosting",
+    "headers": {
+      "feature": "Security Feature",
+      "prerenderShield": "Prerender Shield",
+      "cloudflareWaf": "Cloudflare WAF",
+      "leichiWaf": "SafeLine WAF"
+    },
+    "rows": [
+      {
+        "feature": "OWASP coverage",
+        "prerenderShield": "Full Top 10 coverage",
+        "cloudflareWaf": "Full Top 10 coverage",
+        "leichiWaf": "Full Top 10 coverage"
+      },
+      {
+        "feature": "Custom rules",
+        "prerenderShield": "✅ Supported",
+        "cloudflareWaf": "✅ Supported",
+        "leichiWaf": "✅ Supported"
+      },
+      {
+        "feature": "Real-time updates",
+        "prerenderShield": "Community updates",
+        "cloudflareWaf": "✅ Real-time cloud updates",
+        "leichiWaf": "✅ Regular updates"
+      },
+      {
+        "feature": "Audit logs",
+        "prerenderShield": "✅ Complete logging",
+        "cloudflareWaf": "✅ Enterprise plan",
+        "leichiWaf": "✅ Supported"
+      },
+      {
+        "feature": "DDoS protection",
+        "prerenderShield": "Basic rate limiting",
+        "cloudflareWaf": "✅ Professional protection",
+        "leichiWaf": "✅ Professional protection"
+      },
+      {
+        "feature": "Open-source self-hosting",
+        "prerenderShield": "✅ Fully open source",
+        "cloudflareWaf": "❌ Closed-source SaaS",
+        "leichiWaf": "❌ Closed source"
+      }
+    ]
+  },
+  "cost": {
+    "title": "Cost Comparison",
+    "description": "Prerender Shield is free and open source, significantly reducing long-term operational costs",
+    "headers": {
+      "plan": "Solution",
+      "annualCost": "Annual Cost",
+      "deploymentComplexity": "Deployment Complexity",
+      "maintenanceCost": "Maintenance Cost"
+    },
+    "rows": [
+      {
+        "plan": "Prerender Shield",
+        "annualCost": "¥0",
+        "deploymentComplexity": "Low (one-click deploy)",
+        "maintenanceCost": "Low (single system)"
+      },
+      {
+        "plan": "SafeLine WAF + Rendertron",
+        "annualCost": "¥2,000+",
+        "deploymentComplexity": "High (multi-system integration)",
+        "maintenanceCost": "High (multi-system ops)"
+      },
+      {
+        "plan": "Cloudflare + Prerender.io",
+        "annualCost": "¥5,000+",
+        "deploymentComplexity": "Medium (cloud service config)",
+        "maintenanceCost": "Medium (cloud service management)"
+      }
+    ]
+  },
+  "scenarios": {
+    "title": "Use Case Analysis",
+    "cards": {
+      "suitable": {
+        "title": "When to Choose Prerender Shield",
+        "items": [
+          "Enterprise web apps with decoupled front-end and back-end architectures",
+          "Websites requiring both SEO optimization and security protection",
+          "Privacy-sensitive scenarios requiring on-premise deployment",
+          "Teams looking to cut operational costs and simplify architecture",
+          "Large websites demanding high-performance prerendering"
+        ]
+      },
+      "alternatives": {
+        "title": "When Other Solutions Fit Better",
+        "items": [
+          "Small websites needing only simple prerendering (Rendertron)",
+          "Traditional websites needing security protection only (SafeLine WAF)",
+          "Scenarios where global CDN matters more than cost (Cloudflare WAF + Prerender.io)"
+        ]
+      }
+    }
+  },
+  "cta": {
+    "title": "Why Choose Prerender Shield?",
+    "description": "Prerender Shield offers an integrated solution that deeply combines enterprise-grade security with smart prerendering — lowering operational costs while improving your web app's security and SEO performance.",
+    "deploy": "Deploy Now",
+    "source": "View Source"
+  }
+}

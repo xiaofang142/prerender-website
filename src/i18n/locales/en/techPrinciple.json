@@ -1,0 +1,72 @@
+{
+  "hero": {
+    "title": "How It Works",
+    "subtitle": "Explore the core technology and architecture behind Prerender Shield"
+  },
+  "intro": {
+    "text": "Prerender Shield is an enterprise-grade web application middleware that combines firewall protection with prerendering. This section covers its core technical principles, including intelligent crawler identification, a high-performance rendering engine, and a multi-level caching system."
+  },
+  "articles": {
+    "title": "Technical Articles",
+    "readMore": "Read More →",
+    "items": {
+      "prerender-tech": {
+        "title": "How Prerendering Works",
+        "subtitle": "Efficient page prerendering under the hood",
+        "category": "Prerendering",
+        "excerpt": "Prerendering renders dynamic web applications into static HTML on the server to boost SEO and first-paint speed. Prerender Shield uses Headless Chromium as its rendering engine..."
+      },
+      "crawler-identification": {
+        "title": "Intelligent Search Engine Crawler Identification",
+        "subtitle": "Accurately detecting and distinguishing crawler traffic",
+        "category": "Crawler Detection",
+        "excerpt": "Prerender Shield identifies search engine crawlers through User-Agent analysis, behavior pattern detection, reverse IP lookup, and DNS verification. Supports Google, Bing, Baidu, and more..."
+      },
+      "smart-routing": {
+        "title": "Smart Traffic Routing",
+        "subtitle": "Render on demand, route intelligently",
+        "category": "Smart Routing",
+        "excerpt": "Prerender Shield allocates resources on demand via smart traffic routing: crawler requests go to prerendering, regular users are proxied directly, and API requests pass security checks before forwarding or blocking..."
+      },
+      "rendering-warming": {
+        "title": "Page Render Warming",
+        "subtitle": "Proactive warming for higher cache hit rates",
+        "category": "Render Warming",
+        "excerpt": "Prerender Shield proactively warms pages ahead of traffic to raise cache hit rates. Supports Sitemap parsing, API-driven warming, scheduled jobs, and more..."
+      },
+      "headless-chromium": {
+        "title": "Headless Chromium Rendering Engine",
+        "subtitle": "Pixel-perfect rendering with a headless browser",
+        "category": "Documentation",
+        "excerpt": "Prerender Shield renders with Headless Chromium so results match a real browser exactly. Includes instance pooling, concurrency control, timeout handling, and more optimizations..."
+      },
+      "redis-cache": {
+        "title": "Redis Multi-Level Caching",
+        "subtitle": "High-performance cache architecture",
+        "category": "Documentation",
+        "excerpt": "Prerender Shield's multi-level cache delivers efficient strategies across three layers: in-memory, Redis, and local file cache, with smart expiration, conditional updates, and warming support..."
+      }
+    }
+  },
+  "related": {
+    "title": "Learn More",
+    "features": {
+      "title": "Features",
+      "desc": "Explore the core features of Prerender Shield"
+    },
+    "docs": {
+      "title": "Documentation",
+      "desc": "Browse detailed technical docs and architecture design"
+    },
+    "installation": {
+      "title": "Installation",
+      "desc": "Learn how to install and deploy Prerender Shield quickly"
+    }
+  },
+  "cta": {
+    "title": "Ready to Experience Prerender Shield?",
+    "description": "Once you understand how it works, deploy Prerender Shield and give your web applications enterprise-grade security and SEO optimization.",
+    "install": "Get Started",
+    "source": "View Source"
+  }
+}

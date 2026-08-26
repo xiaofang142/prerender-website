@@ -1,0 +1,37 @@
+{
+  "home": "首页",
+  "features": "功能",
+  "painPoints": "痛点",
+  "techPrinciple": "原理",
+  "comparison": "对比",
+  "pricing": "价格",
+  "installation": "安装",
+  "docs": "文档",
+  "toggleMenu": "切换导航菜单",
+  "language": "语言",
+  "footer": {
+    "hotTags": "热门标签",
+    "site": "站点",
+    "repos": "仓库",
+    "contact": "联系",
+    "links": {
+      "installGuide": "安装指南",
+      "features": "功能特性",
+      "comparison": "竞品对比",
+      "pricing": "价格方案",
+      "techDoc": "技术文档"
+    },
+    "tags": {
+      "oneClickInstall": "一键安装",
+      "frontendPainPoints": "前端痛点",
+      "prerender": "预渲染",
+      "wafProtection": "WAF 防护",
+      "crawlerIdentification": "爬虫识别",
+      "competitorComparison": "竞品对比",
+      "systemRequirements": "系统要求",
+      "openSource": "开源",
+      "techDoc": "技术文档",
+      "configManagement": "配置管理"
+    }
+  }
+}

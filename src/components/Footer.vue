@@ -1,9 +1,11 @@
 <script setup lang="ts">
+
 const navLinks = [
-  { name: '安装指南', path: '/installation' },
-  { name: '功能特性', path: '/features' },
-  { name: '竞品对比', path: '/competitor-comparison' },
-  { name: '技术文档', path: '/tech-doc' },
+  { nameKey: 'nav.footer.links.installGuide', path: '/installation' },
+  { nameKey: 'nav.footer.links.features', path: '/features' },
+  { nameKey: 'nav.footer.links.comparison', path: '/competitor-comparison' },
+  { nameKey: 'nav.footer.links.pricing', path: '/pricing' },
+  { nameKey: 'nav.footer.links.techDoc', path: '/tech-doc' },
 ]
 const repos = [
   { name: 'Gitee', url: 'https://gitee.com/xhpmayun/prerender-shield' },
@@ -15,12 +17,16 @@ const contactInfo = [
   { label: 'QQ群', value: '1029025630' },
 ]
 const hotTags = [
-  { name: '一键安装', path: '/installation' },
-  { name: '前后端分离', path: '/article/spa-seo' },
-  { name: '预渲染', path: '/article/prerender-tech' },
-  { name: 'WAF 防护', path: '/features' },
-  { name: '爬虫识别', path: '/article/crawler-identification' },
-  { name: '开源', path: 'https://gitee.com/xhpmayun/prerender-shield' },
+  { nameKey: 'nav.footer.tags.oneClickInstall', path: '/installation' },
+  { nameKey: 'nav.footer.tags.frontendPainPoints', path: '/pain-points' },
+  { nameKey: 'nav.footer.tags.prerender', path: '/article/prerender-tech' },
+  { nameKey: 'nav.footer.tags.wafProtection', path: '/features' },
+  { nameKey: 'nav.footer.tags.crawlerIdentification', path: '/article/crawler-identification' },
+  { nameKey: 'nav.footer.tags.competitorComparison', path: '/competitor-comparison' },
+  { nameKey: 'nav.footer.tags.systemRequirements', path: '/article/system-requirements' },
+  { nameKey: 'nav.footer.tags.openSource', path: '/article/open-source' },
+  { nameKey: 'nav.footer.tags.techDoc', path: '/tech-doc' },
+  { nameKey: 'nav.footer.tags.configManagement', path: '/article/config-management' },
 ]
 </script>
 
@@ -28,21 +34,21 @@ const hotTags = [
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-section wide">
-        <h4>热门标签</h4>
+        <h4>{{ $t('nav.footer.hotTags') }}</h4>
         <div class="tags">
-          <router-link v-for="t in hotTags" :key="t.name" :to="t.path" class="tag">{{ t.name }}</router-link>
+          <router-link v-for="t in hotTags" :key="t.nameKey" :to="t.path" class="tag">{{ $t(t.nameKey) }}</router-link>
         </div>
       </div>
       <div class="footer-section">
-        <h4>站点</h4>
-        <router-link v-for="l in navLinks" :key="l.path" :to="l.path" class="footer-link">{{ l.name }}</router-link>
+        <h4>{{ $t('nav.footer.site') }}</h4>
+        <router-link v-for="l in navLinks" :key="l.path" :to="l.path" class="footer-link">{{ $t(l.nameKey) }}</router-link>
       </div>
       <div class="footer-section">
-        <h4>仓库</h4>
+        <h4>{{ $t('nav.footer.repos') }}</h4>
         <a v-for="r in repos" :key="r.name" :href="r.url" target="_blank" class="footer-link">{{ r.name }}</a>
       </div>
       <div class="footer-section">
-        <h4>联系</h4>
+        <h4>{{ $t('nav.footer.contact') }}</h4>
         <span v-for="c in contactInfo" :key="c.label" class="footer-text">{{ c.label }}: {{ c.value }}</span>
       </div>
     </div>
@@ -54,7 +60,6 @@ const hotTags = [
     </div>
   </footer>
 </template>
-
 <style scoped>
 .footer { margin-top: 60px; border-top: 1px solid var(--border-color); }
 .footer-inner { max-width: 1200px; margin: 0 auto; padding: 32px 20px; display: flex; gap: 40px; flex-wrap: wrap; }

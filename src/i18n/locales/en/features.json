@@ -1,0 +1,212 @@
+{
+  "hero": {
+    "title": "Features",
+    "subtitle": "One binary, unpacked — here's what's inside"
+  },
+  "intro": {
+    "line1": "Prerender Shield does exactly two things: block attacks, feed crawlers.",
+    "line2": "No need to wire up Cloudflare + Prerender.io + Nginx — one binary does it all."
+  },
+  "sections": {
+    "security": "Enterprise-Grade Security",
+    "rendering": "Smart Prerendering",
+    "other": "More Core Features"
+  },
+  "cards": {
+    "security": {
+      "owasp": {
+        "title": "OWASP Top 10 Protection",
+        "description": "SQL injection, XSS, CSRF, deserialization attacks — full coverage of common web attack vectors",
+        "details": [
+          "Injection attacks: real-time detection of SQL, NoSQL, and command injection",
+          "XSS: stored, reflected, and DOM-based, all covered",
+          "CSRF: token validation + Origin checking for double protection",
+          "Deserialization: type checks + whitelist filtering"
+        ]
+      },
+      "threatDetection": {
+        "title": "Threat Detection",
+        "description": "Every incoming HTTP request is classified as friend or foe in milliseconds",
+        "details": [
+          "Full traffic monitoring: every request gets screened",
+          "Rule engine: regex + behavioral pattern matching",
+          "Auto-blocking: threats are cut off on sight, no mercy",
+          "Alert delivery: Webhook, DingTalk, Slack multi-channel notifications"
+        ]
+      },
+      "ruleEngine": {
+        "title": "Rule Engine",
+        "description": "Write rules with regex — you decide what gets blocked",
+        "details": [
+          "Custom rules: regex matching on any request dimension",
+          "Priority control: conflicting rules? Highest priority wins",
+          "Hot reload: rule changes take effect instantly, no restart",
+          "Rule testing: dry-run before going live to avoid false positives"
+        ]
+      },
+      "auditLog": {
+        "title": "Audit Logging",
+        "description": "Who, when, what — everything recorded",
+        "details": [
+          "Full logs: all requests and blocking events archived",
+          "Multi-dimensional queries: filter by IP, time, type, any combination",
+          "Forensics: end-to-end tracing from attack entry to interception",
+          "Log export: JSON format, ready to feed into your SIEM"
+        ]
+      },
+      "multiChannelAlerts": {
+        "title": "Multi-Channel Alerts",
+        "description": "Webhook, email, Slack, DingTalk — plug into whatever you use",
+        "details": [
+          "Custom Webhook push",
+          "Email via SMTP",
+          "Slack Webhook",
+          "DingTalk bot push"
+        ]
+      }
+    },
+    "rendering": {
+      "prerender": {
+        "title": "Prerendering",
+        "description": "Headless Chromium rendering — crawlers see exactly what users see",
+        "details": [
+          "Chromium core: same engine as your Chrome, identical rendering results",
+          "Concurrency pool: instance reuse — no spawning a new browser per request",
+          "Wait strategies: responses return only after page load, async data included",
+          "Streaming output: first paint ships early, no waiting for full-page render"
+        ]
+      },
+      "botDetection": {
+        "title": "Bot Detection",
+        "description": "Googlebot or malicious scanner? Told apart at a glance",
+        "details": [
+          "UA database: built-in detection for Google, Bing, Baidu, Yandex and more",
+          "Behavior analysis: abnormal request frequency or path patterns? Flagged",
+          "Custom rules: know your own bots? Just add a rule",
+          "Whitelist: trusted crawlers pass straight through, no questions asked"
+        ]
+      },
+      "redisCache": {
+        "title": "Redis Caching",
+        "description": "Rendered results cached in Redis — cache hits return instantly",
+        "details": [
+          "Redis storage: persistence + cluster support, however you deploy it",
+          "Warmup: drop in a sitemap and batches get rendered and cached automatically",
+          "Invalidation policy: content changed? Hash comparison triggers auto-invalidation",
+          "Hit rate stats: whether your cache pays off, backed by data"
+        ]
+      },
+      "warmup": {
+        "title": "Cache Warmup",
+        "description": "Rendering only when crawlers arrive? Too slow. Warm up ahead of time",
+        "details": [
+          "Sitemap parsing: point it at a sitemap.xml and it scans automatically",
+          "Scheduled jobs: nightly warmup keeps the cache ready before business hours",
+          "Manual trigger: just updated content? One click to warm up",
+          "Parallelism: multiple pages render concurrently, zero queuing"
+        ]
+      },
+      "requestCoalescing": {
+        "title": "Request Coalescing",
+        "description": "Concurrent requests to the same URL are merged automatically to avoid duplicate renders",
+        "details": [
+          "Automatic deduplication of concurrent requests",
+          "First request processes; the rest wait and reuse the result",
+          "Significantly reduces Chromium load",
+          "Millisecond coalescing window that never penalizes normal traffic"
+        ]
+      },
+      "cacheHitStats": {
+        "title": "Cache Hit Statistics",
+        "description": "Per-URL cache hit visibility at a glance, aggregated hourly",
+        "details": [
+          "Per-URL hit tracking",
+          "Hourly aggregation",
+          "Prometheus metrics exposed",
+          "Plug-and-play Grafana integration"
+        ]
+      }
+    },
+    "other": {
+      "trafficRouting": {
+        "title": "Traffic Routing",
+        "description": "Crawlers go through the render pipeline, users through reverse proxy — no interference",
+        "details": [
+          "Automatic splitting: crawler vs. human, zero manual configuration",
+          "Reverse proxy: user requests forwarded directly to your origin",
+          "Health checks: circuit breaker trips automatically if origin goes down",
+          "Zero trust: risky requests trigger device verification automatically"
+        ]
+      },
+      "openSource": {
+        "title": "Open Source",
+        "description": "MIT licensed — the code's right there, read it, fork it, change it",
+        "details": [
+          "MIT license: commercial use fine, closed-source forks fine too",
+          "Self-hosted: your data never leaves your servers",
+          "API: every feature has one, integrate any way you like",
+          "Community: issues get replies, PRs get reviewed"
+        ]
+      },
+      "goBinary": {
+        "title": "Built with Go",
+        "description": "Compile once, drop the binary on a server, and it just runs",
+        "details": [
+          "Single binary: no JDK, no Python runtime required",
+          "Concurrency: goroutines lighter than threads, built for high load",
+          "Memory safety: no segfaults, no wild pointers",
+          "Encrypted config: sensitive settings stored with AES-256-GCM encryption",
+          "Cross-platform: Linux, macOS, ARM included"
+        ]
+      },
+      "admin": {
+        "title": "Admin Console",
+        "description": "Open port 9597 in a browser and every setting is at your fingertips",
+        "details": [
+          "Web UI: built with Ant Design, everything you'd expect",
+          "YAML config: prefer config files? That works too",
+          "REST API: manage via curl, perfect for automation",
+          "Dashboards: full Prometheus metrics exposed, direct Grafana integration"
+        ]
+      },
+      "seoEngine": {
+        "title": "SEO Optimization Engine",
+        "description": "Meta tag optimization + Schema.org structured data + AI crawler optimization",
+        "details": [
+          "Meta tags: automatic title/description optimization with smart keyword extraction",
+          "OpenGraph / Twitter Card auto-generation",
+          "Structured data: Article/Product/FAQ/Breadcrumb and 6 schema types total",
+          "AI crawler optimization (AEO): detects GPTBot, ClaudeBot and 8 AI crawlers overall",
+          "Automatic page-type detection with JSON-LD injection"
+        ]
+      },
+      "geoip": {
+        "title": "GeoIP",
+        "description": "IP geolocation resolution with country-level access control",
+        "details": [
+          "3 API providers with round-robin failover: ip-api.com / ipapi.co / geojs.io",
+          "In-memory caching for speed, automatic fallback for private IPs",
+          "Country-level block/allow lists",
+          "Automatic banning of offending IPs"
+        ]
+      },
+      "sslTls": {
+        "title": "SSL/TLS Certificate Management",
+        "description": "Let's Encrypt auto-renewal with zero operational overhead",
+        "details": [
+          "Automatic free certificate issuance",
+          "TLS 1.2/1.3 support",
+          "Wildcard certificates (DNS-01 challenge)",
+          "Auto-renewal, maintenance-free",
+          "ACME protocol integration"
+        ]
+      }
+    }
+  },
+  "cta": {
+    "title": "Experience the Full Power of Prerender Shield",
+    "description": "Deploy Prerender Shield today and give your web apps enterprise-grade security and SEO optimization.",
+    "installButton": "Get Started",
+    "docsButton": "Read the Docs"
+  }
+}

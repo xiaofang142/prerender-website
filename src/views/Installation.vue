@@ -1,75 +1,233 @@
 <script setup lang="ts">
-const cloudGuides = [
-  { platform: '阿里云 ECS', step: '安全组 → 入方向 → 添加规则', ports: '9597, 9598', protocol: 'TCP', link: 'https://help.aliyun.com/document_detail/25471.html' },
-  { platform: '腾讯云 CVM', step: '安全组 → 入站规则 → 添加规则', ports: '9597, 9598', protocol: 'TCP', link: 'https://cloud.tencent.com/document/product/213/39739' },
-  { platform: 'AWS EC2', step: '安全组 → 入站规则 → 添加规则', ports: '9597, 9598', protocol: 'TCP', link: 'https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html' },
-  { platform: '华为云 ECS', step: '安全组 → 入方向 → 添加规则', ports: '9597, 9598', protocol: 'TCP', link: 'https://support.huaweicloud.com/usermanual-ecs/ecs_03_0142.html' },
+import { useI18n } from 'vue-i18n'
+import { computed } from 'vue'
+
+const { t, tm } = useI18n()
+
+const INSTALL_CMD = 'curl -fsSL https://prerender.websitetool.cn/install.sh | bash'
+
+function copyCmd() {
+  navigator.clipboard.writeText(INSTALL_CMD)
+}
+
+const tags = computed(() => tm('installation.quickStart.tags') as unknown as string[])
+
+const steps = computed(() =>
+  tm('installation.quickStart.steps') as unknown as { title: string; desc: string }[],
+)
+
+const reqRows = computed(() =>
+  tm('installation.requirements.rows') as unknown as {
+    component: string
+    minimum: string
+    recommended: string
+  }[],
+)
+
+const SCRIPTS = ['build.sh', 'install.sh', 'start.sh']
+
+const scriptRows = computed(() =>
+  SCRIPTS.map((script) => ({
+    script,
+    role: t(`installation.scripts.rows.${script}.role`),
+    desc: t(`installation.scripts.rows.${script}.desc`),
+  })),
+)
+
+const SVC_ACTIONS: { action: string; cmd: string }[] = [
+  { action: 'start', cmd: './start.sh start' },
+  { action: 'restart', cmd: './start.sh restart' },
+  { action: 'stop', cmd: './start.sh stop' },
+  { action: 'status', cmd: './start.sh status' },
 ]
 
+const svcActions = computed(() =>
+  SVC_ACTIONS.map(({ action, cmd }) => ({
+    action,
+    cmd,
+    title: t(`installation.services.actions.${action}`),
+  })),
+)
+
+const svcPorts = computed(() =>
+  tm('installation.services.rows') as unknown as { service: string; port: string; desc: string }[],
+)
+
+const fwRows = computed(() =>
+  tm('installation.firewall.rows') as unknown as {
+    port: string
+    service: string
+    required: string
+    openToPublic: boolean
+  }[],
+)
+
+// 系统防火墙命令本身无中文文案，保持静态数据
 const selfFirewall = [
   { os: 'Ubuntu / Debian (ufw)', cmd: 'sudo ufw allow 9597/tcp\nsudo ufw allow 9598/tcp\nsudo ufw reload' },
   { os: 'CentOS / RHEL (firewalld)', cmd: 'sudo firewall-cmd --add-port=9597/tcp --permanent\nsudo firewall-cmd --add-port=9598/tcp --permanent\nsudo firewall-cmd --reload' },
   { os: 'Linux (iptables)', cmd: 'sudo iptables -A INPUT -p tcp --dport 9597 -j ACCEPT\nsudo iptables -A INPUT -p tcp --dport 9598 -j ACCEPT' },
 ]
 
-function copyCmd() {
-  navigator.clipboard.writeText('curl -fsSL https://prerender.websitetool.cn/install.sh | bash')
-}
+const CLOUD_GUIDES = [
+  {
+    key: 'aliyun',
+    ports: '9597, 9598',
+    protocol: 'TCP',
+    link: 'https://help.aliyun.com/document_detail/25471.html',
+  },
+  {
+    key: 'tencent',
+    ports: '9597, 9598',
+    protocol: 'TCP',
+    link: 'https://cloud.tencent.com/document/product/213/39739',
+  },
+  {
+    key: 'aws',
+    ports: '9597, 9598',
+    protocol: 'TCP',
+    link: 'https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html',
+  },
+  {
+    key: 'huawei',
+    ports: '9597, 9598',
+    protocol: 'TCP',
+    link: 'https://support.huaweicloud.com/usermanual-ecs/ecs_03_0142.html',
+  },
+] as const
+
+const cloudGuides = computed(() =>
+  CLOUD_GUIDES.map(({ key, ports, protocol, link }) => ({
+    platform: t(`installation.firewall.cloudGuides.${key}.platform`),
+    step: t(`installation.firewall.cloudGuides.${key}.step`),
+    ports,
+    protocol,
+    link,
+  })),
+)
+
+const verifyCards = computed(() => [
+  { title: t('installation.verify.status.title'), code: './start.sh status' },
+  {
+    title: t('installation.verify.health.title'),
+    code: `curl http://localhost:9598/api/v1/health\n${t('installation.verify.health.expect')}`,
+  },
+  {
+    title: t('installation.verify.version.title'),
+    code: `curl http://localhost:9598/api/v1/version\n${t('installation.verify.version.expect')}`,
+  },
+  { title: t('installation.verify.console.title'), code: t('installation.verify.console.code') },
+])
 </script>
 
 <template>
   <div class="install-page">
     <!-- Hero -->
     <section class="hero">
-      <h1 class="gradient-text">一键安装</h1>
-      <p class="subtitle">复制命令到服务器终端，自动完成部署</p>
+      <h1 class="gradient-text">{{ $t('installation.hero.title') }}</h1>
+      <p class="subtitle">{{ $t('installation.hero.subtitle') }}</p>
     </section>
 
     <!-- One-Click Install -->
     <section class="section">
       <div class="container">
         <div class="install-card">
-          <div class="card-label">🚀 一分钟部署</div>
+          <div class="card-label">{{ $t('installation.quickStart.label') }}</div>
           <div class="command-box">
-            <code>curl -fsSL https://prerender.websitetool.cn/install.sh | bash</code>
-            <button class="copy-btn" @click="copyCmd">复制</button>
+            <code>{{ INSTALL_CMD }}</code>
+            <button class="copy-btn" @click="copyCmd">{{ $t('installation.quickStart.copy') }}</button>
           </div>
           <div class="auto-detect">
-            <p>脚本自动检测：</p>
-            <span class="tag">有 Docker → Docker Compose</span>
-            <span class="tag">有 Go + Node → 源码构建</span>
-            <span class="tag">纯净环境 → 预编译二进制</span>
+            <p>{{ $t('installation.quickStart.autoDetectLabel') }}</p>
+            <span v-for="tag in tags" :key="tag" class="tag">{{ tag }}</span>
           </div>
         </div>
 
         <div class="steps">
-          <div class="step">
-            <div class="step-num">1</div>
+          <div v-for="(step, i) in steps" :key="i" class="step">
+            <div class="step-num">{{ i + 1 }}</div>
             <div>
-              <h3>连接服务器</h3>
-              <p>SSH 登录到你的 Linux 服务器</p>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.desc }}</p>
             </div>
           </div>
-          <div class="step">
-            <div class="step-num">2</div>
-            <div>
-              <h3>粘贴命令</h3>
-              <p>粘贴上面的一键安装命令，回车执行</p>
-            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Requirements -->
+    <section class="section dark">
+      <div class="container">
+        <h2 class="section-title">{{ $t('installation.requirements.title') }}</h2>
+        <p class="section-desc">{{ $t('installation.requirements.subtitle') }}</p>
+        <div class="req-table">
+          <div class="req-row header">
+            <span>{{ $t('installation.requirements.columns.component') }}</span>
+            <span>{{ $t('installation.requirements.columns.minimum') }}</span>
+            <span>{{ $t('installation.requirements.columns.recommended') }}</span>
           </div>
-          <div class="step">
-            <div class="step-num">3</div>
-            <div>
-              <h3>开放端口</h3>
-              <p>按下方指引配置防火墙 / 安全组</p>
-            </div>
+          <div v-for="r in reqRows" :key="r.component" class="req-row">
+            <span class="req-label">{{ r.component }}</span>
+            <span>{{ r.minimum }}</span>
+            <span class="req-rec">{{ r.recommended }}</span>
           </div>
-          <div class="step">
-            <div class="step-num">4</div>
-            <div>
-              <h3>访问控制台</h3>
-              <p>浏览器打开 http://服务器IP:9597</p>
-            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Script System -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">{{ $t('installation.scripts.title') }}</h2>
+        <p class="section-desc">{{ $t('installation.scripts.subtitle') }}</p>
+        <div class="script-table">
+          <div class="script-row header">
+            <span>{{ $t('installation.scripts.columns.script') }}</span>
+            <span>{{ $t('installation.scripts.columns.role') }}</span>
+            <span>{{ $t('installation.scripts.columns.function') }}</span>
+          </div>
+          <div v-for="s in scriptRows" :key="s.script" class="script-row">
+            <span class="script-name">{{ s.script }}</span>
+            <span class="script-role">{{ s.role }}</span>
+            <span>{{ s.desc }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Directory Structure -->
+    <section class="section dark">
+      <div class="container">
+        <h2 class="section-title">{{ $t('installation.directory.title') }}</h2>
+        <p class="section-desc">{{ $t('installation.directory.subtitle') }}</p>
+        <div class="cmd-card dir-card"><pre><code>{{ $t('installation.directory.tree') }}</code></pre></div>
+      </div>
+    </section>
+
+    <!-- Service Management -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">{{ $t('installation.services.title') }}</h2>
+        <p class="section-desc">{{ $t('installation.services.subtitle') }}</p>
+        <div class="svc-grid">
+          <div v-for="a in svcActions" :key="a.action" class="svc-card">
+            <div class="svc-icon">▶️</div>
+            <h4>{{ a.title }}</h4>
+            <code>{{ a.cmd }}</code>
+          </div>
+        </div>
+
+        <h3 class="sub-title">{{ $t('installation.services.portsTitle') }}</h3>
+        <div class="port-table">
+          <div class="port-row header">
+            <span>{{ $t('installation.services.columns.service') }}</span>
+            <span>{{ $t('installation.services.columns.port') }}</span>
+            <span>{{ $t('installation.services.columns.desc') }}</span>
+          </div>
+          <div v-for="sp in svcPorts" :key="sp.port" class="port-row">
+            <span>{{ sp.service }}</span>
+            <span class="port">{{ sp.port }}</span>
+            <span>{{ sp.desc }}</span>
           </div>
         </div>
       </div>
@@ -78,30 +236,35 @@ function copyCmd() {
     <!-- Firewall Config -->
     <section class="section dark">
       <div class="container">
-        <h2 class="section-title">防火墙端口配置</h2>
-        <p class="section-desc">安装后需开放以下端口才能正常访问管理控制台和 API</p>
+        <h2 class="section-title">{{ $t('installation.firewall.title') }}</h2>
+        <p class="section-desc">{{ $t('installation.firewall.subtitle') }}</p>
 
         <div class="port-table">
-          <div class="port-row header"><span>端口</span><span>服务</span><span>必需?</span></div>
-          <div class="port-row"><span class="port">9597</span><span>管理控制台 (Web)</span><span class="yes">✅ 必需</span></div>
-          <div class="port-row"><span class="port">9598</span><span>API 服务</span><span class="yes">✅ 必需</span></div>
-          <div class="port-row"><span class="port">6379</span><span>Redis</span><span class="no">内网即可</span></div>
-          <div class="port-row"><span class="port">80/443</span><span>Nginx (可选)</span><span class="no">按需</span></div>
+          <div class="port-row header">
+            <span>{{ $t('installation.firewall.columns.port') }}</span>
+            <span>{{ $t('installation.firewall.columns.service') }}</span>
+            <span>{{ $t('installation.firewall.columns.required') }}</span>
+          </div>
+          <div v-for="row in fwRows" :key="row.port" class="port-row">
+            <span class="port">{{ row.port }}</span>
+            <span>{{ row.service }}</span>
+            <span :class="row.openToPublic ? 'yes' : 'no'">{{ row.required }}</span>
+          </div>
         </div>
 
-        <h3 class="sub-title">系统防火墙</h3>
+        <h3 class="sub-title">{{ $t('installation.firewall.systemTitle') }}</h3>
         <div v-for="fw in selfFirewall" :key="fw.os" class="cmd-card">
           <h4>{{ fw.os }}</h4>
           <pre><code>{{ fw.cmd }}</code></pre>
         </div>
 
-        <h3 class="sub-title">云平台安全组</h3>
+        <h3 class="sub-title">{{ $t('installation.firewall.cloudTitle') }}</h3>
         <div class="cloud-grid">
           <div v-for="g in cloudGuides" :key="g.platform" class="cloud-card">
             <h4>{{ g.platform }}</h4>
-            <p><strong>操作:</strong> {{ g.step }}</p>
-            <p><strong>端口:</strong> {{ g.ports }} / {{ g.protocol }}</p>
-            <a :href="g.link" target="_blank">查看文档 →</a>
+            <p><strong>{{ $t('installation.firewall.actionLabel') }}</strong> {{ g.step }}</p>
+            <p><strong>{{ $t('installation.firewall.portsLabel') }}</strong> {{ g.ports }} / {{ g.protocol }}</p>
+            <a :href="g.link" target="_blank">{{ $t('installation.firewall.viewDocs') }}</a>
           </div>
         </div>
       </div>
@@ -110,18 +273,12 @@ function copyCmd() {
     <!-- Verify -->
     <section class="section">
       <div class="container">
-        <h2 class="section-title">验证安装</h2>
-        <p class="section-desc">执行以下命令确认服务正常运行</p>
-        <div class="cmd-card">
-          <pre><code># 检查服务状态
-curl http://localhost:9598/api/v1/health
+        <h2 class="section-title">{{ $t('installation.verify.title') }}</h2>
+        <p class="section-desc">{{ $t('installation.verify.subtitle') }}</p>
 
-# 预期返回:
-# {"code":200,"message":"success","data":{"status":"running","redis_status":"connected"}}
-
-# 访问管理控制台
-# 浏览器打开: http://你的服务器IP:9597
-# 默认账号: admin / 123456</code></pre>
+        <div v-for="(card, i) in verifyCards" :key="i" class="cmd-card">
+          <h4>{{ card.title }}</h4>
+          <pre><code>{{ card.code }}</code></pre>
         </div>
       </div>
     </section>
@@ -147,7 +304,7 @@ curl http://localhost:9598/api/v1/health
   display: flex; gap: 12px; align-items: center;
   background: rgba(0,0,0,0.6); border-radius: 8px; padding: 16px 20px; margin-bottom: 16px;
 }
-.command-box code { flex: 1; font-size: 1rem; color: var(--accent); font-family: 'Courier New', monospace; }
+.command-box code { flex: 1; min-width: 0; font-size: 1rem; color: var(--accent); font-family: var(--font-mono); word-break: break-all; }
 .copy-btn {
   background: var(--accent); color: #000; border: none;
   padding: 8px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;
@@ -200,9 +357,43 @@ curl http://localhost:9598/api/v1/health
 .cloud-card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 6px; }
 .cloud-card a { color: var(--accent-red); font-size: 0.9rem; }
 
+/* System Requirements */
+.req-table { max-width: 800px; margin: 0 auto; }
+.req-row { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(0,255,136,0.12); }
+.req-row.header { color: var(--accent); font-weight: bold; border-bottom: 2px solid var(--accent); }
+.req-label { font-weight: bold; color: var(--text-primary); }
+.req-rec { color: var(--accent); }
+
+/* Script System */
+.script-table { max-width: 800px; margin: 0 auto; }
+.script-row { display: grid; grid-template-columns: 120px 160px 1fr; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(0,255,136,0.12); }
+.script-row.header { color: var(--accent); font-weight: bold; border-bottom: 2px solid var(--accent); }
+.script-name { font-family: 'Courier New', monospace; color: var(--accent); font-weight: bold; }
+.script-role { color: var(--text-primary); }
+
+/* Directory Structure */
+.dir-card pre { max-height: 400px; overflow-y: auto; }
+
+/* Service Management */
+.svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 40px; }
+.svc-card {
+  background: rgba(26,26,46,0.8); border: 1px solid rgba(0,255,136,0.2);
+  border-radius: 8px; padding: 24px 20px; text-align: center; transition: all 0.3s;
+}
+.svc-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.svc-icon { font-size: 2rem; margin-bottom: 8px; }
+.svc-card h4 { font-size: 1rem; margin-bottom: 12px; color: var(--text-primary); }
+.svc-card code { font-size: 0.85rem; color: var(--accent); background: rgba(0,0,0,0.4); padding: 6px 12px; border-radius: 4px; }
+
 @media (max-width: 768px) {
   .command-box { flex-direction: column; }
   .command-box code { text-align: center; }
   .port-row { grid-template-columns: 1fr 1fr; font-size: 0.9rem; }
+  .req-row { grid-template-columns: 1fr; font-size: 0.9rem; gap: 4px; }
+  .req-row.header { display: none; }
+  .req-row .req-label::before { content: '组件: '; color: var(--text-secondary); }
+  .script-row { grid-template-columns: 1fr; font-size: 0.9rem; gap: 4px; }
+  .script-row.header { display: none; }
+  .svc-grid { grid-template-columns: repeat(2, 1fr); }
 }
 </style>

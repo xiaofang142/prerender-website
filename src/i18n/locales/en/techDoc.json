@@ -1,0 +1,376 @@
+{
+  "hero": {
+    "title": "Technical Documentation",
+    "subtitle": "A deep dive into Prerender Shield's architecture design and technology stack"
+  },
+  "intro": {
+    "text": "Prerender Shield adopts a layered architecture that deeply integrates security protection with pre-rendering. This document covers the system's architecture, core components, technology choices, and deployment options to help you get the most out of Prerender Shield."
+  },
+  "architecture": {
+    "title": "System Architecture Overview",
+    "diagram": {
+      "reverseProxy": {
+        "title": "Reverse Proxy Layer",
+        "desc": "Request intake and initial processing"
+      },
+      "security": {
+        "title": "Security Protection Layer",
+        "desc": "Full OWASP Top 10 protection"
+      },
+      "routing": {
+        "title": "Intelligent Routing Layer",
+        "desc": "Traffic classification and smart routing"
+      },
+      "branches": {
+        "crawler": "Bot requests",
+        "normal": "Regular requests"
+      },
+      "renderEngine": {
+        "title": "Rendering Engine Layer",
+        "desc": "Headless Chromium pre-rendering"
+      },
+      "directForward": {
+        "title": "Direct Forwarding",
+        "desc": "Backend services"
+      },
+      "cache": {
+        "title": "Caching Layer",
+        "desc": "Unified Redis-only cache architecture"
+      },
+      "monitoring": {
+        "title": "Monitoring & Logging Layer",
+        "desc": "Real-time monitoring and audit logs"
+      }
+    }
+  },
+  "components": {
+    "title": "Core Component Design",
+    "techLabel": "Tech Implementation:",
+    "responsibilitiesTitle": "Key Responsibilities:",
+    "items": [
+      {
+        "title": "Reverse Proxy Layer",
+        "description": "Receives all HTTP requests and performs initial request processing and routing",
+        "tech": "High-performance HTTP server built in Go",
+        "responsibilities": [
+          "Request intake and parsing",
+          "Initial request filtering",
+          "Request routing and forwarding",
+          "Response handling and delivery"
+        ]
+      },
+      {
+        "title": "Security Protection Layer",
+        "description": "Detects and blocks OWASP Top 10 security threats",
+        "tech": "Threat detection engine based on regex and syntax analysis",
+        "responsibilities": [
+          "Injection attack detection and blocking",
+          "XSS attack detection and blocking",
+          "CSRF attack detection and blocking",
+          "Insecure deserialization detection and blocking",
+          "Custom rule matching"
+        ]
+      },
+      {
+        "title": "Intelligent Routing Layer",
+        "description": "Intelligently routes requests based on request type and security scan results",
+        "tech": "Smart identification system based on User-Agent and behavioral patterns",
+        "responsibilities": [
+          "Bot request identification",
+          "Traffic classification and routing",
+          "Load balancing",
+          "Backend service health checks"
+        ]
+      },
+      {
+        "title": "Rendering Engine Layer",
+        "description": "Pre-renders bot requests and generates static HTML content",
+        "tech": "chromedp (Go)",
+        "responsibilities": [
+          "Chromium instance pool management",
+          "Page loading and rendering",
+          "JavaScript execution",
+          "HTML content extraction",
+          "Rendered output optimization"
+        ]
+      },
+      {
+        "title": "Caching Layer",
+        "description": "Redis-only architecture with MemoryCache removed; all data is managed centrally through Redis",
+        "tech": "High-performance Redis cache (unified storage)",
+        "responsibilities": [
+          "Cache storage and management (Redis-only)",
+          "Cache invalidation strategy and TTL management",
+          "Hit-rate statistics with hourly aggregation",
+          "Distributed cache support",
+          "Persistent task queue (Redis-backed)"
+        ]
+      },
+      {
+        "title": "Monitoring & Logging Layer",
+        "description": "Monitors system status in real time and records detailed audit logs",
+        "tech": "Prometheus + Grafana + ELK Stack",
+        "responsibilities": [
+          "System monitoring and metrics collection",
+          "Security event logging",
+          "Performance monitoring and analysis",
+          "Log query and analysis"
+        ]
+      },
+      {
+        "title": "SEO Optimization Engine",
+        "description": "Meta tag optimization + Schema.org structured data + AI crawler optimization",
+        "tech": "MetaTagsOptimizer + StructuredDataOptimizer + AEO",
+        "responsibilities": [
+          "Automatic meta tag optimization (title/description/keywords)",
+          "Automatic OpenGraph / Twitter Card generation",
+          "6 Schema.org types (Article/Product/FAQ, etc.)",
+          "AI crawler identification (8 types incl. GPTBot/ClaudeBot)",
+          "JSON-LD structured data injection"
+        ]
+      },
+      {
+        "title": "Configuration Encryption Module",
+        "description": "Encrypts sensitive configuration fields at rest to safeguard configuration security",
+        "tech": "AES-256-GCM symmetric encryption",
+        "responsibilities": [
+          "Encrypted storage of sensitive configuration fields",
+          "AES-256-GCM encryption algorithm",
+          "Encryption key security management",
+          "Transparent encrypt/decrypt on config read/write"
+        ]
+      }
+    ]
+  },
+  "v3": {
+    "title": "New Core Capabilities in v3.0",
+    "items": [
+      {
+        "title": "Audit Logging System",
+        "description": "Fully records system operations for security tracing and compliance audits",
+        "details": [
+          "Full coverage of 18 operation types (login, config changes, site management, rule operations, etc.)",
+          "Redis-backed persistent storage with query by time range and operation type",
+          "Complete traceability chain: operator, time, action, and scope of impact",
+          "Tamper-proof audit logs that meet security compliance requirements"
+        ]
+      },
+      {
+        "title": "Multi-channel Alerts",
+        "description": "Flexibly configure multi-channel alert notifications to ensure critical events are delivered promptly",
+        "details": [
+          "DingTalk Webhook alerts",
+          "WeChat Work Webhook alerts",
+          "Slack Incoming Webhook alerts",
+          "Feishu Webhook alerts",
+          "Email SMTP alerts",
+          "Multiple channels supported simultaneously with severity-based notifications"
+        ]
+      },
+      {
+        "title": "Request Coalescer",
+        "description": "Intelligently deduplicates concurrent render requests to avoid wasted resources",
+        "details": [
+          "Concurrent requests to the same URL are merged into a single render",
+          "Deduplication built on the singleflight pattern",
+          "Significantly reduces Chromium instance load",
+          "Improves overall throughput under high concurrency"
+        ]
+      },
+      {
+        "title": "Persistent Task Queue",
+        "description": "Redis-driven rendering task queue with persistence and retry support",
+        "details": [
+          "Redis-backed queue that survives service restarts",
+          "Task priority and timeout control",
+          "Automatic retry for failed tasks",
+          "Real-time queue status monitoring and statistics"
+        ]
+      },
+      {
+        "title": "Cache Hit Statistics",
+        "description": "Per-URL cache hit-rate tracking aggregated by hour",
+        "details": [
+          "Per-URL cache hit/miss tracking",
+          "Hourly automatic aggregation of statistics",
+          "Hotspot analysis to identify high-traffic URLs",
+          "Data-driven insights for cache policy tuning"
+        ]
+      },
+      {
+        "title": "Pre-aggregated Prometheus Metrics",
+        "description": "Pre-aggregated key metrics with out-of-the-box Grafana dashboards",
+        "details": [
+          "Cache Hit Rate",
+          "WAF Block Rate",
+          "Render Success Rate",
+          "Latency Histogram",
+          "Seamless integration with Grafana dashboard templates"
+        ]
+      },
+      {
+        "title": "Unified API Error Format",
+        "description": "All controllers return a unified {'{code, message, data}'} format for better frontend-backend collaboration",
+        "details": [
+          "Unified response structure: {'{code: number, message: string, data: any}'}",
+          "Standardized across all controllers (SSL, firewall, sites, etc.)",
+          "Frontend TypeScript type definitions auto-synced",
+          "Complete error code system for easy internationalization and troubleshooting"
+        ]
+      }
+    ]
+  },
+  "techStack": {
+    "title": "Technology Stack",
+    "backend": {
+      "title": "Backend Stack",
+      "items": [
+        "Go 1.25 - high performance, high concurrency, memory safety",
+        "Gin framework - high-performance web framework",
+        "chromedp - headless Chromium control library",
+        "Redis - distributed caching and storage",
+        "Prometheus - monitoring system",
+        "OpenTelemetry - distributed tracing"
+      ]
+    },
+    "frontend": {
+      "title": "Frontend Stack",
+      "items": [
+        "React 18 - modern frontend framework",
+        "TypeScript - type safety",
+        "Vite - fast build tool",
+        "Ant Design 5 - UI component library"
+      ]
+    },
+    "devops": {
+      "title": "DevOps Stack",
+      "items": [
+        "Docker - containerized deployment",
+        "Docker Compose - multi-container management",
+        "Kubernetes - container orchestration",
+        "Git - version control",
+        "GitHub Actions - CI/CD",
+        "ELK Stack - log analytics"
+      ]
+    }
+  },
+  "deployment": {
+    "title": "Deployment Options",
+    "stepsLabel": "Deployment Steps:",
+    "prosLabel": "Pros:",
+    "consLabel": "Cons:",
+    "enhancementsTitle": "🚀 v3.0 Deployment Enhancements:",
+    "options": [
+      {
+        "title": "Standalone Deployment",
+        "description": "Ideal for small applications or testing environments; simple to deploy",
+        "steps": [
+          "Download the pre-built binary",
+          "Configure the configuration file",
+          "Start the service",
+          "Set up a reverse proxy (optional)"
+        ],
+        "pros": [
+          "Simple to deploy and maintain",
+          "Low resource footprint",
+          "Great for testing and development environments"
+        ],
+        "cons": [
+          "Limited scalability",
+          "Not suited for high-concurrency scenarios",
+          "Single point of failure risk"
+        ],
+        "enhancements": [
+          "Nginx reverse proxy support (deploy/nginx/prerender-shield.conf)",
+          "Multi-platform builds: linux/windows/darwin × amd64/arm64"
+        ]
+      },
+      {
+        "title": "Docker Deployment",
+        "description": "Great for small-to-medium applications with good portability and scalability",
+        "steps": [
+          "Install Docker and Docker Compose",
+          "Download the docker-compose.yml file",
+          "Configure environment variables",
+          "Start the service: docker-compose up -d"
+        ],
+        "pros": [
+          "Isolated environments free of dependency conflicts",
+          "Highly portable across different environments",
+          "Horizontal scaling support",
+          "Production-ready"
+        ],
+        "cons": [
+          "Requires a Docker environment",
+          "Relatively higher resource usage",
+          "Increased deployment complexity"
+        ],
+        "enhancements": [
+          "Nginx reverse proxy support",
+          "Multi-platform images: linux/windows/darwin × amd64/arm64"
+        ]
+      },
+      {
+        "title": "Kubernetes Deployment",
+        "description": "Built for large-scale applications and high-concurrency scenarios with strong scalability and reliability",
+        "steps": [
+          "Prepare a Kubernetes cluster",
+          "Configure the Helm Chart",
+          "Deploy: helm install prerender-shield ./chart",
+          "Configure Ingress and Service"
+        ],
+        "pros": [
+          "Powerful horizontal scaling",
+          "High availability with automatic failover",
+          "Efficient resource utilization",
+          "Suited for large-scale production environments"
+        ],
+        "cons": [
+          "High deployment complexity",
+          "Requires a Kubernetes cluster",
+          "Steep learning curve"
+        ],
+        "enhancements": [
+          "Out-of-the-box K8s deployment manifests (deploy/k8s/)",
+          "Nginx Ingress reverse proxy configuration",
+          "Multi-platform build support"
+        ]
+      }
+    ]
+  },
+  "dev": {
+    "sectionTitle": "Development & Contributing Guide",
+    "contribute": {
+      "title": "How to Contribute",
+      "text": "Prerender Shield is an open-source project and community contributions are welcome. To get involved, follow these steps:",
+      "steps": [
+        "Fork the repository to your GitHub account",
+        "Clone your fork locally",
+        "Create a new branch for development",
+        "Commit your changes and push to your fork",
+        "Open a pull request to the main repository",
+        "Wait for code review and merge"
+      ]
+    },
+    "setup": {
+      "title": "Development Environment Setup",
+      "text": "The development environment requires the following dependencies:",
+      "deps": [
+        "Go 1.20+",
+        "Node.js 16+",
+        "Docker and Docker Compose (optional)",
+        "Redis (optional, for caching)"
+      ]
+    },
+    "contact": {
+      "title": "Contact Us",
+      "text": "If you have any questions or suggestions, feel free to reach out through:"
+    }
+  },
+  "cta": {
+    "title": "Get Started with Prerender Shield",
+    "description": "Now that you understand Prerender Shield's architecture and tech stack, deploy it to bring enterprise-grade security protection and SEO optimization to your web applications.",
+    "installButton": "View Installation Guide",
+    "repoButton": "Visit GitHub Repository"
+  }
+}

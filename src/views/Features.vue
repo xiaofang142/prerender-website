@@ -1,146 +1,35 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+interface FeatureCard {
+  id: string
+  icon: string
+}
 
-const securityFeatures = ref([
-  {
-    title: 'OWASP Top 10 防护',
-    icon: '🛡️',
-    description: 'SQL 注入、XSS、CSRF、反序列化攻击 — 常见的 Web 攻击手段全覆盖',
-    details: [
-      '注入攻击：SQL 注入、NoSQL 注入、命令注入实时检测',
-      'XSS：存储型、反射型、DOM 型一网打尽',
-      'CSRF：令牌验证 + Origin 检查双层防护',
-      '反序列化：类型检查 + 白名单过滤'
-    ]
-  },
-  {
-    title: '威胁检测',
-    icon: '⚡',
-    description: 'HTTP 请求进来，毫秒级判定是敌是友',
-    details: [
-      '全量监控：每个请求过筛子',
-      '规则引擎：正则 + 行为模式匹配',
-      '自动拦截：发现即阻断，不留情面',
-      '告警推送：Webhook、钉钉、Slack 多渠道通知'
-    ]
-  },
-  {
-    title: '规则引擎',
-    icon: '🔧',
-    description: '正则表达式写规则，想拦什么你说了算',
-    details: [
-      '自定义规则：正则匹配任意请求维度',
-      '优先级控制：规则打架？优先级高的赢',
-      '热加载：改完规则不用重启，实时生效',
-      '规则测试：上线前先试试会不会误杀'
-    ]
-  },
-  {
-    title: '审计日志',
-    icon: '📋',
-    description: '谁、什么时候、干了什么 — 全部记下来',
-    details: [
-      '全量日志：所有请求和拦截事件归档',
-      '多维查询：按 IP、时间、类型任意组合筛选',
-      '溯源分析：从攻击入口到拦截，完整链路追踪',
-      '日志导出：JSON 格式，丢给 SIEM 系统去分析'
-    ]
-  }
-])
+const securityFeatures: FeatureCard[] = [
+  { id: 'owasp', icon: '🛡️' },
+  { id: 'threatDetection', icon: '⚡' },
+  { id: 'ruleEngine', icon: '🔧' },
+  { id: 'auditLog', icon: '📋' },
+  { id: 'multiChannelAlerts', icon: '🔔' }
+]
 
-const renderingFeatures = ref([
-  {
-    title: '预渲染',
-    icon: '🎨',
-    description: 'Headless Chromium 渲染，爬虫看到的跟真人看到的一样',
-    details: [
-      'Chromium 内核：跟你的 Chrome 是同一个东西，渲染结果完全一致',
-      '并发池：实例复用，不会每个请求都 new 一个浏览器',
-      '等待策略：页面加载完再返回，异步数据也能等到',
-      '流式输出：首屏先出，不用等全页面渲染完'
-    ]
-  },
-  {
-    title: '爬虫识别',
-    icon: '🤖',
-    description: '是 Googlebot 还是恶意扫描器？一眼看穿',
-    details: [
-      'UA 库：Google、Bing、百度、Yandex 等主流爬虫内置识别',
-      '行为分析：请求频率、路径模式异常？标记',
-      '自定义规则：你的爬虫你认识，加个规则就行',
-      '白名单：信任的爬虫直接放行，不废话'
-    ]
-  },
-  {
-    title: 'Redis 缓存',
-    icon: '💾',
-    description: '渲染结果缓存到 Redis，下次命中直接返回',
-    details: [
-      'Redis 存储：持久化 + 集群，随便你怎么搞',
-      '预热：Sitemap 一丢，自动批量渲染缓存',
-      '失效策略：内容变了？哈希对比，自动失效',
-      '命中率统计：缓存有没有用，数据说话'
-    ]
-  },
-  {
-    title: '预热',
-    icon: '🔥',
-    description: '等你爬虫来再渲染？太慢了。提前预热好放缓存里',
-    details: [
-      'Sitemap 解析：丢个 sitemap.xml 过来，自动扫一遍',
-      '定时任务：每天凌晨自动预热，上班前缓存就绪',
-      '手动触发：改完内容想马上生效？点一下预热',
-      '并行：多个页面同时渲染，不等'
-    ]
-  }
-])
+const renderingFeatures: FeatureCard[] = [
+  { id: 'prerender', icon: '🎨' },
+  { id: 'botDetection', icon: '🤖' },
+  { id: 'redisCache', icon: '💾' },
+  { id: 'warmup', icon: '🔥' },
+  { id: 'requestCoalescing', icon: '🔗' },
+  { id: 'cacheHitStats', icon: '📊' }
+]
 
-const otherFeatures = ref([
-  {
-    title: '流量路由',
-    icon: '🔀',
-    description: '爬虫走渲染通道，用户走反向代理，互不干扰',
-    details: [
-      '自动分流：爬虫 vs 真人，不需要你手动配置',
-      '反向代理：用户请求直接转发到你的源站',
-      '健康检查：源站挂了自动熔断，不转发垃圾流量',
-      '零信任：风险请求自动触发设备验证'
-    ]
-  },
-  {
-    title: '开源',
-    icon: '🔓',
-    description: 'MIT 协议，代码摆在那儿，随便看随便改',
-    details: [
-      'MIT 许可证：商用没问题，改完闭源也没问题',
-      '自托管：数据不出你的服务器',
-      'API：所有功能都有 API，想怎么集成都行',
-      '社区：Issue 提了有人回，PR 提了有人看'
-    ]
-  },
-  {
-    title: 'Go 写的',
-    icon: '🚀',
-    description: '一个二进制编译完扔服务器上就能跑',
-    details: [
-      '编译成单文件：不需要装 JDK、不需要装 Python 运行时',
-      '并发：goroutine 比线程轻量，撑得住高并发',
-      '内存安全：没有段错误、没有野指针',
-      '跨平台：Linux、macOS 都支持，ARM 也行'
-    ]
-  },
-  {
-    title: '管理',
-    icon: '⚙️',
-    description: '浏览器打开 9597，所有配置一目了然',
-    details: [
-      'Web UI：Ant Design 写的，该有的都有',
-      'YAML 配置：习惯写配置文件的也可以',
-      'REST API：curl 也能管理，适合自动化',
-      '监控大盘：Prometheus 指标全暴露，Grafana 可以直接接'
-    ]
-  }
-])
+const otherFeatures: FeatureCard[] = [
+  { id: 'trafficRouting', icon: '🔀' },
+  { id: 'openSource', icon: '🔓' },
+  { id: 'goBinary', icon: '🚀' },
+  { id: 'admin', icon: '⚙️' },
+  { id: 'seoEngine', icon: '🔍' },
+  { id: 'geoip', icon: '🌍' },
+  { id: 'sslTls', icon: '🔒' }
+]
 </script>
 
 <template>
@@ -148,8 +37,8 @@ const otherFeatures = ref([
     <!-- Hero Section -->
     <section class="page-hero">
       <div class="container">
-        <h1 class="page-title gradient-text">功能特性</h1>
-        <p class="page-subtitle">一个二进制拆开看，都有什么</p>
+        <h1 class="page-title gradient-text">{{ $t('features.hero.title') }}</h1>
+        <p class="page-subtitle">{{ $t('features.hero.subtitle') }}</p>
       </div>
     </section>
 
@@ -158,8 +47,8 @@ const otherFeatures = ref([
       <div class="container">
         <div class="cyber-card">
           <p class="intro-text">
-            Prerender Shield 就干两件事：拦攻击、喂爬虫。<br>
-            不需要组合 Cloudflare + Prerender.io + Nginx 三件套，一个二进制搞定。
+            {{ $t('features.intro.line1') }}<br>
+            {{ $t('features.intro.line2') }}
           </p>
         </div>
       </div>
@@ -168,16 +57,16 @@ const otherFeatures = ref([
     <!-- Security Features -->
     <section class="security-features-section">
       <div class="container">
-        <h2 class="section-title gradient-text">企业级安全防护</h2>
+        <h2 class="section-title gradient-text">{{ $t('features.sections.security') }}</h2>
         <div class="features-grid">
           <div v-for="(feature, index) in securityFeatures" :key="index" class="feature-card cyber-card">
             <div class="feature-header">
               <div class="feature-icon">{{ feature.icon }}</div>
-              <h3 class="feature-title">{{ feature.title }}</h3>
+              <h3 class="feature-title">{{ $t(`features.cards.security.${feature.id}.title`) }}</h3>
             </div>
-            <p class="feature-description">{{ feature.description }}</p>
+            <p class="feature-description">{{ $t(`features.cards.security.${feature.id}.description`) }}</p>
             <ul class="feature-details">
-              <li v-for="(detail, detailIndex) in feature.details" :key="detailIndex" class="feature-detail-item">
+              <li v-for="(detail, detailIndex) in ($tm(`features.cards.security.${feature.id}.details`) as unknown as string[])" :key="detailIndex" class="feature-detail-item">
                 <span class="detail-bullet">▶</span>
                 <span class="detail-text">{{ detail }}</span>
               </li>
@@ -190,16 +79,16 @@ const otherFeatures = ref([
     <!-- Rendering Features -->
     <section class="rendering-features-section">
       <div class="container">
-        <h2 class="section-title gradient-text">智能预渲染</h2>
+        <h2 class="section-title gradient-text">{{ $t('features.sections.rendering') }}</h2>
         <div class="features-grid">
           <div v-for="(feature, index) in renderingFeatures" :key="index" class="feature-card cyber-card">
             <div class="feature-header">
               <div class="feature-icon">{{ feature.icon }}</div>
-              <h3 class="feature-title">{{ feature.title }}</h3>
+              <h3 class="feature-title">{{ $t(`features.cards.rendering.${feature.id}.title`) }}</h3>
             </div>
-            <p class="feature-description">{{ feature.description }}</p>
+            <p class="feature-description">{{ $t(`features.cards.rendering.${feature.id}.description`) }}</p>
             <ul class="feature-details">
-              <li v-for="(detail, detailIndex) in feature.details" :key="detailIndex" class="feature-detail-item">
+              <li v-for="(detail, detailIndex) in ($tm(`features.cards.rendering.${feature.id}.details`) as unknown as string[])" :key="detailIndex" class="feature-detail-item">
                 <span class="detail-bullet">▶</span>
                 <span class="detail-text">{{ detail }}</span>
               </li>
@@ -212,16 +101,16 @@ const otherFeatures = ref([
     <!-- Other Features -->
     <section class="other-features-section">
       <div class="container">
-        <h2 class="section-title gradient-text">其他核心功能</h2>
+        <h2 class="section-title gradient-text">{{ $t('features.sections.other') }}</h2>
         <div class="features-grid">
           <div v-for="(feature, index) in otherFeatures" :key="index" class="feature-card cyber-card">
             <div class="feature-header">
               <div class="feature-icon">{{ feature.icon }}</div>
-              <h3 class="feature-title">{{ feature.title }}</h3>
+              <h3 class="feature-title">{{ $t(`features.cards.other.${feature.id}.title`) }}</h3>
             </div>
-            <p class="feature-description">{{ feature.description }}</p>
+            <p class="feature-description">{{ $t(`features.cards.other.${feature.id}.description`) }}</p>
             <ul class="feature-details">
-              <li v-for="(detail, detailIndex) in feature.details" :key="detailIndex" class="feature-detail-item">
+              <li v-for="(detail, detailIndex) in ($tm(`features.cards.other.${feature.id}.details`) as unknown as string[])" :key="detailIndex" class="feature-detail-item">
                 <span class="detail-bullet">▶</span>
                 <span class="detail-text">{{ detail }}</span>
               </li>
@@ -235,16 +124,16 @@ const otherFeatures = ref([
     <section class="cta-section">
       <div class="container">
         <div class="cyber-card">
-          <h2 class="cta-title">体验 Prerender Shield 的强大功能</h2>
+          <h2 class="cta-title">{{ $t('features.cta.title') }}</h2>
           <p class="cta-description">
-            立即部署 Prerender Shield，为您的 Web 应用提供企业级安全防护和 SEO 优化。
+            {{ $t('features.cta.description') }}
           </p>
           <div class="cta-actions">
             <router-link to="/installation" class="cyber-button">
-              开始安装
+              {{ $t('features.cta.installButton') }}
             </router-link>
             <router-link to="/tech-doc" class="cyber-button">
-              查看技术文档
+              {{ $t('features.cta.docsButton') }}
             </router-link>
           </div>
         </div>

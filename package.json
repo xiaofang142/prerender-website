@@ -1,6 +1,6 @@
 {
   "name": "prerender-shield-website",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "description": "Prerender Shield Official Website",
   "type": "module",
   "scripts": {
@@ -10,14 +10,15 @@
   },
   "dependencies": {
     "vue": "^3.3.4",
+    "vue-i18n": "^10.0.7",
     "vue-router": "^4.2.4"
   },
   "devDependencies": {
     "@tsconfig/node18": "^18.2.6",
     "@vitejs/plugin-vue": "^4.2.3",
-    "sass": "^1.97.2",
     "typescript": "^5.0.2",
     "vite": "^4.4.5",
+    "vitest": "^4.1.11",
     "vue-tsc": "^2.0.0"
   }
 }

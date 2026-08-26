@@ -1,0 +1,376 @@
+{
+  "hero": {
+    "title": "技术文档",
+    "subtitle": "深入了解 Prerender Shield 的架构设计和技术栈"
+  },
+  "intro": {
+    "text": "Prerender Shield 采用分层架构设计，将安全防护与预渲染功能深度集成。本文档详细介绍了系统的架构设计、核心组件、技术栈选择和部署选项，帮助您更好地理解和使用 Prerender Shield。"
+  },
+  "architecture": {
+    "title": "系统架构概览",
+    "diagram": {
+      "reverseProxy": {
+        "title": "反向代理层",
+        "desc": "请求接收和初步处理"
+      },
+      "security": {
+        "title": "安全防护层",
+        "desc": "OWASP Top 10 全面防护"
+      },
+      "routing": {
+        "title": "智能路由层",
+        "desc": "流量分类和智能路由"
+      },
+      "branches": {
+        "crawler": "爬虫请求",
+        "normal": "普通请求"
+      },
+      "renderEngine": {
+        "title": "渲染引擎层",
+        "desc": "Headless Chromium 预渲染"
+      },
+      "directForward": {
+        "title": "直接转发",
+        "desc": "后端服务"
+      },
+      "cache": {
+        "title": "缓存系统层",
+        "desc": "Redis-only 统一缓存架构"
+      },
+      "monitoring": {
+        "title": "监控和日志层",
+        "desc": "实时监控和审计日志"
+      }
+    }
+  },
+  "components": {
+    "title": "核心组件详细设计",
+    "techLabel": "技术实现:",
+    "responsibilitiesTitle": "主要职责:",
+    "items": [
+      {
+        "title": "反向代理层",
+        "description": "接收所有 HTTP 请求，进行初步的请求处理和路由转发",
+        "tech": "Go 语言实现的高性能 HTTP 服务器",
+        "responsibilities": [
+          "请求接收和解析",
+          "初步的请求过滤",
+          "请求路由和转发",
+          "响应处理和返回"
+        ]
+      },
+      {
+        "title": "安全防护层",
+        "description": "对请求进行 OWASP Top 10 安全威胁检测和防护",
+        "tech": "基于正则表达式和语法分析的威胁检测引擎",
+        "responsibilities": [
+          "注入攻击检测与拦截",
+          "XSS 攻击检测与拦截",
+          "CSRF 攻击检测与拦截",
+          "不安全反序列化检测与拦截",
+          "自定义规则匹配"
+        ]
+      },
+      {
+        "title": "智能路由层",
+        "description": "根据请求类型和安全检测结果，智能路由请求",
+        "tech": "基于 User-Agent 和行为模式的智能识别系统",
+        "responsibilities": [
+          "爬虫请求识别",
+          "流量分类和路由",
+          "负载均衡",
+          "后端服务健康检查"
+        ]
+      },
+      {
+        "title": "渲染引擎层",
+        "description": "对爬虫请求进行预渲染处理，生成静态 HTML 内容",
+        "tech": "chromedp (Go)",
+        "responsibilities": [
+          "Chromium 实例池管理",
+          "页面加载和渲染",
+          "JavaScript 执行",
+          "HTML 内容提取",
+          "渲染结果优化"
+        ]
+      },
+      {
+        "title": "缓存系统层",
+        "description": "Redis-only 架构，移除 MemoryCache，所有数据统一通过 Redis 管理",
+        "tech": "Redis 高性能缓存（统一存储）",
+        "responsibilities": [
+          "缓存存储和管理（Redis-only）",
+          "缓存失效策略与 TTL 管理",
+          "缓存命中率统计与按小时聚合",
+          "分布式缓存支持",
+          "持久化任务队列（Redis-backed）"
+        ]
+      },
+      {
+        "title": "监控和日志层",
+        "description": "实时监控系统状态，记录详细审计日志",
+        "tech": "Prometheus + Grafana + ELK Stack",
+        "responsibilities": [
+          "系统监控和指标收集",
+          "安全事件日志记录",
+          "性能监控和分析",
+          "日志查询和分析"
+        ]
+      },
+      {
+        "title": "SEO 优化引擎",
+        "description": "Meta 标签优化 + Schema.org 结构化数据 + AI 爬虫优化",
+        "tech": "MetaTagsOptimizer + StructuredDataOptimizer + AEO",
+        "responsibilities": [
+          "Meta 标签自动优化（标题/描述/关键词）",
+          "OpenGraph / Twitter Card 自动生成",
+          "6 种 Schema.org 类型（Article/Product/FAQ 等）",
+          "AI 爬虫识别（GPTBot/ClaudeBot 等 8 种）",
+          "JSON-LD 结构化数据注入"
+        ]
+      },
+      {
+        "title": "配置加密模块",
+        "description": "对敏感配置字段进行加密存储，保障配置安全",
+        "tech": "AES-256-GCM 对称加密",
+        "responsibilities": [
+          "敏感配置字段加密存储",
+          "AES-256-GCM 加密算法",
+          "加密密钥安全管理",
+          "配置读写透明加解密"
+        ]
+      }
+    ]
+  },
+  "v3": {
+    "title": "v3.0 新增核心能力",
+    "items": [
+      {
+        "title": "审计日志系统",
+        "description": "完整记录系统操作，支持安全溯源和合规审计",
+        "details": [
+          "18 种操作类型全覆盖（登录、配置变更、站点管理、规则操作等）",
+          "Redis 持久化存储，支持按时间范围和操作类型查询",
+          "完整溯源链：操作人、操作时间、操作内容、影响范围",
+          "审计日志不可篡改，满足安全合规要求"
+        ]
+      },
+      {
+        "title": "多渠道告警",
+        "description": "灵活配置多渠道告警通知，确保关键事件及时触达",
+        "details": [
+          "钉钉（DingTalk）Webhook 告警",
+          "企业微信（WeChat Work）Webhook 告警",
+          "Slack Incoming Webhook 告警",
+          "飞书（Feishu）Webhook 告警",
+          "Email SMTP 邮件告警",
+          "支持多渠道同时配置，按严重级别分级通知"
+        ]
+      },
+      {
+        "title": "请求合并器",
+        "description": "并发渲染请求智能去重，避免重复渲染浪费资源",
+        "details": [
+          "相同 URL 的并发请求自动合并为单次渲染",
+          "基于 singleflight 模式实现请求去重",
+          "显著降低 Chromium 实例负载",
+          "提升高并发场景下的整体吞吐量"
+        ]
+      },
+      {
+        "title": "持久化任务队列",
+        "description": "Redis 驱动的渲染任务队列，支持任务持久化和重试",
+        "details": [
+          "Redis-backed 任务队列，服务重启不丢失",
+          "支持任务优先级和超时控制",
+          "失败任务自动重试机制",
+          "队列状态实时监控和统计"
+        ]
+      },
+      {
+        "title": "缓存命中统计",
+        "description": "按 URL 维度的缓存命中率追踪，按小时聚合统计",
+        "details": [
+          "Per-URL 缓存命中/未命中追踪",
+          "按小时自动聚合统计数据",
+          "缓存热点分析，识别高频访问 URL",
+          "为缓存策略优化提供数据支撑"
+        ]
+      },
+      {
+        "title": "Prometheus 预聚合指标",
+        "description": "关键业务指标预聚合，开箱即用的 Grafana 仪表板",
+        "details": [
+          "缓存命中率（Cache Hit Rate）",
+          "WAF 拦截率（WAF Block Rate）",
+          "渲染成功率（Render Success Rate）",
+          "请求延迟分布（Latency Histogram）",
+          "与 Grafana 仪表板模板无缝集成"
+        ]
+      },
+      {
+        "title": "统一 API 错误格式",
+        "description": "所有控制器统一返回 {'{code, message, data}'} 格式，前后端协作更高效",
+        "details": [
+          "统一响应结构：{'{code: number, message: string, data: any}'}",
+          "所有控制器（SSL、防火墙、站点等）均已标准化",
+          "前端 TypeScript 类型定义自动同步",
+          "错误码体系完整，便于国际化与排查"
+        ]
+      }
+    ]
+  },
+  "techStack": {
+    "title": "技术栈选择",
+    "backend": {
+      "title": "后端技术栈",
+      "items": [
+        "Go 1.25 - 高性能、高并发、内存安全",
+        "Gin 框架 - 高性能 Web 框架",
+        "chromedp - Headless Chromium 控制库",
+        "Redis - 分布式缓存与存储",
+        "Prometheus - 监控系统",
+        "OpenTelemetry - 分布式追踪"
+      ]
+    },
+    "frontend": {
+      "title": "前端技术栈",
+      "items": [
+        "React 18 - 现代化前端框架",
+        "TypeScript - 类型安全",
+        "Vite - 快速构建工具",
+        "Ant Design 5 - UI 组件库"
+      ]
+    },
+    "devops": {
+      "title": "DevOps 技术栈",
+      "items": [
+        "Docker - 容器化部署",
+        "Docker Compose - 多容器管理",
+        "Kubernetes - 容器编排",
+        "Git - 版本控制",
+        "GitHub Actions - CI/CD",
+        "ELK Stack - 日志分析"
+      ]
+    }
+  },
+  "deployment": {
+    "title": "部署选项",
+    "stepsLabel": "部署步骤:",
+    "prosLabel": "优势:",
+    "consLabel": "劣势:",
+    "enhancementsTitle": "🚀 v3.0 部署增强:",
+    "options": [
+      {
+        "title": "单机部署",
+        "description": "适合小型应用或测试环境，简单易部署",
+        "steps": [
+          "下载预编译二进制文件",
+          "配置配置文件",
+          "启动服务",
+          "配置反向代理（可选）"
+        ],
+        "pros": [
+          "部署简单，易于维护",
+          "资源占用少",
+          "适合测试和开发环境"
+        ],
+        "cons": [
+          "扩展性有限",
+          "不适合高并发场景",
+          "单点故障风险"
+        ],
+        "enhancements": [
+          "支持 Nginx 反向代理配置（deploy/nginx/prerender-shield.conf）",
+          "多平台构建：linux/windows/darwin × amd64/arm64"
+        ]
+      },
+      {
+        "title": "Docker 部署",
+        "description": "适合中小型应用，具有良好的可移植性和扩展性",
+        "steps": [
+          "安装 Docker 和 Docker Compose",
+          "下载 docker-compose.yml 文件",
+          "配置环境变量",
+          "启动服务：docker-compose up -d"
+        ],
+        "pros": [
+          "环境隔离，避免依赖冲突",
+          "可移植性好，易于部署到不同环境",
+          "支持水平扩展",
+          "适合生产环境"
+        ],
+        "cons": [
+          "需要 Docker 环境",
+          "资源占用相对较高",
+          "部署复杂度增加"
+        ],
+        "enhancements": [
+          "支持 Nginx 反向代理配置",
+          "多平台镜像：linux/windows/darwin × amd64/arm64"
+        ]
+      },
+      {
+        "title": "Kubernetes 部署",
+        "description": "适合大型应用和高并发场景，具有强大的扩展性和可靠性",
+        "steps": [
+          "准备 Kubernetes 集群",
+          "配置 Helm Chart",
+          "部署服务：helm install prerender-shield ./chart",
+          "配置 Ingress 和 Service"
+        ],
+        "pros": [
+          "强大的水平扩展能力",
+          "高可用性，自动故障转移",
+          "资源利用率高",
+          "适合大规模生产环境"
+        ],
+        "cons": [
+          "部署复杂度高",
+          "需要 Kubernetes 集群",
+          "学习曲线陡峭"
+        ],
+        "enhancements": [
+          "K8s 部署清单（deploy/k8s/）开箱即用",
+          "Nginx Ingress 反向代理配置",
+          "多平台构建支持"
+        ]
+      }
+    ]
+  },
+  "dev": {
+    "sectionTitle": "开发和贡献指南",
+    "contribute": {
+      "title": "如何贡献",
+      "text": "Prerender Shield 是一个开源项目，欢迎社区贡献。如果您想参与开发，可以按照以下步骤进行：",
+      "steps": [
+        "Fork 项目仓库到您的 GitHub 账户",
+        "克隆 Fork 后的仓库到本地",
+        "创建新的分支进行开发",
+        "提交代码并推送到您的 Fork 仓库",
+        "创建 Pull Request 到主仓库",
+        "等待代码审查和合并"
+      ]
+    },
+    "setup": {
+      "title": "开发环境搭建",
+      "text": "开发环境需要以下依赖：",
+      "deps": [
+        "Go 1.20+",
+        "Node.js 16+",
+        "Docker 和 Docker Compose（可选）",
+        "Redis（可选，用于缓存功能）"
+      ]
+    },
+    "contact": {
+      "title": "联系我们",
+      "text": "如果您有任何问题或建议，欢迎通过以下方式联系我们："
+    }
+  },
+  "cta": {
+    "title": "开始使用 Prerender Shield",
+    "description": "现在您已经了解了 Prerender Shield 的架构设计和技术栈，开始部署和使用 Prerender Shield，为您的 Web 应用提供企业级安全防护和 SEO 优化。",
+    "installButton": "查看安装指南",
+    "repoButton": "访问 GitHub 仓库"
+  }
+}
