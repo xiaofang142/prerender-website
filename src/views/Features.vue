@@ -18,7 +18,8 @@ const renderingFeatures: FeatureCard[] = [
   { id: 'redisCache', icon: '💾' },
   { id: 'warmup', icon: '🔥' },
   { id: 'requestCoalescing', icon: '🔗' },
-  { id: 'cacheHitStats', icon: '📊' }
+  { id: 'cacheHitStats', icon: '📊' },
+  { id: 'aeoSupport', icon: '🧠' }
 ]
 
 const otherFeatures: FeatureCard[] = [
@@ -94,6 +95,33 @@ const otherFeatures: FeatureCard[] = [
               </li>
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技术选型边界：动态渲染 vs SSR/SSG（诚实披露 Google 官方建议） -->
+    <section class="boundary-section">
+      <div class="container">
+        <h2 class="section-title gradient-text">{{ $t('features.sections.boundary') }}</h2>
+        <div class="cyber-card boundary-card">
+          <p class="boundary-desc">{{ $t('features.boundary.desc') }}</p>
+          <div class="boundary-table-wrap">
+            <table class="boundary-table">
+              <thead>
+                <tr>
+                  <th>{{ $t('features.boundary.scenarioHead') }}</th>
+                  <th>{{ $t('features.boundary.recommendHead') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(row, index) in ($tm('features.boundary.rows') as any[])" :key="index">
+                  <td>{{ $rt(row.scenario) }}</td>
+                  <td>{{ $rt(row.recommendation) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="boundary-note">{{ $t('features.boundary.note') }}</p>
         </div>
       </div>
     </section>
@@ -184,6 +212,59 @@ const otherFeatures: FeatureCard[] = [
 .rendering-features-section,
 .other-features-section {
   padding: 60px 0;
+}
+
+/* Boundary Section（技术选型边界） */
+.boundary-section {
+  padding: 60px 0;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.boundary-card {
+  padding: 32px;
+}
+
+.boundary-desc {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.boundary-table-wrap {
+  overflow-x: auto;
+}
+
+.boundary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+.boundary-table th,
+.boundary-table td {
+  border: 1px solid rgba(0, 255, 136, 0.25);
+  padding: 12px 16px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.boundary-table th {
+  color: var(--accent);
+  background: rgba(0, 255, 136, 0.08);
+  white-space: nowrap;
+}
+
+.boundary-table td {
+  color: var(--text-secondary);
+}
+
+.boundary-note {
+  margin-top: 24px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  opacity: 0.85;
+  line-height: 1.7;
 }
 
 .security-features-section,
@@ -315,6 +396,12 @@ const otherFeatures: FeatureCard[] = [
 @media (max-width: 768px) {
   .page-title {
     font-size: 2.5rem;
+  }
+
+  .boundary-table th,
+  .boundary-table td {
+    padding: 8px 10px;
+    font-size: 0.9rem;
   }
   
   .section-title {

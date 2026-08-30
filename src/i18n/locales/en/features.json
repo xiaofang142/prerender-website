@@ -10,7 +10,8 @@
   "sections": {
     "security": "Enterprise-Grade Security",
     "rendering": "Smart Prerendering",
-    "other": "More Core Features"
+    "other": "More Core Features",
+    "boundary": "When to Use What"
   },
   "cards": {
     "security": {
@@ -125,6 +126,15 @@
           "Prometheus metrics exposed",
           "Plug-and-play Grafana integration"
         ]
+      },
+      "aeoSupport": {
+        "title": "AEO: Fully Readable by AI Engines",
+        "description": "Answer Engine Optimization for AI assistants (ChatGPT, Perplexity, Claude, etc.):",
+        "details": [
+          "AI crawlers such as GPTBot, ClaudeBot and PerplexityBot are auto-detected and rendered per site policy",
+          "AI engines get the same complete HTML as search engines — more accurate citations",
+          "Per-category policy controls AI crawlers independently: render / cache-only / pass-through"
+        ]
       }
     },
     "other": {
@@ -208,5 +218,29 @@
     "description": "Deploy Prerender Shield today and give your web apps enterprise-grade security and SEO optimization.",
     "installButton": "Get Started",
     "docsButton": "Read the Docs"
+  },
+  "boundary": {
+    "desc": "Dynamic rendering (prerendering) is the low-cost path to get an existing SPA/CSR site properly indexed by search engines — but it is not the only answer to SEO. Google's official advice: if you can choose, prefer SSR (server-side rendering) or SSG (static generation). Use the table below to decide:",
+    "scenarioHead": "Scenario",
+    "recommendHead": "Recommendation",
+    "rows": [
+      {
+        "scenario": "Existing SPA/CSR site in production, cost-sensitive, want search & AI engines to read full HTML immediately",
+        "recommendation": "Dynamic rendering (this product): no business-code rewrite; the proxy returns rendered HTML to crawlers by UA, live in minutes"
+      },
+      {
+        "scenario": "Greenfield project, team has Node.js server-side capability, manageable page count",
+        "recommendation": "SSR (Nuxt/Next.js): great first-paint and SEO, Google's recommended long-term solution"
+      },
+      {
+        "scenario": "Content-focused, rarely-changing pages (docs / blog / marketing)",
+        "recommendation": "SSG (static generation): pure static HTML at build time, simplest deployment & caching"
+      },
+      {
+        "scenario": "Highly interactive dashboards / login pages that need no indexing",
+        "recommendation": "Neither: exclude them with this product's render blacklist (exclude patterns) to save compute"
+      }
+    ],
+    "note": "Reference: Google's official doc 《Dynamic rendering》 states dynamic rendering is a workaround, not a long-term recommendation — but as long as the content served to crawlers matches what users see, it is not cloaking and won't be penalized. Prerender Shield strictly follows this principle."
   }
 }

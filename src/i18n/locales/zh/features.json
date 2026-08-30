@@ -10,7 +10,8 @@
   "sections": {
     "security": "企业级安全防护",
     "rendering": "智能预渲染",
-    "other": "其他核心功能"
+    "other": "其他核心功能",
+    "boundary": "技术选型边界"
   },
   "cards": {
     "security": {
@@ -125,6 +126,15 @@
           "Prometheus 指标暴露",
           "Grafana 直接接"
         ]
+      },
+      "aeoSupport": {
+        "title": "AEO：AI 引擎完整可读",
+        "description": "面向 AI 答案引擎（ChatGPT、Perplexity、Claude 等）的内容优化：",
+        "details": [
+          "GPTBot、ClaudeBot、PerplexityBot 等 AI 爬虫自动识别并按站点策略渲染",
+          "AI 引擎拿到与搜索引擎一致的完整 HTML，答案引用更准确",
+          "分类策略可独立控制 AI 爬虫：实时渲染 / 仅回缓存 / 透传"
+        ]
       }
     },
     "other": {
@@ -208,5 +218,29 @@
     "description": "立即部署 Prerender Shield，为您的 Web 应用提供企业级安全防护和 SEO 优化。",
     "installButton": "开始安装",
     "docsButton": "查看技术文档"
+  },
+  "boundary": {
+    "desc": "动态渲染（预渲染）是让既有 SPA/CSR 站点被搜索引擎正确收录的低成本方案，但它不是所有 SEO 问题的唯一答案。Google 官方建议：若可选择，优先使用 SSR（服务端渲染）或 SSG（静态生成）。下表帮助你在两者之间做出正确的选型：",
+    "scenarioHead": "场景",
+    "recommendHead": "推荐方案",
+    "rows": [
+      {
+        "scenario": "已有 SPA/CSR 线上站点，改造成本敏感，希望搜索引擎与 AI 引擎立即读到完整 HTML",
+        "recommendation": "动态渲染（本产品）：无需改写业务代码，代理层按爬虫 UA 返回渲染结果，分钟级上线"
+      },
+      {
+        "scenario": "全新项目、团队有 Node.js 服务端能力、页面数量可控",
+        "recommendation": "SSR（Nuxt/Next.js）：首屏性能与 SEO 俱佳，是 Google 官方推荐的长期方案"
+      },
+      {
+        "scenario": "以内容展示为主、页面更新频率低（文档/博客/营销页）",
+        "recommendation": "SSG（静态生成）：构建期产出纯静态 HTML，部署与缓存最简单"
+      },
+      {
+        "scenario": "强交互后台/登录页等非收录页面",
+        "recommendation": "两者都不需要：用本产品的渲染黑名单（exclude patterns）直接排除，节省算力"
+      }
+    ],
+    "note": "参考：Google 官方文档《Dynamic rendering》明确说明动态渲染是一种变通方案而非长期推荐，但只要给爬虫的内容与用户看到的内容一致，就不属于 cloaking（ cloaking 作弊），不会受到惩罚。Prerender Shield 严格遵循这一原则。"
   }
 }
