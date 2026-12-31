@@ -7,8 +7,8 @@ import navZh from './locales/zh/nav.json'
 import navEn from './locales/en/nav.json'
 import homeZh from './locales/zh/home.json'
 import homeEn from './locales/en/home.json'
-import pricingZh from './locales/zh/pricing.json'
-import pricingEn from './locales/en/pricing.json'
+import openSourceZh from './locales/zh/openSource.json'
+import openSourceEn from './locales/en/openSource.json'
 import painPointsZh from './locales/zh/painPoints.json'
 import painPointsEn from './locales/en/painPoints.json'
 import techPrincipleZh from './locales/zh/techPrinciple.json'
@@ -43,7 +43,7 @@ const i18n = createI18n({
       common: commonZh,
       nav: navZh,
       home: homeZh,
-      pricing: pricingZh,
+      openSource: openSourceZh,
       painPoints: painPointsZh,
       techPrinciple: techPrincipleZh,
       features: featuresZh,
@@ -56,7 +56,7 @@ const i18n = createI18n({
       common: commonEn,
       nav: navEn,
       home: homeEn,
-      pricing: pricingEn,
+      openSource: openSourceEn,
       painPoints: painPointsEn,
       techPrinciple: techPrincipleEn,
       features: featuresEn,

@@ -19,7 +19,7 @@ const isMenuOpen = ref(false)
         <router-link to="/pain-points" class="nav-link">{{ $t('nav.painPoints') }}</router-link>
         <router-link to="/tech-principle" class="nav-link">{{ $t('nav.techPrinciple') }}</router-link>
         <router-link to="/competitor-comparison" class="nav-link">{{ $t('nav.comparison') }}</router-link>
-        <router-link to="/pricing" class="nav-link">{{ $t('nav.pricing') }}</router-link>
+        <router-link to="/open-source" class="nav-link">{{ $t('nav.openSource') }}</router-link>
         <router-link to="/installation" class="nav-link">{{ $t('nav.installation') }}</router-link>
         <router-link to="/tech-doc" class="nav-link">{{ $t('nav.docs') }}</router-link>
         <LanguageSwitcher />

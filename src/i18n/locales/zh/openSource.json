@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "eyebrow": "Open Source",
+    "title": "全面开源",
+    "subtitle": "MIT 许可 · 全部功能开放 · 不限站点数量 · 无授权校验"
+  },
+  "promisesTitle": "开源承诺",
+  "promises": {
+    "noPaywall": {
+      "title": "没有付费墙",
+      "desc": "WAF、预渲染、缓存预热、SEO/AEO、SSL、监控告警、管理控制台等全部模块完整开放，不做功能阉割。"
+    },
+    "unlimitedSites": {
+      "title": "不限站点数量",
+      "desc": "站点数量不设上限，不需要购买站点授权，也没有 402 授权拦截。"
+    },
+    "noLicenseCheck": {
+      "title": "无授权校验",
+      "desc": "不联网激活、不校验授权文件、不限制实例数量，离线环境同样完整可用。"
+    },
+    "mit": {
+      "title": "MIT 许可",
+      "desc": "允许商用、修改、二次开发与闭源分发，只需保留版权与许可声明。"
+    },
+    "auditable": {
+      "title": "源码可审计",
+      "desc": "后端 Go 与管理控制台 React 全部源码公开，可自行构建、审计与二次开发。"
+    },
+    "selfHosted": {
+      "title": "数据自主可控",
+      "desc": "自托管部署，配置、缓存、日志都留在自己的服务器上。"
+    }
+  },
+  "build": {
+    "title": "从源码构建",
+    "desc": "不依赖预编译产物，按下面的命令即可从源码构建并运行。",
+    "steps": [
+      {
+        "label": "后端（Go 1.25+）",
+        "command": "go build -o bin/prerender-shield ./cmd/api",
+        "note": "编译出单个二进制，直接运行即可，前端静态资源由控制台目录提供。"
+      },
+      {
+        "label": "管理控制台（React + Vite）",
+        "command": "cd web && npm ci && npm run build",
+        "note": "构建产物输出到 web/dist。"
+      },
+      {
+        "label": "一键安装脚本",
+        "command": "curl -fsSL https://prerender.websitetool.cn/install.sh | bash",
+        "note": "自动检测 Docker / 源码构建 / 预编译二进制。"
+      },
+      {
+        "label": "Docker Compose",
+        "command": "docker compose up -d",
+        "note": "仓库根目录自带 docker-compose.yml，一键启动 Redis 与 Prerender Shield。"
+      }
+    ]
+  },
+  "repos": {
+    "title": "代码仓库",
+    "note": "GitHub 与 Gitee 双仓同步，欢迎提交 Issue 与 Pull Request。"
+  },
+  "cta": {
+    "title": "拿源码，自己部署",
+    "desc": "没有试用期、没有授权码、没有功能限制。按安装指南部署，或直接克隆仓库构建。",
+    "installButton": "查看安装指南",
+    "repoButton": "前往 GitHub"
+  }
+}

@@ -39,9 +39,9 @@
     "keywords": "installation, Docker deployment, one-click install, environment setup",
     "description": "Prerender Shield installation guide supporting Docker and script-based installs to get started quickly."
   },
-  "pricing": {
-    "title": "Pricing - Prerender Shield",
-    "keywords": "Prerender Shield pricing, open source free, commercial license, site license",
-    "description": "Prerender Shield pricing: core features free and open source, commercial edition licensed per site with private deployment support."
+  "openSource": {
+    "title": "Open Source - Prerender Shield",
+    "keywords": "Prerender Shield open source, MIT license, free self-hosted, unlimited sites",
+    "description": "Prerender Shield is fully open source under MIT: every feature unlocked, unlimited sites, no license checks, self-hosted."
   }
 }

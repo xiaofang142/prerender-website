@@ -4,7 +4,7 @@
   "painPoints": "Pain Points",
   "techPrinciple": "How It Works",
   "comparison": "Compare",
-  "pricing": "Pricing",
+  "openSource": "Open Source",
   "installation": "Install",
   "docs": "Docs",
   "toggleMenu": "Toggle navigation menu",
@@ -18,7 +18,7 @@
       "installGuide": "Installation Guide",
       "features": "Features",
       "comparison": "Comparison",
-      "pricing": "Pricing",
+      "openSource": "Open Source",
       "techDoc": "Documentation"
     },
     "tags": {

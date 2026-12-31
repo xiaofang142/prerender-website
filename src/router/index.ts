@@ -10,7 +10,7 @@ const Features = () => import('../views/Features.vue')
 const TechDoc = () => import('../views/TechDoc.vue')
 const Installation = () => import('../views/Installation.vue')
 const Article = () => import('../views/Article.vue')
-const Pricing = () => import('../views/Pricing.vue')
+const OpenSource = () => import('../views/OpenSource.vue')
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -67,10 +67,10 @@ const router = createRouter({
       meta: { seoKey: 'installation' }
     },
     {
-      path: '/pricing',
-      name: 'pricing',
-      component: Pricing,
-      meta: { seoKey: 'pricing' }
+      path: '/open-source',
+      name: 'open-source',
+      component: OpenSource,
+      meta: { seoKey: 'openSource' }
     }
   ]
 })

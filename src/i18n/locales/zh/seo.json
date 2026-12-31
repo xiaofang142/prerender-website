@@ -39,9 +39,9 @@
     "keywords": "安装部署, Docker部署, 一键安装, 环境配置",
     "description": "Prerender Shield 安装部署指南，支持 Docker、脚本安装等多种方式，快速开始使用。"
   },
-  "pricing": {
-    "title": "价格方案 - Prerender Shield",
-    "keywords": "Prerender Shield 价格, 开源免费, 商业授权, 站点授权",
-    "description": "Prerender Shield 价格方案：核心功能开源免费，商业版按站点授权，支持私有化部署。"
+  "openSource": {
+    "title": "全面开源 - Prerender Shield",
+    "keywords": "Prerender Shield 开源, MIT 许可, 免费自托管, 不限站点",
+    "description": "Prerender Shield 全面开源：MIT 许可，全部功能开放，不限站点数量，无授权校验，支持自托管部署。"
   }
 }

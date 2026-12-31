@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "eyebrow": "Open Source",
+    "title": "Fully Open Source",
+    "subtitle": "MIT licensed · every feature unlocked · unlimited sites · no license checks"
+  },
+  "promisesTitle": "Our Open-Source Commitments",
+  "promises": {
+    "noPaywall": {
+      "title": "No paywall",
+      "desc": "WAF, prerendering, cache warmup, SEO/AEO, SSL, monitoring, alerting and the admin console are all fully included — no feature gating."
+    },
+    "unlimitedSites": {
+      "title": "Unlimited sites",
+      "desc": "No cap on the number of sites, no per-site licenses to buy, and no 402 license errors."
+    },
+    "noLicenseCheck": {
+      "title": "No license checks",
+      "desc": "No online activation, no license files, no instance limits — fully usable in offline environments."
+    },
+    "mit": {
+      "title": "MIT License",
+      "desc": "Use commercially, modify, extend, or redistribute in closed-source products — just keep the copyright and license notice."
+    },
+    "auditable": {
+      "title": "Auditable source",
+      "desc": "The Go backend and React admin console are fully open source; build, audit, and customize them yourself."
+    },
+    "selfHosted": {
+      "title": "Your data stays yours",
+      "desc": "Self-hosted: configuration, cache, and logs remain on your own servers."
+    }
+  },
+  "build": {
+    "title": "Build from Source",
+    "desc": "No prebuilt binaries required — build and run from source with the commands below.",
+    "steps": [
+      {
+        "label": "Backend (Go 1.25+)",
+        "command": "go build -o bin/prerender-shield ./cmd/api",
+        "note": "Compiles to a single binary; the admin console static assets are served from the console directory."
+      },
+      {
+        "label": "Admin console (React + Vite)",
+        "command": "cd web && npm ci && npm run build",
+        "note": "Build output goes to web/dist."
+      },
+      {
+        "label": "One-line installer",
+        "command": "curl -fsSL https://prerender.websitetool.cn/install.sh | bash",
+        "note": "Auto-detects Docker / source build / prebuilt binary."
+      },
+      {
+        "label": "Docker Compose",
+        "command": "docker compose up -d",
+        "note": "The repository ships a docker-compose.yml that starts Redis and Prerender Shield."
+      }
+    ]
+  },
+  "repos": {
+    "title": "Repositories",
+    "note": "Mirrored on GitHub and Gitee — issues and pull requests are welcome."
+  },
+  "cta": {
+    "title": "Take the source and deploy it yourself",
+    "desc": "No trial period, no license key, no feature limits. Follow the install guide or clone the repository and build.",
+    "installButton": "Installation Guide",
+    "repoButton": "Go to GitHub"
+  }
+}

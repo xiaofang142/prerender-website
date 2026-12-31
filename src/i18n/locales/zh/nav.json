@@ -4,7 +4,7 @@
   "painPoints": "痛点",
   "techPrinciple": "原理",
   "comparison": "对比",
-  "pricing": "价格",
+  "openSource": "开源",
   "installation": "安装",
   "docs": "文档",
   "toggleMenu": "切换导航菜单",
@@ -18,7 +18,7 @@
       "installGuide": "安装指南",
       "features": "功能特性",
       "comparison": "竞品对比",
-      "pricing": "价格方案",
+      "openSource": "开源说明",
       "techDoc": "技术文档"
     },
     "tags": {

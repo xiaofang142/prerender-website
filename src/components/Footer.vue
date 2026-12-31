@@ -4,7 +4,7 @@ const navLinks = [
   { nameKey: 'nav.footer.links.installGuide', path: '/installation' },
   { nameKey: 'nav.footer.links.features', path: '/features' },
   { nameKey: 'nav.footer.links.comparison', path: '/competitor-comparison' },
-  { nameKey: 'nav.footer.links.pricing', path: '/pricing' },
+  { nameKey: 'nav.footer.links.openSource', path: '/open-source' },
   { nameKey: 'nav.footer.links.techDoc', path: '/tech-doc' },
 ]
 const repos = [
