@@ -75,7 +75,8 @@ const router = createRouter({
   ]
 })
 
-const SITE_URL = 'https://prerender.websitetool.cn'
+// 站点根地址：官网构建沿用生产域名，GitHub Pages 构建通过 VITE_SITE_URL 覆盖
+const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://prerender.websitetool.cn'
 
 /** 按当前 locale 从 i18n 取路由 SEO 文案并写入 document（路由切换与语言切换时都会调用） */
 export function applyRouteMeta(to: RouteLocationNormalized) {

@@ -2,12 +2,12 @@
 import { ref } from 'vue'
 
 const stats = ref([
-  { icon: '✅', number: '95%+', key: 'cacheHitRate' },
-  { icon: '⚡', number: '<500ms', key: 'firstRenderLatency' },
-  { icon: '🔄', number: '50+', key: 'concurrency' },
-  { icon: '🛡️', number: '0', key: 'knownVulnerabilities' },
-  { icon: '📦', number: 'v1.0.1', key: 'currentVersion' },
-  { icon: '⭐', number: '92', key: 'featureCount' },
+  { icon: '🛡️', number: '15', key: 'wafDetectors' },
+  { icon: '🧩', number: '17', key: 'consolePages' },
+  { icon: '🔔', number: '6', key: 'alertChannels' },
+  { icon: '🤖', number: '8', key: 'aiCrawlers' },
+  { icon: '🌐', number: '4', key: 'languages' },
+  { icon: '📦', number: 'v3.0.0', key: 'currentVersion' },
 ])
 
 const features = ref([
@@ -108,6 +108,9 @@ async function copyCommand() {
     <section id="features" class="features-section">
       <div class="container">
         <h2 class="section-title gradient-text">{{ $t('home.featuresSection.title') }}</h2>
+        <p class="section-desc">
+          <router-link to="/features" class="features-more-link">{{ $t('home.hero.featuresAnchor') }} →</router-link>
+        </p>
         <div class="features-grid">
           <div v-for="(f, i) in features" :key="i" class="feature-card">
             <div class="feature-icon">{{ f.icon }}</div>
@@ -250,6 +253,8 @@ async function copyCommand() {
 
 /* Features */
 .features-section { padding: 80px 0; }
+.features-more-link { color: var(--accent); text-decoration: none; font-size: 0.95rem; }
+.features-more-link:hover { text-decoration: underline; }
 .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
 .feature-card {
   background: rgba(26,26,46,0.8); border: 1px solid rgba(0,255,136,0.2);

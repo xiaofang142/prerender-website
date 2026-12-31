@@ -1,246 +1,183 @@
 {
   "hero": {
-    "title": "Features",
-    "subtitle": "One binary, unpacked — here's what's inside"
+    "title": "Feature Modules",
+    "subtitle": "Module by module: what it does, where the code lives, and where the limits are"
   },
   "intro": {
-    "line1": "Prerender Shield does exactly two things: block attacks, feed crawlers.",
-    "line2": "No need to wire up Cloudflare + Prerender.io + Nginx — one binary does it all."
+    "line1": "Prerender Shield has two core engines — WAF and prerendering — plus seven supporting modules.",
+    "line2": "Every item on this page maps to code in the repository and lists its source path. Capabilities that are not implemented are not listed as features; they are documented under \"Implementation Boundaries\" at the bottom."
   },
-  "sections": {
-    "security": "Enterprise-Grade Security",
-    "rendering": "Smart Prerendering",
-    "other": "More Core Features",
-    "boundary": "When to Use What"
+  "status": {
+    "implemented": "Implemented"
   },
-  "cards": {
+  "codeLabel": "Source",
+  "modulesTitle": "Modules",
+  "modules": {
+    "waf": {
+      "icon": "🛡️",
+      "group": "Security",
+      "title": "WAF Protection Engine",
+      "summary": "Requests pass through a detector chain before reaching the site; matches are blocked and logged.",
+      "points": [
+        "15 detectors: SQL / NoSQL / command injection, XSS, CSRF, XXE, insecure deserialization, sensitive data exposure, security misconfiguration",
+        "Access control: IP allow/deny lists, GeoIP country blocking, per-IP or per-API-key rate limiting, custom CC protection",
+        "File integrity checks (SHA256) and threat-intelligence IP feeds (5 public sources)",
+        "Custom regex rules with rule testing and hot reload — no restart required",
+        "AI anomaly detection and DDoS detection (IP tracking + rate limiting + challenge), both toggleable in config"
+      ]
+    },
+    "prerender": {
+      "icon": "🎨",
+      "group": "Rendering",
+      "title": "Prerender Engine",
+      "summary": "Renders SPA pages into complete HTML with Headless Chromium for crawlers.",
+      "points": [
+        "Headless Chromium via chromedp; waits for the page to settle (supports awaitPromise) before capturing HTML",
+        "Browser instance pool + concurrency control + render queue + timeouts and retries",
+        "Render keys separate desktop / mobile cache buckets",
+        "Concurrent requests for the same URL are coalesced into a single render",
+        "Empty-shell quality check: thin content gets noindex injected and is never cached",
+        "Crawler classification (search / social / ai / generic) with per-category policies: live render, cache-only, or passthrough",
+        "Crawler verification: reverse+forward DNS for Google bots plus official IP ranges, with log / block modes"
+      ]
+    },
+    "cache": {
+      "icon": "💾",
+      "group": "Rendering",
+      "title": "Caching & Warmup",
+      "summary": "Rendered pages land in memory and Redis so crawler hits skip the browser.",
+      "points": [
+        "Memory + Redis multi-tier cache with desktop / mobile buckets",
+        "Stale-while-revalidate serving + 304 / ETag conditional responses + gzip",
+        "Per-URL regex TTL tier rules",
+        "Single-URL invalidation API and site-level cache purge",
+        "Per-URL render and cache-hit stats, aggregated hourly",
+        "Sitemap parsing for batch warmup, with Cron schedules and manual triggers",
+        "IndexNow instant push (Bing / Yandex / Naver / Seznam)"
+      ]
+    },
+    "seo": {
+      "icon": "🔍",
+      "group": "Indexing",
+      "title": "SEO / AEO Engine",
+      "summary": "Adds the metadata search engines and AI engines need to read.",
+      "points": [
+        "Meta tag audit and optimization suggestions; OpenGraph / Twitter Card generation",
+        "JSON-LD structured data for 6 types: Article, Product, Organization, LocalBusiness, FAQPage, BreadcrumbList",
+        "Automatic page-type detection and structured-data field validation",
+        "Detects 8 AI crawlers: GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Cohere-AI, FacebookBot, Applebot, Bytespider",
+        "LLM copy optimization via OpenAI / Zhipu / DeepSeek / Ollama"
+      ]
+    },
+    "ssl": {
+      "icon": "🔒",
+      "group": "Certificates",
+      "title": "SSL / TLS Certificates",
+      "summary": "Issuance, renewal and custom import for site HTTPS certificates.",
+      "points": [
+        "Let's Encrypt ACME issuance with HTTP-01 and DNS-01 validation",
+        "Wildcard certificates via DNS-01",
+        "Automatic renewal and expiry checks",
+        "Import, delete and renew custom certificates",
+        "Site HTTPS enforces TLS 1.2 as the minimum"
+      ]
+    },
+    "monitoring": {
+      "icon": "📊",
+      "group": "Observability",
+      "title": "Monitoring & Alerting",
+      "summary": "Resource metrics, tracing and multi-channel alerts.",
+      "points": [
+        "System metrics: CPU, memory, disk, network, goroutines",
+        "Prometheus metrics export + OpenTelemetry tracing",
+        "Health checks for the service, Redis and SSL status",
+        "Alert rules and alert history",
+        "6 notification channels: Webhook, email, DingTalk, WeChat, Slack, Feishu"
+      ]
+    },
+    "console": {
+      "icon": "⚙️",
+      "group": "Console",
+      "title": "Admin Console",
+      "summary": "Open port 9597 in a browser to configure everything.",
+      "points": [
+        "17 page routes: login (with 2FA), overview, sites, WAF settings, dashboard, firewall, rules, prerender, preheat, push, monitoring, alerts, logs, crawler, system, SSL, settings",
+        "React 18 + TypeScript + Ant Design 5 + ECharts",
+        "UI in 4 languages: Chinese / English / Japanese / Korean",
+        "Multi-filter log views with CSV export"
+      ]
+    },
     "security": {
-      "owasp": {
-        "title": "OWASP Top 10 Protection",
-        "description": "SQL injection, XSS, CSRF, deserialization attacks — full coverage of common web attack vectors",
-        "details": [
-          "Injection attacks: real-time detection of SQL, NoSQL, and command injection",
-          "XSS: stored, reflected, and DOM-based, all covered",
-          "CSRF: token validation + Origin checking for double protection",
-          "Deserialization: type checks + whitelist filtering"
-        ]
-      },
-      "threatDetection": {
-        "title": "Threat Detection",
-        "description": "Every incoming HTTP request is classified as friend or foe in milliseconds",
-        "details": [
-          "Full traffic monitoring: every request gets screened",
-          "Rule engine: regex + behavioral pattern matching",
-          "Auto-blocking: threats are cut off on sight, no mercy",
-          "Alert delivery: Webhook, DingTalk, Slack multi-channel notifications"
-        ]
-      },
-      "ruleEngine": {
-        "title": "Rule Engine",
-        "description": "Write rules with regex — you decide what gets blocked",
-        "details": [
-          "Custom rules: regex matching on any request dimension",
-          "Priority control: conflicting rules? Highest priority wins",
-          "Hot reload: rule changes take effect instantly, no restart",
-          "Rule testing: dry-run before going live to avoid false positives"
-        ]
-      },
-      "auditLog": {
-        "title": "Audit Logging",
-        "description": "Who, when, what — everything recorded",
-        "details": [
-          "Full logs: all requests and blocking events archived",
-          "Multi-dimensional queries: filter by IP, time, type, any combination",
-          "Forensics: end-to-end tracing from attack entry to interception",
-          "Log export: JSON format, ready to feed into your SIEM"
-        ]
-      },
-      "multiChannelAlerts": {
-        "title": "Multi-Channel Alerts",
-        "description": "Webhook, email, Slack, DingTalk — plug into whatever you use",
-        "details": [
-          "Custom Webhook push",
-          "Email via SMTP",
-          "Slack Webhook",
-          "DingTalk bot push"
-        ]
-      }
+      "icon": "🔐",
+      "group": "Security",
+      "title": "Auth & Audit",
+      "summary": "Console access control, config encryption and operation records.",
+      "points": [
+        "No default account: create the admin on first visit; passwords hashed with bcrypt",
+        "JWT sessions (HS256, stored in Redis)",
+        "2FA TOTP: enable / confirm / disable; login challenge uses a 5-minute temporary token plus nonce replay protection",
+        "API Token: scoped to /preheat/* endpoints only",
+        "Sensitive config encrypted at rest with AES-256-GCM",
+        "Audit log: 14 operation types, 3 severity levels",
+        "Hot reload of configuration files"
+      ]
     },
-    "rendering": {
-      "prerender": {
-        "title": "Prerendering",
-        "description": "Headless Chromium rendering — crawlers see exactly what users see",
-        "details": [
-          "Chromium core: same engine as your Chrome, identical rendering results",
-          "Concurrency pool: instance reuse — no spawning a new browser per request",
-          "Wait strategies: responses return only after page load, async data included",
-          "Streaming output: first paint ships early, no waiting for full-page render"
-        ]
-      },
-      "botDetection": {
-        "title": "Bot Detection",
-        "description": "Googlebot or malicious scanner? Told apart at a glance",
-        "details": [
-          "UA database: built-in detection for Google, Bing, Baidu, Yandex and more",
-          "Behavior analysis: abnormal request frequency or path patterns? Flagged",
-          "Custom rules: know your own bots? Just add a rule",
-          "Whitelist: trusted crawlers pass straight through, no questions asked"
-        ]
-      },
-      "redisCache": {
-        "title": "Redis Caching",
-        "description": "Rendered results cached in Redis — cache hits return instantly",
-        "details": [
-          "Redis storage: persistence + cluster support, however you deploy it",
-          "Warmup: drop in a sitemap and batches get rendered and cached automatically",
-          "Invalidation policy: content changed? Hash comparison triggers auto-invalidation",
-          "Hit rate stats: whether your cache pays off, backed by data"
-        ]
-      },
-      "warmup": {
-        "title": "Cache Warmup",
-        "description": "Rendering only when crawlers arrive? Too slow. Warm up ahead of time",
-        "details": [
-          "Sitemap parsing: point it at a sitemap.xml and it scans automatically",
-          "Scheduled jobs: nightly warmup keeps the cache ready before business hours",
-          "Manual trigger: just updated content? One click to warm up",
-          "Parallelism: multiple pages render concurrently, zero queuing"
-        ]
-      },
-      "requestCoalescing": {
-        "title": "Request Coalescing",
-        "description": "Concurrent requests to the same URL are merged automatically to avoid duplicate renders",
-        "details": [
-          "Automatic deduplication of concurrent requests",
-          "First request processes; the rest wait and reuse the result",
-          "Significantly reduces Chromium load",
-          "Millisecond coalescing window that never penalizes normal traffic"
-        ]
-      },
-      "cacheHitStats": {
-        "title": "Cache Hit Statistics",
-        "description": "Per-URL cache hit visibility at a glance, aggregated hourly",
-        "details": [
-          "Per-URL hit tracking",
-          "Hourly aggregation",
-          "Prometheus metrics exposed",
-          "Plug-and-play Grafana integration"
-        ]
-      },
-      "aeoSupport": {
-        "title": "AEO: Fully Readable by AI Engines",
-        "description": "Answer Engine Optimization for AI assistants (ChatGPT, Perplexity, Claude, etc.):",
-        "details": [
-          "AI crawlers such as GPTBot, ClaudeBot and PerplexityBot are auto-detected and rendered per site policy",
-          "AI engines get the same complete HTML as search engines — more accurate citations",
-          "Per-category policy controls AI crawlers independently: render / cache-only / pass-through"
-        ]
-      }
-    },
-    "other": {
-      "trafficRouting": {
-        "title": "Traffic Routing",
-        "description": "Crawlers go through the render pipeline, users through reverse proxy — no interference",
-        "details": [
-          "Automatic splitting: crawler vs. human, zero manual configuration",
-          "Reverse proxy: user requests forwarded directly to your origin",
-          "Health checks: circuit breaker trips automatically if origin goes down",
-          "Zero trust: risky requests trigger device verification automatically"
-        ]
-      },
-      "openSource": {
-        "title": "Open Source",
-        "description": "MIT licensed — the code's right there, read it, fork it, change it",
-        "details": [
-          "MIT license: commercial use fine, closed-source forks fine too",
-          "Self-hosted: your data never leaves your servers",
-          "API: every feature has one, integrate any way you like",
-          "Community: issues get replies, PRs get reviewed"
-        ]
-      },
-      "goBinary": {
-        "title": "Built with Go",
-        "description": "Compile once, drop the binary on a server, and it just runs",
-        "details": [
-          "Single binary: no JDK, no Python runtime required",
-          "Concurrency: goroutines lighter than threads, built for high load",
-          "Memory safety: no segfaults, no wild pointers",
-          "Encrypted config: sensitive settings stored with AES-256-GCM encryption",
-          "Cross-platform: Linux, macOS, ARM included"
-        ]
-      },
-      "admin": {
-        "title": "Admin Console",
-        "description": "Open port 9597 in a browser and every setting is at your fingertips",
-        "details": [
-          "Web UI: built with Ant Design, everything you'd expect",
-          "YAML config: prefer config files? That works too",
-          "REST API: manage via curl, perfect for automation",
-          "Dashboards: full Prometheus metrics exposed, direct Grafana integration"
-        ]
-      },
-      "seoEngine": {
-        "title": "SEO Optimization Engine",
-        "description": "Meta tag optimization + Schema.org structured data + AI crawler optimization",
-        "details": [
-          "Meta tags: automatic title/description optimization with smart keyword extraction",
-          "OpenGraph / Twitter Card auto-generation",
-          "Structured data: Article/Product/FAQ/Breadcrumb and 6 schema types total",
-          "AI crawler optimization (AEO): detects GPTBot, ClaudeBot and 8 AI crawlers overall",
-          "Automatic page-type detection with JSON-LD injection"
-        ]
-      },
-      "geoip": {
-        "title": "GeoIP",
-        "description": "IP geolocation resolution with country-level access control",
-        "details": [
-          "3 API providers with round-robin failover: ip-api.com / ipapi.co / geojs.io",
-          "In-memory caching for speed, automatic fallback for private IPs",
-          "Country-level block/allow lists",
-          "Automatic banning of offending IPs"
-        ]
-      },
-      "sslTls": {
-        "title": "SSL/TLS Certificate Management",
-        "description": "Let's Encrypt auto-renewal with zero operational overhead",
-        "details": [
-          "Automatic free certificate issuance",
-          "TLS 1.2/1.3 support",
-          "Wildcard certificates (DNS-01 challenge)",
-          "Auto-renewal, maintenance-free",
-          "ACME protocol integration"
-        ]
-      }
+    "deploy": {
+      "icon": "🚀",
+      "group": "Deployment",
+      "title": "Deployment & Runtime",
+      "summary": "One Go binary; pick the install method that fits.",
+      "points": [
+        "One-line install script: auto-detects Docker / source build / prebuilt binary",
+        "Docker Compose, Kubernetes Deployment + ConfigMap, Nginx reverse proxy examples",
+        "Single Go 1.25 binary for Linux and macOS",
+        "Redis circuit breaker: degrades gracefully when Redis fails",
+        "Three configuration surfaces: YAML file, web console, REST API"
+      ]
     }
   },
-  "cta": {
-    "title": "Experience the Full Power of Prerender Shield",
-    "description": "Deploy Prerender Shield today and give your web apps enterprise-grade security and SEO optimization.",
-    "installButton": "Get Started",
-    "docsButton": "Read the Docs"
-  },
   "boundary": {
-    "desc": "Dynamic rendering (prerendering) is the low-cost path to get an existing SPA/CSR site properly indexed by search engines — but it is not the only answer to SEO. Google's official advice: if you can choose, prefer SSR (server-side rendering) or SSG (static generation). Use the table below to decide:",
+    "title": "Implementation Boundaries (not included or conditional)",
+    "desc": "The following are not provided in the current version, or depend on external conditions. Check before you deploy:",
+    "items": [
+      "Rendering is whole-page: HTML is returned once the page settles. There is no streaming/chunked output.",
+      "The reverse proxy does not perform origin health checks or automatic circuit breaking; origin failures are returned as-is.",
+      "No general human-verification / device challenge: bot verification targets search engines only (Google rDNS + official IP ranges), with optional logging or blocking.",
+      "No CDN or edge-node acceleration: cache lives in local memory and Redis.",
+      "Access log export is CSV, not JSON.",
+      "ACME certificate issuance requires a real domain and HTTP / DNS validation; it cannot issue offline.",
+      "Dynamic rendering is a low-cost option for existing SPAs. For new projects, prefer SSR / SSG (Google's official guidance)."
+    ]
+  },
+  "selection": {
+    "title": "Choosing an Approach: Dynamic Rendering vs SSR / SSG",
+    "desc": "Dynamic rendering (prerendering) is a low-cost way to get existing SPA / CSR sites indexed correctly, but it is not the answer to every SEO problem. Google's guidance: prefer SSR (server-side rendering) or SSG (static generation) when you can. The table below helps you choose:",
     "scenarioHead": "Scenario",
-    "recommendHead": "Recommendation",
+    "recommendHead": "Recommended approach",
     "rows": [
       {
-        "scenario": "Existing SPA/CSR site in production, cost-sensitive, want search & AI engines to read full HTML immediately",
-        "recommendation": "Dynamic rendering (this product): no business-code rewrite; the proxy returns rendered HTML to crawlers by UA, live in minutes"
+        "scenario": "Existing SPA/CSR site in production, limited refactoring budget, need search and AI engines to read complete HTML immediately",
+        "recommendation": "Dynamic rendering (this product): no business-code changes; the proxy returns rendered output for crawler UAs, live in minutes"
       },
       {
-        "scenario": "Greenfield project, team has Node.js server-side capability, manageable page count",
-        "recommendation": "SSR (Nuxt/Next.js): great first-paint and SEO, Google's recommended long-term solution"
+        "scenario": "Brand-new project, team has Node.js server skills, manageable page count",
+        "recommendation": "SSR (Nuxt/Next.js): strong first-load performance and SEO; Google's recommended long-term approach"
       },
       {
-        "scenario": "Content-focused, rarely-changing pages (docs / blog / marketing)",
-        "recommendation": "SSG (static generation): pure static HTML at build time, simplest deployment & caching"
+        "scenario": "Content-first site that updates rarely (docs, blogs, marketing pages)",
+        "recommendation": "SSG (static generation): plain static HTML at build time; simplest to deploy and cache"
       },
       {
-        "scenario": "Highly interactive dashboards / login pages that need no indexing",
-        "recommendation": "Neither: exclude them with this product's render blacklist (exclude patterns) to save compute"
+        "scenario": "Heavily interactive consoles, login pages and other non-indexed pages",
+        "recommendation": "Neither: exclude them with the render exclude patterns to save compute"
       }
     ],
-    "note": "Reference: Google's official doc 《Dynamic rendering》 states dynamic rendering is a workaround, not a long-term recommendation — but as long as the content served to crawlers matches what users see, it is not cloaking and won't be penalized. Prerender Shield strictly follows this principle."
+    "note": "Reference: Google's \"Dynamic rendering\" documentation explicitly calls dynamic rendering a workaround rather than a long-term recommendation, but as long as crawlers see the same content as users it is not cloaking and will not be penalized. Prerender Shield follows this rule strictly."
+  },
+  "cta": {
+    "title": "See deployment options and APIs",
+    "description": "Once you've checked the modules, continue with the installation guide or technical docs.",
+    "installButton": "Installation",
+    "docsButton": "Technical Docs"
   }
 }

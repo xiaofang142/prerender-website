@@ -10,12 +10,12 @@
     "featuresAnchor": "Features"
   },
   "stats": {
-    "cacheHitRate": "Cache hit rate",
-    "firstRenderLatency": "First-render latency",
-    "concurrency": "Concurrent req/sec",
-    "knownVulnerabilities": "Known vulnerabilities",
-    "currentVersion": "Current version",
-    "featureCount": "Features shipped"
+    "wafDetectors": "WAF detector modules",
+    "consolePages": "Console page routes",
+    "alertChannels": "Alert channels",
+    "aiCrawlers": "AI crawlers detected",
+    "languages": "Console languages",
+    "currentVersion": "Current version"
   },
   "featuresSection": {
     "title": "Core Features"
@@ -23,23 +23,23 @@
   "features": {
     "waf": {
       "title": "Hardened WAF",
-      "desc": "Full OWASP Top 10 coverage — SQL injection, XSS, CSRF, command injection, deserialization, XXE, sensitive data leaks"
+      "desc": "Detection for common OWASP Top 10 attacks — SQL injection, XSS, CSRF, command injection, deserialization, XXE, sensitive data exposure"
     },
     "prerender": {
       "title": "Prerender Engine",
-      "desc": "Headless Chromium rendering that serves every crawler on arrival, with 95%+ cache hit rate"
+      "desc": "Headless Chromium rendering returns complete HTML to crawler UAs; results are cached in memory and Redis"
     },
     "routing": {
       "title": "Smart Traffic Routing",
-      "desc": "Instantly distinguishes bots, users, and APIs — renders on demand and saves 30%+ compute"
+      "desc": "Classifies crawlers, users, and APIs at a glance and renders on demand; separate render policies for search, social, and AI crawlers"
     },
     "auditLog": {
       "title": "Audit Logging",
-      "desc": "15 operation types fully covered — complete security event records with traceable analysis"
+      "desc": "14 operation types recorded — complete security event history with traceable analysis"
     },
     "configEncryption": {
       "title": "Config Encryption",
-      "desc": "AES-256-GCM encrypted storage for sensitive configs, secure key rotation, zero plaintext exposure"
+      "desc": "AES-256-GCM encrypted storage for sensitive configuration"
     },
     "ssl": {
       "title": "SSL/TLS Certificates",
@@ -83,7 +83,7 @@
   "techStackSection": {
     "title": "Tech Stack",
     "desc": "A modern architecture balancing high performance with maintainability",
-    "versionInfo": "Current version v1.0.1 · MIT licensed · Production-ready"
+    "versionInfo": "Current version v3.0.0 · MIT licensed"
   },
   "firewall": {
     "title": "Post-Install Setup — Firewall / Security Groups",

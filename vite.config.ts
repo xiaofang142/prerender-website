@@ -6,6 +6,8 @@ import { resolve } from 'path'
 const sharedRoot = resolve(__dirname, '..')
 
 export default defineConfig({
+  // GitHub Pages 项目站点部署在子路径下时通过 BASE_PATH 注入，本地/官网保持根路径
+  base: process.env.BASE_PATH || '/',
   plugins: [vue()],
   resolve: {
     alias: {
