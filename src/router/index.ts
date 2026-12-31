@@ -150,6 +150,11 @@ export function applyRouteMeta(to: RouteLocationNormalized) {
 }
 
 router.beforeEach((to, _from, next) => {
+  // 旧定价页链接永久重定向到开源页
+  if (to.path === '/pricing') {
+    next('/open-source')
+    return
+  }
   applyRouteMeta(to)
   next()
 })
