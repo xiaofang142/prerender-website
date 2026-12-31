@@ -69,3 +69,35 @@ describe('sitemap integrity', () => {
     expect(robots).toMatch(/^Sitemap:\s*https:\/\/prerender\.websitetool\.cn\/sitemap\.xml$/m)
   })
 })
+
+
+describe('structured data & SEO metadata guard (SEO-01/02)', () => {
+  it('index.html ships Organization + WebSite JSON-LD', () => {
+    const html = readFileSync(join(ROOT, 'index.html'), 'utf-8')
+    const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
+    expect(m, 'JSON-LD script block missing').toBeTruthy()
+    const data = JSON.parse(m![1])
+    const nodes = (data['@graph'] || [data]) as Array<Record<string, unknown>>
+    const types = nodes.map((n) => n['@type'])
+    expect(types).toContain('Organization')
+    expect(types).toContain('WebSite')
+  })
+
+  it('every routed page has seo title/description/keywords in zh and en', () => {
+    const routerSrc = readFileSync(join(ROOT, 'src/router/index.ts'), 'utf-8')
+    const pairs = [...routerSrc.matchAll(/path:\s*'([^']+)'[\s\S]{0,220}?seoKey:\s*'([^']+)'/g)]
+      .map((m) => ({ path: m[1], key: m[2] }))
+      .filter((p) => !p.path.includes(':'))
+    expect(pairs.length).toBeGreaterThanOrEqual(10)
+    for (const lang of ['zh', 'en']) {
+      const seo = JSON.parse(readFileSync(join(ROOT, `src/i18n/locales/${lang}/seo.json`), 'utf-8'))
+      for (const { path, key } of pairs) {
+        const entry = seo[key]
+        expect(entry, `${lang} seo.${key} missing (route ${path})`).toBeTruthy()
+        expect(String(entry.title || '').trim().length, `${lang} seo.${key}.title empty`).toBeGreaterThan(0)
+        expect(String(entry.description || '').trim().length, `${lang} seo.${key}.description empty`).toBeGreaterThan(0)
+        expect(String(entry.keywords || '').trim().length, `${lang} seo.${key}.keywords empty`).toBeGreaterThan(0)
+      }
+    }
+  })
+})

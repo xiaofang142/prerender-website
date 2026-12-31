@@ -21,6 +21,8 @@ import competitorComparisonZh from './locales/zh/competitorComparison.json'
 import competitorComparisonEn from './locales/en/competitorComparison.json'
 import installationZh from './locales/zh/installation.json'
 import installationEn from './locales/en/installation.json'
+import seoEngineZh from './locales/zh/seoEngine.json'
+import seoEngineEn from './locales/en/seoEngine.json'
 import changelogZh from './locales/zh/changelog.json'
 import changelogEn from './locales/en/changelog.json'
 import seoZh from './locales/zh/seo.json'
@@ -52,6 +54,7 @@ const i18n = createI18n({
       techDoc: techDocZh,
       competitorComparison: competitorComparisonZh,
       installation: installationZh,
+      seoEngine: seoEngineZh,
       changelog: changelogZh,
       seo: seoZh,
     },
@@ -66,6 +69,7 @@ const i18n = createI18n({
       techDoc: techDocEn,
       competitorComparison: competitorComparisonEn,
       installation: installationEn,
+      seoEngine: seoEngineEn,
       changelog: changelogEn,
       seo: seoEn,
     },

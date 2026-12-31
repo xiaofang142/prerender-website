@@ -89,7 +89,7 @@
   "techStackSection": {
     "title": "技术栈",
     "desc": "现代化技术架构，高性能与可维护性的完美平衡",
-    "versionInfo": "当前版本 v3.1.0 · MIT 许可"
+    "versionInfo": "当前版本 v3.2.0 · MIT 许可"
   },
   "firewall": {
     "title": "安装后配置 — 防火墙 / 安全组",

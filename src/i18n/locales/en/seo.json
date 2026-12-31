@@ -48,5 +48,10 @@
     "title": "Changelog - Prerender Shield",
     "keywords": "Prerender Shield releases, changelog, GitHub Release, WAF, SEO",
     "description": "Prerender Shield release notes: every version ships with a feature list on GitHub Releases and is fully traceable."
+  },
+  "seoEngine": {
+    "title": "SEO / AEO Engine & Measured Data - Prerender Shield",
+    "keywords": "SEO engine, AEO, JSON-LD, structured data, prerendering, WAF benchmark",
+    "description": "Prerender Shield SEO / AEO engine modules, verifiable examples, self-hosted proof and a reproducible WAF benchmark."
   }
 }

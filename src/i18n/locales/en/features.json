@@ -24,7 +24,11 @@
         "File integrity check (SHA256) and threat-intel IP feeds (5 public sources)",
         "Custom regex rules with rule testing and hot reload — no restart required",
         "Modes & actions: block / observe (log-only); action on match configurable as block / log / challenge (JS proof of work) / redirect",
-        "AI anomaly detection and DDoS detection (IP tracking + rate limiting + challenge), both toggleable in config"
+        "AI anomaly detection and DDoS detection (IP tracking + rate limiting + challenge), both toggleable in config",
+        "IP punishment model: auto temporary or permanent ban after repeated hits in a window, auto-unban on expiry, manual ban/unban in console",
+        "API audit: aggregates API endpoint inventory, error status codes and sensitive-data hits from access logs",
+        "Plugin extension: custom CoreDetector plugins with same-name hot replacement (Go interface)",
+        "Body coverage: JSON request bodies and semicolon-style query params are inspected; full IPv6 support"
       ]
     },
     "prerender": {
@@ -147,7 +151,8 @@
       "No CDN or edge-node acceleration: cache lives in local Redis.",
       "Access log export is CSV, not JSON.",
       "ACME certificate issuance requires a real domain and HTTP / DNS validation; it cannot issue offline.",
-      "Dynamic rendering is a low-cost option for existing SPAs. For new projects, prefer SSR / SSG (Google's official guidance)."
+      "Dynamic rendering is a low-cost option for existing SPAs. For new projects, prefer SSR / SSG (Google's official guidance).",
+      "Deployment only supports reverse-proxy mode: transparent / mirror / routed modes, VRRP HA and active-active clustering are not provided (roadmap)."
     ]
   },
   "selection": {

@@ -12,6 +12,7 @@ const Installation = () => import('../views/Installation.vue')
 const Article = () => import('../views/Article.vue')
 const OpenSource = () => import('../views/OpenSource.vue')
 const Changelog = () => import('../views/Changelog.vue')
+const SeoEngine = () => import('../views/SeoEngine.vue')
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -78,6 +79,12 @@ const router = createRouter({
       name: 'changelog',
       component: Changelog,
       meta: { seoKey: 'changelog' }
+    },
+    {
+      path: '/seo',
+      name: 'seo-engine',
+      component: SeoEngine,
+      meta: { seoKey: 'seoEngine' }
     }
   ]
 })

@@ -26,6 +26,7 @@ const isMenuOpen = ref(false)
         <router-link to="/open-source" class="nav-link">{{ $t('nav.openSource') }}</router-link>
         <router-link to="/installation" class="nav-link">{{ $t('nav.installation') }}</router-link>
         <router-link to="/tech-doc" class="nav-link">{{ $t('nav.docs') }}</router-link>
+        <router-link to="/seo" class="nav-link">{{ $t('nav.seo') }}</router-link>
         <router-link to="/changelog" class="nav-link">{{ $t('nav.changelog') }}</router-link>
         <span class="nav-divider" aria-hidden="true"></span>
         <a href="https://github.com/xiaofang142/PrerenderShield" target="_blank" rel="noopener" class="nav-link nav-github">

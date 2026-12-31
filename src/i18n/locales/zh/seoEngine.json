@@ -1,0 +1,104 @@
+{
+  "seoEngine": {
+    "hero": {
+      "title": "SEO / AEO 引擎与实测数据",
+      "subtitle": "九个模块、可验证示例、官网自举举证，以及可复现的 WAF 检测基准。"
+    },
+    "modulesTitle": "引擎模块清单（9 个源文件）",
+    "modules": [
+      {
+        "name": "Meta 分析",
+        "file": "internal/seo/meta_tags.go",
+        "desc": "标题 / 描述 / 关键词审计，生成 OpenGraph、Twitter Card"
+      },
+      {
+        "name": "结构化数据",
+        "file": "internal/seo/structured_data.go",
+        "desc": "6 类 JSON-LD 生成、字段校验与页面类型自动检测"
+      },
+      {
+        "name": "AEO",
+        "file": "internal/seo/aeo.go",
+        "desc": "8 种 AI 爬虫识别（GPTBot / ClaudeBot / PerplexityBot 等）与内容供给"
+      },
+      {
+        "name": "LLM 优化",
+        "file": "internal/seo/llm_optimizer.go",
+        "desc": "可接 OpenAI / 智谱 / DeepSeek / Ollama 优化文案"
+      },
+      {
+        "name": "sitemap",
+        "file": "internal/seo/site_sitemap.go",
+        "desc": "站点级 sitemap 生成与托管"
+      },
+      {
+        "name": "robots",
+        "file": "internal/seo/site_robots.go",
+        "desc": "站点级 robots.txt 生成与托管"
+      },
+      {
+        "name": "sitemap 解析",
+        "file": "internal/seo/sitemap.go",
+        "desc": "sitemap.xml 解析（预热自动发现来源）"
+      },
+      {
+        "name": "robots 规则",
+        "file": "internal/seo/robots.go",
+        "desc": "robots 规则解析与生成"
+      },
+      {
+        "name": "SEO 配置 API",
+        "file": "/api/v1/seo/*",
+        "desc": "config / sitemap / robots 读写接口"
+      }
+    ],
+    "exampleTitle": "可验证示例",
+    "exampleDesc": "通过 SEO API 读取或生成站点 sitemap / robots，渲染链路会自动注入结构化数据：",
+    "exampleEndpoints": [
+      "GET /api/v1/seo/config",
+      "GET /api/v1/seo/sitemap",
+      "POST /api/v1/seo/sitemap/generate",
+      "GET /api/v1/seo/robots",
+      "POST /api/v1/seo/robots/generate"
+    ],
+    "exampleNote": "所有示例均可在仓库中通过 go test ./internal/seo/... 验证。",
+    "selfProofTitle": "官网自举举证",
+    "selfProof": [
+      "本页与全站路由的 title / description / keywords / canonical / hreflang / Open Graph 由路由元数据动态注入",
+      "index.html 内置 Organization + WebSite JSON-LD 结构化数据",
+      "sitemap.xml / sitemap.txt 覆盖全部静态路由与文章，并由 src/seo.test.ts 自动校验一致性",
+      "i18n 中文 / 英文键结构由 src/locales.test.ts 强制对齐，避免文案缺失"
+    ],
+    "benchTitle": "WAF 检测基准（本项目自测，可复现）",
+    "benchRows": [
+      {
+        "k": "攻击样本",
+        "v": "23 个（拦截 23 个）"
+      },
+      {
+        "k": "检出率",
+        "v": "100.0%"
+      },
+      {
+        "k": "良性样本",
+        "v": "24 个（误拦 0 个）"
+      },
+      {
+        "k": "误报率",
+        "v": "0.0%"
+      },
+      {
+        "k": "检测延迟",
+        "v": "平均 0.40 ms / P50 0.34 ms / P95 0.72 ms（本机单次耗时）"
+      }
+    ],
+    "benchNote": "口径：默认全部 OWASP 检测器；命中 = 引擎返回 Allow=false（仅 high/critical 威胁阻断）；每请求追加唯一 query 规避决策缓存。本文为本项目自测语料（非第三方 BlazeHTTP 全量集），跨产品对比需在相同语料与机器上复测。作为参考，雷池 SafeLine 对外公开的 BlazeHTTP 数据为检出率 74.09% / 误报 8.19%，两者语料与口径不同，不构成直接排名。",
+    "benchCmd": "go run ./scripts/waf-bench",
+    "benchLink": "查看完整基准报告（GitHub）",
+    "boundaryTitle": "选型边界",
+    "boundary": [
+      "语义分析引擎当前为 PoC（internal/firewall/semantic），未接入默认检测链；默认检测器为规则 + 行为分析。",
+      "高清 WAF 对比需相同语料复测，本页数据仅代表本项目自测语料。"
+    ]
+  }
+}

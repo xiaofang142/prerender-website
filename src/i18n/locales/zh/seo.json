@@ -48,5 +48,10 @@
     "title": "更新日志 - Prerender Shield",
     "keywords": "Prerender Shield 版本发布, 更新日志, GitHub Release, WAF, SEO",
     "description": "Prerender Shield 版本发布与更新日志：每个版本的功能清单随 GitHub Release 发布，可按版本追溯。"
+  },
+  "seoEngine": {
+    "title": "SEO / AEO 引擎与实测数据 - Prerender Shield",
+    "keywords": "SEO引擎, AEO, JSON-LD, 结构化数据, 预渲染, WAF 检测基准",
+    "description": "Prerender Shield 的 SEO / AEO 引擎模块清单、可验证示例、官网自举举证与可复现的 WAF 检测基准。"
   }
 }

@@ -89,7 +89,7 @@
   "techStackSection": {
     "title": "Tech Stack",
     "desc": "A modern architecture balancing high performance with maintainability",
-    "versionInfo": "Current version v3.1.0 · MIT licensed"
+    "versionInfo": "Current version v3.2.0 · MIT licensed"
   },
   "firewall": {
     "title": "Post-Install Setup — Firewall / Security Groups",

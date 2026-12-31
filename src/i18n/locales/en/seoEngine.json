@@ -1,0 +1,104 @@
+{
+  "seoEngine": {
+    "hero": {
+      "title": "SEO / AEO Engine & Measured Data",
+      "subtitle": "Nine modules, verifiable examples, self-hosted proof, and a reproducible WAF benchmark."
+    },
+    "modulesTitle": "Engine Modules (9 source files)",
+    "modules": [
+      {
+        "name": "Meta analysis",
+        "file": "internal/seo/meta_tags.go",
+        "desc": "Title / description / keyword audit plus OpenGraph and Twitter Card generation"
+      },
+      {
+        "name": "Structured data",
+        "file": "internal/seo/structured_data.go",
+        "desc": "Six JSON-LD types, field validation and automatic page-type detection"
+      },
+      {
+        "name": "AEO",
+        "file": "internal/seo/aeo.go",
+        "desc": "Eight AI crawlers recognized (GPTBot / ClaudeBot / PerplexityBot etc.) with clean content delivery"
+      },
+      {
+        "name": "LLM optimizer",
+        "file": "internal/seo/llm_optimizer.go",
+        "desc": "OpenAI / Zhipu / DeepSeek / Ollama copy optimization"
+      },
+      {
+        "name": "sitemap",
+        "file": "internal/seo/site_sitemap.go",
+        "desc": "Per-site sitemap generation and hosting"
+      },
+      {
+        "name": "robots",
+        "file": "internal/seo/site_robots.go",
+        "desc": "Per-site robots.txt generation and hosting"
+      },
+      {
+        "name": "sitemap parser",
+        "file": "internal/seo/sitemap.go",
+        "desc": "sitemap.xml parsing (warmup auto-discovery source)"
+      },
+      {
+        "name": "robots rules",
+        "file": "internal/seo/robots.go",
+        "desc": "robots rule parsing and generation"
+      },
+      {
+        "name": "SEO API",
+        "file": "/api/v1/seo/*",
+        "desc": "config / sitemap / robots read-write endpoints"
+      }
+    ],
+    "exampleTitle": "Verifiable Examples",
+    "exampleDesc": "Read or generate sitemap / robots through the SEO API; structured data is injected during rendering:",
+    "exampleEndpoints": [
+      "GET /api/v1/seo/config",
+      "GET /api/v1/seo/sitemap",
+      "POST /api/v1/seo/sitemap/generate",
+      "GET /api/v1/seo/robots",
+      "POST /api/v1/seo/robots/generate"
+    ],
+    "exampleNote": "Every example is verifiable in the repository via go test ./internal/seo/....",
+    "selfProofTitle": "Self-Hosted Proof",
+    "selfProof": [
+      "Title / description / keywords / canonical / hreflang / Open Graph on every route are injected from route meta",
+      "index.html ships Organization + WebSite JSON-LD structured data",
+      "sitemap.xml / sitemap.txt cover all static routes and articles, verified by src/seo.test.ts",
+      "Chinese / English i18n key parity is enforced by src/locales.test.ts"
+    ],
+    "benchTitle": "WAF Detection Benchmark (self-measured, reproducible)",
+    "benchRows": [
+      {
+        "k": "Attack samples",
+        "v": "23 (blocked 23)"
+      },
+      {
+        "k": "Detection rate",
+        "v": "100.0%"
+      },
+      {
+        "k": "Benign samples",
+        "v": "24 (blocked 0)"
+      },
+      {
+        "k": "False positive rate",
+        "v": "0.0%"
+      },
+      {
+        "k": "Detection latency",
+        "v": "avg 0.40 ms / P50 0.34 ms / P95 0.72 ms (single run, local machine)"
+      }
+    ],
+    "benchNote": "Method: all default OWASP detectors enabled; hit = engine returns Allow=false (only high/critical threats block); a unique query param is appended to bypass decision caching. This is our own corpus, not the full third-party BlazeHTTP set; cross-product comparison requires re-running on identical corpus and hardware. For reference, SafeLine publicly reports 74.09% detection / 8.19% false positives on BlazeHTTP; corpora differ, so this is not a direct ranking.",
+    "benchCmd": "go run ./scripts/waf-bench",
+    "benchLink": "Full benchmark report (GitHub)",
+    "boundaryTitle": "Selection Boundaries",
+    "boundary": [
+      "The semantic analysis engine is currently a PoC (internal/firewall/semantic) and not wired into the default chain; default detectors are rule + behavior based.",
+      "Cross-WAF comparisons must be re-run on the same corpus; numbers here represent our own benchmark corpus only."
+    ]
+  }
+}

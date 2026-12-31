@@ -4,19 +4,28 @@
     "subtitle": "Every release ships its feature list on GitHub Releases, fully traceable."
   },
   "latest": "Latest release",
-  "version": "v3.1.0",
+  "version": "v3.2.0",
   "date": "2026-12-31",
   "githubButton": "View Release on GitHub",
   "installButton": "One-line Install",
   "sections": [
     {
-      "title": "WAF & Security",
+      "title": "WAF & Security (v3.2.0)",
       "items": [
-        "Observe mode (log-only, never block) with one-click switch to block mode, persisted via WAF Settings",
-        "Configurable action on match: block (403) / log (pass through) / challenge (JS proof of work) / redirect (configurable URL)",
-        "Custom WAF rules hot-reload into the detector chain without restarting",
-        "Crawler verification: Google-family rDNS forward/reverse checks plus official IP ranges, with log / block modes",
-        "2FA login challenge (5-minute temp token + nonce replay protection) and staged login lockout (loginlock)"
+        "IP punishment model: auto temporary/permanent ban on threshold, auto-unban on expiry, manual ban/unban in console",
+        "API audit: normalized endpoint inventory, 4xx/5xx/blocked/sensitive hits and 24h trend",
+        "Plugin extension point RegisterCoreDetector: custom detectors with same-name hot replacement",
+        "JSON request body flattening + semicolon-aware query scanning (fixes Go url.Query() bypass)",
+        "False-positive hardening: CSRF only for browser session context, high-severity rules only for headers, time-based blind SQLi rules",
+        "Full IPv6 support (DDoS /64 aggregation); WAF traffic monitor and attack situation screen"
+      ]
+    },
+    {
+      "title": "SEO / AEO & Proof (v3.2.0)",
+      "items": [
+        "New SEO / AEO engine page: 9-module inventory, verifiable API examples and self-hosted proof",
+        "index.html ships Organization / WebSite JSON-LD; structured data and sitemap guarded by tests",
+        "WAF benchmark script scripts/waf-bench: self-measured corpus 23 attacks + 24 benign (reproducible)"
       ]
     },
     {
@@ -50,6 +59,7 @@
   ],
   "previousTitle": "Previous Releases",
   "previous": [
+    "v3.1.0 — 2026-12-31: WAF observe mode and configurable actions, render/cache/SEO upgrades, release pipeline",
     "v3.0.0 — 2026-06-10: Redis-only architecture, AES-256-GCM config encryption, 14 audit event types, multi-channel alerting, RBAC, Docker / K8s deployment, Prometheus metrics",
     "v2.x — 2026-01: WAF detector chain, Headless Chromium render pool, warmup and push, automatic SSL certificates"
   ]
