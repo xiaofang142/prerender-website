@@ -33,5 +33,7 @@
       "techDoc": "技术文档",
       "configManagement": "配置管理"
     }
-  }
+  },
+  "changelog": "更新日志",
+  "github": "GitHub"
 }

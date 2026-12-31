@@ -1,8 +1,8 @@
 {
   "home": {
-    "title": "Prerender Shield - Enterprise Web Middleware | Security + SEO",
+    "title": "Prerender Shield - SafeLine-class WAF + SEO Prerendering Middleware",
     "keywords": "prerender, SEO optimization, web security, WAF firewall, OWASP protection, bot detection, frontend-backend separation",
-    "description": "Prerender Shield is an enterprise-grade web middleware providing security protection and prerendering. It solves SEO optimization and security needs of frontend-backend separation architectures in one place."
+    "description": "Prerender Shield is an open-source, self-hosted web middleware: WAF (SafeLine-class capabilities: 15 detectors, observe mode, configurable actions) + SEO prerendering + AI-engine optimization in one binary."
   },
   "painPoints": {
     "title": "Industry Pain Points - Prerender Shield",
@@ -26,8 +26,8 @@
   },
   "features": {
     "title": "Features - Prerender Shield",
-    "keywords": "OWASP protection, bot detection, multi-level caching, rule engine, threat detection",
-    "description": "Prerender Shield delivers enterprise-grade features: OWASP Top 10 protection, intelligent bot detection, multi-level caching and a custom rule engine."
+    "keywords": "OWASP protection, bot detection, Redis caching, rule engine, threat detection",
+    "description": "Prerender Shield delivers enterprise-grade features: OWASP Top 10 protection, intelligent bot detection, Redis caching and a custom rule engine."
   },
   "techDoc": {
     "title": "Documentation - Prerender Shield",
@@ -43,5 +43,10 @@
     "title": "Open Source - Prerender Shield",
     "keywords": "Prerender Shield open source, MIT license, free self-hosted, unlimited sites",
     "description": "Prerender Shield is fully open source under MIT: every feature unlocked, unlimited sites, no license checks, self-hosted."
+  },
+  "changelog": {
+    "title": "Changelog - Prerender Shield",
+    "keywords": "Prerender Shield releases, changelog, GitHub Release, WAF, SEO",
+    "description": "Prerender Shield release notes: every version ships with a feature list on GitHub Releases and is fully traceable."
   }
 }

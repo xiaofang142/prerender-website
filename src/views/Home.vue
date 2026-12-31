@@ -7,7 +7,7 @@ const stats = ref([
   { icon: '🔔', number: '6', key: 'alertChannels' },
   { icon: '🤖', number: '8', key: 'aiCrawlers' },
   { icon: '🌐', number: '4', key: 'languages' },
-  { icon: '📦', number: 'v3.0.0', key: 'currentVersion' },
+  { icon: '📦', number: 'v3.1.0', key: 'currentVersion' },
 ])
 
 const features = ref([
@@ -87,7 +87,8 @@ async function copyCommand() {
 
         <div class="hero-actions">
           <router-link to="/installation" class="cyber-button primary">{{ $t('home.hero.deployGuide') }}</router-link>
-          <a href="#features" class="cyber-button secondary">{{ $t('home.hero.featuresAnchor') }}</a>
+          <a href="https://github.com/xiaofang142/PrerenderShield" target="_blank" rel="noopener" class="cyber-button secondary">{{ $t('home.hero.github') }}</a>
+          <router-link to="/changelog" class="cyber-button secondary">{{ $t('home.hero.changelog') }}</router-link>
         </div>
       </div>
     </section>

@@ -1,8 +1,8 @@
 {
   "home": {
-    "title": "Prerender Shield - 企业级 Web 应用中间件 | 安全防护 + SEO 优化",
+    "title": "Prerender Shield - 对标雷池的 WAF + SEO 预渲染一体化中间件",
     "keywords": "预渲染, SEO优化, Web安全, WAF防火墙, OWASP防护, 爬虫识别, 前后端分离",
-    "description": "Prerender Shield 是一款企业级 Web 应用中间件，提供安全防护与预渲染功能。一体化解决前后端分离架构下的 SEO 优化和安全防护需求。"
+    "description": "Prerender Shield 是开源自托管的 Web 应用中间件：WAF 防护（对标雷池能力面，15 检测器、观察模式、可配动作）+ SEO 预渲染 + AI 引擎优化，一个二进制解决安全与搜索收录。"
   },
   "painPoints": {
     "title": "行业痛点 - Prerender Shield",
@@ -26,8 +26,8 @@
   },
   "features": {
     "title": "功能特性 - Prerender Shield",
-    "keywords": "OWASP防护, 爬虫识别, 多级缓存, 规则引擎, 威胁检测",
-    "description": "Prerender Shield 提供 OWASP Top 10 防护、智能爬虫识别、多级缓存优化、自定义规则引擎等企业级功能特性。"
+    "keywords": "OWASP防护, 爬虫识别, Redis 缓存, 规则引擎, 威胁检测",
+    "description": "Prerender Shield 提供 OWASP Top 10 防护、智能爬虫识别、Redis 缓存与预热优化、自定义规则引擎等企业级功能特性。"
   },
   "techDoc": {
     "title": "技术文档 - Prerender Shield",
@@ -43,5 +43,10 @@
     "title": "全面开源 - Prerender Shield",
     "keywords": "Prerender Shield 开源, MIT 许可, 免费自托管, 不限站点",
     "description": "Prerender Shield 全面开源：MIT 许可，全部功能开放，不限站点数量，无授权校验，支持自托管部署。"
+  },
+  "changelog": {
+    "title": "更新日志 - Prerender Shield",
+    "keywords": "Prerender Shield 版本发布, 更新日志, GitHub Release, WAF, SEO",
+    "description": "Prerender Shield 版本发布与更新日志：每个版本的功能清单随 GitHub Release 发布，可按版本追溯。"
   }
 }

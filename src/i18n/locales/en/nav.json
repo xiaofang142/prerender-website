@@ -33,5 +33,7 @@
       "techDoc": "Docs",
       "configManagement": "Config Management"
     }
-  }
+  },
+  "changelog": "Changelog",
+  "github": "GitHub"
 }

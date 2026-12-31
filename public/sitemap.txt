@@ -5,6 +5,7 @@ https://prerender.websitetool.cn/competitor-comparison
 https://prerender.websitetool.cn/features
 https://prerender.websitetool.cn/tech-doc
 https://prerender.websitetool.cn/installation
+https://prerender.websitetool.cn/changelog
 https://prerender.websitetool.cn/article/spa-seo
 https://prerender.websitetool.cn/article/prerender-tech
 https://prerender.websitetool.cn/article/security-threats

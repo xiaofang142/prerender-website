@@ -45,7 +45,7 @@
         "leichiWaf": "❌ None"
       },
       {
-        "feature": "Multi-level caching",
+        "feature": "Redis caching",
         "prerenderShield": "✅ High-performance Redis cache",
         "cloudflarePrerender": "✅ Cloudflare CDN cache",
         "rendertron": "✅ Build your own",
@@ -112,8 +112,8 @@
         "description": "Headless Chromium rendering engine with concurrency control and instance pool management"
       },
       {
-        "title": "Multi-level Caching",
-        "description": "In-memory cache + Redis + local file cache for an efficient caching strategy"
+        "title": "Redis Caching and Warmup",
+        "description": "Redis cache with tiered TTL and stale-while-revalidate serving"
       }
     ]
   },

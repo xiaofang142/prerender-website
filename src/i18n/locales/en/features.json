@@ -4,7 +4,7 @@
     "subtitle": "Module by module: what it does, where the code lives, and where the limits are"
   },
   "intro": {
-    "line1": "Prerender Shield has two core engines — WAF and prerendering — plus seven supporting modules.",
+    "line1": "Prerender Shield has three core engines — WAF (SafeLine-class capabilities), prerendering, and SEO/AEO — plus seven supporting modules.",
     "line2": "Every item on this page maps to code in the repository and lists its source path. Capabilities that are not implemented are not listed as features; they are documented under \"Implementation Boundaries\" at the bottom."
   },
   "status": {
@@ -17,12 +17,13 @@
       "icon": "🛡️",
       "group": "Security",
       "title": "WAF Protection Engine",
-      "summary": "Requests pass through a detector chain before reaching the site; matches are blocked and logged.",
+      "summary": "Requests pass through the detector chain first and are blocked, challenged, or only logged depending on the configured action; observe mode logs without blocking.",
       "points": [
         "15 detectors: SQL / NoSQL / command injection, XSS, CSRF, XXE, insecure deserialization, sensitive data exposure, security misconfiguration",
         "Access control: IP allow/deny lists, GeoIP country blocking, per-IP or per-API-key rate limiting, custom CC protection",
-        "File integrity checks (SHA256) and threat-intelligence IP feeds (5 public sources)",
+        "File integrity check (SHA256) and threat-intel IP feeds (5 public sources)",
         "Custom regex rules with rule testing and hot reload — no restart required",
+        "Modes & actions: block / observe (log-only); action on match configurable as block / log / challenge (JS proof of work) / redirect",
         "AI anomaly detection and DDoS detection (IP tracking + rate limiting + challenge), both toggleable in config"
       ]
     },
@@ -34,7 +35,7 @@
       "points": [
         "Headless Chromium via chromedp; waits for the page to settle (supports awaitPromise) before capturing HTML",
         "Browser instance pool + concurrency control + render queue + timeouts and retries",
-        "Render keys separate desktop / mobile cache buckets",
+        "Cache key decoupled from UA: render output is device-independent, stored in a single @desktop bucket with legacy-key fallback",
         "Concurrent requests for the same URL are coalesced into a single render",
         "Empty-shell quality check: thin content gets noindex injected and is never cached",
         "Crawler classification (search / social / ai / generic) with per-category policies: live render, cache-only, or passthrough",
@@ -45,9 +46,9 @@
       "icon": "💾",
       "group": "Rendering",
       "title": "Caching & Warmup",
-      "summary": "Rendered pages land in memory and Redis so crawler hits skip the browser.",
+      "summary": "Rendered pages are stored in Redis so crawler hits skip the browser.",
       "points": [
-        "Memory + Redis multi-tier cache with desktop / mobile buckets",
+        "Redis cache: device-independent output in a single @desktop bucket, with legacy-key fallback",
         "Stale-while-revalidate serving + 304 / ETag conditional responses + gzip",
         "Per-URL regex TTL tier rules",
         "Single-URL invalidation API and site-level cache purge",
@@ -142,8 +143,8 @@
     "items": [
       "Rendering is whole-page: HTML is returned once the page settles. There is no streaming/chunked output.",
       "The reverse proxy does not perform origin health checks or automatic circuit breaking; origin failures are returned as-is.",
-      "No general human-verification / device challenge: bot verification targets search engines only (Google rDNS + official IP ranges), with optional logging or blocking.",
-      "No CDN or edge-node acceleration: cache lives in local memory and Redis.",
+      "No full human-verification product: the challenge action only provides a lightweight JS proof-of-work hurdle to raise the cost of automated scripts; it is not a commercial CAPTCHA or device fingerprint.",
+      "No CDN or edge-node acceleration: cache lives in local Redis.",
       "Access log export is CSV, not JSON.",
       "ACME certificate issuance requires a real domain and HTTP / DNS validation; it cannot issue offline.",
       "Dynamic rendering is a low-cost option for existing SPAs. For new projects, prefer SSR / SSG (Google's official guidance)."

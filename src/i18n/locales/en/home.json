@@ -1,13 +1,15 @@
 {
   "hero": {
     "badge": "Open Source · Self-Hosted · MIT Licensed",
-    "subtitle": "WAF firewall + prerendering engine. One binary, done.",
+    "subtitle": "WAF firewall (SafeLine-class) + SEO prerendering + AI-engine optimization. One binary for security and indexability.",
     "installLabel": "🚀 One-Line Install",
     "copy": "Copy",
     "copied": "✓ Copied",
     "installHint": "Linux / macOS supported · Auto-detects Docker / source / binary",
     "deployGuide": "View Deployment Guide →",
-    "featuresAnchor": "Features"
+    "featuresAnchor": "Features",
+    "github": "GitHub · Releases →",
+    "changelog": "Changelog"
   },
   "stats": {
     "wafDetectors": "WAF detector modules",
@@ -27,7 +29,7 @@
     },
     "prerender": {
       "title": "Prerender Engine",
-      "desc": "Headless Chromium rendering returns complete HTML to crawler UAs; results are cached in memory and Redis"
+      "desc": "Headless Chromium rendering returns complete HTML to crawler UAs; results are cached in Redis"
     },
     "routing": {
       "title": "Smart Traffic Routing",
@@ -83,7 +85,7 @@
   "techStackSection": {
     "title": "Tech Stack",
     "desc": "A modern architecture balancing high performance with maintainability",
-    "versionInfo": "Current version v3.0.0 · MIT licensed"
+    "versionInfo": "Current version v3.1.0 · MIT licensed"
   },
   "firewall": {
     "title": "Post-Install Setup — Firewall / Security Groups",

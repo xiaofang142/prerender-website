@@ -11,6 +11,7 @@ const TechDoc = () => import('../views/TechDoc.vue')
 const Installation = () => import('../views/Installation.vue')
 const Article = () => import('../views/Article.vue')
 const OpenSource = () => import('../views/OpenSource.vue')
+const Changelog = () => import('../views/Changelog.vue')
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -71,6 +72,12 @@ const router = createRouter({
       name: 'open-source',
       component: OpenSource,
       meta: { seoKey: 'openSource' }
+    },
+    {
+      path: '/changelog',
+      name: 'changelog',
+      component: Changelog,
+      meta: { seoKey: 'changelog' }
     }
   ]
 })

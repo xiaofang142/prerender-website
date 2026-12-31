@@ -1,0 +1,56 @@
+{
+  "hero": {
+    "title": "Releases & Changelog",
+    "subtitle": "Every release ships its feature list on GitHub Releases, fully traceable."
+  },
+  "latest": "Latest release",
+  "version": "v3.1.0",
+  "date": "2026-12-31",
+  "githubButton": "View Release on GitHub",
+  "installButton": "One-line Install",
+  "sections": [
+    {
+      "title": "WAF & Security",
+      "items": [
+        "Observe mode (log-only, never block) with one-click switch to block mode, persisted via WAF Settings",
+        "Configurable action on match: block (403) / log (pass through) / challenge (JS proof of work) / redirect (configurable URL)",
+        "Custom WAF rules hot-reload into the detector chain without restarting",
+        "Crawler verification: Google-family rDNS forward/reverse checks plus official IP ranges, with log / block modes",
+        "2FA login challenge (5-minute temp token + nonce replay protection) and staged login lockout (loginlock)"
+      ]
+    },
+    {
+      "title": "Rendering & Caching",
+      "items": [
+        "Conditional crawler responses: weak ETag / Last-Modified, 304 without body on If-None-Match",
+        "gzip compression for crawler responses (>1KB with gzip accepted)",
+        "Tiered cache TTL rules (ttl_rules): URL pattern → site TTL → default 24h",
+        "Cache buckets collapsed to a single @desktop bucket; render output is UA-independent with legacy-key fallback",
+        "Per-URL render budget report and cache entry management API (invalidate / recache / list / delete)"
+      ]
+    },
+    {
+      "title": "SEO & Search Push",
+      "items": [
+        "IndexNow key auto-hosting and instant push (Bing / Yandex / Naver / Seznam)",
+        "Crawler category policies: search / social / ai / generic each configurable as live render, cache-only or passthrough",
+        "8 AI crawlers recognized (GPTBot, ClaudeBot, PerplexityBot and more) with AEO content delivery",
+        "Empty-shell quality check: thin renders get noindex injected and are never cached"
+      ]
+    },
+    {
+      "title": "Console & Operations",
+      "items": [
+        "Render policy settings on the Prerender page: TTL, timeout, concurrency, include/exclude, category policies",
+        "Cache entry management on the Preheat page: status, freshness, TTL remaining, single-entry invalidate/recache",
+        "Management API token (scoped to /api/v1/preheat/*) for CI hooks to refresh cache automatically",
+        "System config saved as a merge patch, fixing loss of untouched keys on partial submits"
+      ]
+    }
+  ],
+  "previousTitle": "Previous Releases",
+  "previous": [
+    "v3.0.0 — 2026-06-10: Redis-only architecture, AES-256-GCM config encryption, 14 audit event types, multi-channel alerting, RBAC, Docker / K8s deployment, Prometheus metrics",
+    "v2.x — 2026-01: WAF detector chain, Headless Chromium render pool, warmup and push, automatic SSL certificates"
+  ]
+}

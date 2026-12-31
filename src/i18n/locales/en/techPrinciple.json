@@ -4,7 +4,7 @@
     "subtitle": "Explore the core technology and architecture behind Prerender Shield"
   },
   "intro": {
-    "text": "Prerender Shield is an enterprise-grade web application middleware that combines firewall protection with prerendering. This section covers its core technical principles, including intelligent crawler identification, a high-performance rendering engine, and a multi-level caching system."
+    "text": "Prerender Shield is an enterprise-grade web application middleware that combines firewall protection with prerendering. This section covers its core technical principles, including intelligent crawler identification, a high-performance rendering engine, and a Redis caching and warmup system."
   },
   "articles": {
     "title": "Technical Articles",
@@ -41,10 +41,10 @@
         "excerpt": "Prerender Shield renders with Headless Chromium so results match a real browser exactly. Includes instance pooling, concurrency control, timeout handling, and more optimizations..."
       },
       "redis-cache": {
-        "title": "Redis Multi-Level Caching",
+        "title": "Redis Caching & Tiered TTL",
         "subtitle": "High-performance cache architecture",
         "category": "Documentation",
-        "excerpt": "Prerender Shield's multi-level cache delivers efficient strategies across three layers: in-memory, Redis, and local file cache, with smart expiration, conditional updates, and warming support..."
+        "excerpt": "Prerender Shield uses a Redis-only cache: render output is device-independent (single @desktop bucket with legacy-key fallback), with tiered TTL rules, 304 / ETag conditional responses, gzip and sitemap warmup..."
       }
     }
   },

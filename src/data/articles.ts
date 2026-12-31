@@ -414,48 +414,36 @@ export const articles: Record<string, Article> = {
   'redis-cache': {
     date: '2026-01-09',
     zh: {
-      title: 'Redis多级缓存系统',
-      subtitle: '高性能缓存架构设计',
+      title: 'Redis 缓存与预热系统',
+      subtitle: '单级 Redis 缓存 + TTL 分级 + 条件响应',
       category: '技术文档',
       content: `
-      <h2>Redis缓存系统</h2>
-      <p>Prerender Shield采用多级缓存架构，提供高效的缓存策略。</p>
-
-      <h3>缓存层级</h3>
-      <ol>
-        <li><strong>内存缓存</strong>：L1缓存，最高速，容量有限</li>
-        <li><strong>Redis缓存</strong>：L2缓存，支持分布式</li>
-        <li><strong>本地文件缓存</strong>：L3缓存，持久化存储</li>
-      </ol>
+      <h2>Redis 缓存系统</h2>
+      <p>Prerender Shield 采用 Redis 单级缓存架构：渲染输出与 UA 无关，统一写入 @desktop 单桶，存量旧键读取时自动回退。</p>
 
       <h3>缓存策略</h3>
       <ul>
-        <li>智能过期：基于内容哈希的缓存失效策略</li>
-        <li>条件更新：支持If-Modified-Since、ETag等HTTP缓存头</li>
-        <li>预热机制：支持sitemap解析和定时批量预热</li>
+        <li>TTL 分级规则：URL 通配 pattern → 站点 CacheTTL → 默认 24h</li>
+        <li>条件响应：弱 ETag / Last-Modified，命中 If-None-Match 返回 304 无 body，并支持 gzip</li>
+        <li>软过期降级供数：过期条目短暂保留，后台重渲期间先返回旧内容</li>
+        <li>预热机制：sitemap 解析批量预热，支持 Cron 定时与手动触发</li>
       </ul>
     `
     },
     en: {
-      title: 'Multi-Level Redis Caching',
-      subtitle: 'High-performance cache architecture design',
+      title: 'Redis Caching & Warmup',
+      subtitle: 'Single-tier Redis cache with tiered TTL and conditional responses',
       category: 'Documentation',
       content: `
       <h2>Redis Cache System</h2>
-      <p>Prerender Shield adopts a multi-level caching architecture for highly efficient cache strategies.</p>
-
-      <h3>Cache Layers</h3>
-      <ol>
-        <li><strong>In-memory cache</strong>: L1, fastest, limited capacity</li>
-        <li><strong>Redis cache</strong>: L2, distributed-ready</li>
-        <li><strong>Local file cache</strong>: L3, persistent storage</li>
-      </ol>
+      <p>Prerender Shield uses a single-tier Redis cache: render output is UA-independent and stored in a single @desktop bucket, with legacy keys falling back on read.</p>
 
       <h3>Caching Strategies</h3>
       <ul>
-        <li>Smart expiry: content-hash based invalidation</li>
-        <li>Conditional updates: If-Modified-Since, ETag and other HTTP cache headers</li>
-        <li>Warming: sitemap parsing and scheduled batch warm-ups</li>
+        <li>Tiered TTL rules: URL pattern → site CacheTTL → default 24h</li>
+        <li>Conditional responses: weak ETag / Last-Modified, 304 without body on If-None-Match, plus gzip</li>
+        <li>Stale-while-revalidate serving: expired entries serve stale content while re-rendering</li>
+        <li>Warming: sitemap parsing for batch warmup, with Cron schedules and manual triggers</li>
       </ul>
     `
     }

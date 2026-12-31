@@ -45,7 +45,7 @@
         "leichiWaf": "❌ 无"
       },
       {
-        "feature": "多级缓存系统",
+        "feature": "Redis 缓存系统",
         "prerenderShield": "✅ Redis 高性能缓存",
         "cloudflarePrerender": "✅ Cloudflare CDN 缓存",
         "rendertron": "✅ 需自建",
@@ -112,8 +112,8 @@
         "description": "基于 Headless Chromium 的高性能渲染引擎，支持并发控制和实例池管理"
       },
       {
-        "title": "多级缓存优化",
-        "description": "内存缓存 + Redis 缓存 + 本地文件缓存，提供高效的缓存策略"
+        "title": "Redis 缓存与预热",
+        "description": "Redis 缓存 + TTL 分级 + 软过期降级供数，提供高效的缓存策略"
       }
     ]
   },

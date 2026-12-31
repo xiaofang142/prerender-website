@@ -1,0 +1,56 @@
+{
+  "hero": {
+    "title": "版本发布与更新日志",
+    "subtitle": "每个版本的功能清单都随 GitHub Release 发布，可逐项追溯。"
+  },
+  "latest": "最新版本",
+  "version": "v3.1.0",
+  "date": "2026-12-31",
+  "githubButton": "在 GitHub 查看 Release",
+  "installButton": "一键安装",
+  "sections": [
+    {
+      "title": "WAF 与安全",
+      "items": [
+        "新增观察模式（仅记录不拦截）与阻断模式一键切换，站点级运行模式落库 WAF Settings",
+        "命中动作可配：block（403）/ log（放行）/ challenge（JS 工作量证明挑战）/ redirect（可配目标 URL）",
+        "WAF 自定义规则热加载并接入检测链，规则修改无需重启",
+        "爬虫真实性验证：Google 族 rDNS 双向校验 + 官方 IP 段，支持 log / block 两种模式",
+        "2FA 登录挑战（5 分钟临时令牌 + nonce 防重放）与登录失败阶梯封禁（loginlock）"
+      ]
+    },
+    {
+      "title": "渲染与缓存",
+      "items": [
+        "爬虫条件请求：弱 ETag / Last-Modified，命中 If-None-Match 返回 304 无 body",
+        "爬虫响应 gzip 压缩（>1KB 且客户端支持 gzip）",
+        "缓存 TTL 分级规则 ttl_rules：URL 通配 → 站点 TTL → 默认 24h",
+        "缓存分桶收敛为单桶 @desktop，渲染输出与 UA 解耦，旧键读取自动回退",
+        "per-URL 渲染预算报表与缓存条目管理 API（失效 / 重渲 / 列表 / 删除）"
+      ]
+    },
+    {
+      "title": "SEO 与搜索推送",
+      "items": [
+        "IndexNow key 自动托管与即时推送（Bing / Yandex / Naver / Seznam）",
+        "爬虫分类策略：search / social / ai / generic 四类可分别配置实时渲染、仅回缓存或透传",
+        "8 种 AI 爬虫识别（GPTBot、ClaudeBot、PerplexityBot 等）与 AEO 内容供给",
+        "空壳页质检：渲染内容不足注入 noindex 且不写入缓存，避免污染收录"
+      ]
+    },
+    {
+      "title": "控制台与运维",
+      "items": [
+        "Prerender 页渲染策略设置：TTL、超时、并发、include/exclude、分类策略可视化",
+        "Preheat 页缓存条目管理：状态码、新鲜度、TTL 剩余与单条失效/重渲",
+        "管理 API Token（仅限 /api/v1/preheat/*）供 CI 发布钩子自动刷缓存",
+        "系统配置整段合并保存，修复只提交部分字段会丢失其余键的隐患"
+      ]
+    }
+  ],
+  "previousTitle": "历史版本",
+  "previous": [
+    "v3.0.0 — 2026-06-10：Redis-only 架构、AES-256-GCM 配置加密、14 类审计日志、多渠道告警、RBAC、Docker / K8s 部署、Prometheus 指标",
+    "v2.x — 2026-01：WAF 检测器链、Headless Chromium 渲染池、预热与推送、SSL 自动证书"
+  ]
+}

@@ -58,7 +58,7 @@
       "Open source, self-hosted: fully open source under MIT, supports private deployment with full data control",
       "High-performance rendering engine: built on Headless Chromium, first render completes in 300-500ms",
       "Enterprise-grade security: comprehensive OWASP Top 10 protection with millisecond real-time detection",
-      "Multi-level caching: in-memory + Redis two-tier cache with 95%+ hit rate",
+      "Caching: Redis cache with tiered TTL and stale-while-revalidate serving, 95%+ hit rate (design target)",
       "Modern management UI: web console + REST API + YAML configuration for full flexibility"
     ],
     "cta": "Explore Features"
