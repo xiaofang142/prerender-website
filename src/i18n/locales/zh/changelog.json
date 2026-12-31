@@ -25,7 +25,7 @@
         "爬虫条件请求：弱 ETag / Last-Modified，命中 If-None-Match 返回 304 无 body",
         "爬虫响应 gzip 压缩（>1KB 且客户端支持 gzip）",
         "缓存 TTL 分级规则 ttl_rules：URL 通配 → 站点 TTL → 默认 24h",
-        "缓存分桶收敛为单桶 @desktop，渲染输出与 UA 解耦，旧键读取自动回退",
+        "缓存分桶收敛为单桶 {'@'}desktop，渲染输出与 UA 解耦，旧键读取自动回退",
         "per-URL 渲染预算报表与缓存条目管理 API（失效 / 重渲 / 列表 / 删除）"
       ]
     },

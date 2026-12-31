@@ -9,7 +9,8 @@
     "deployGuide": "View Deployment Guide →",
     "featuresAnchor": "Features",
     "github": "GitHub · Releases →",
-    "changelog": "Changelog"
+    "changelog": "Changelog",
+    "title": "One binary.\nSecurity and indexability."
   },
   "stats": {
     "wafDetectors": "WAF detector modules",
@@ -20,7 +21,9 @@
     "currentVersion": "Current version"
   },
   "featuresSection": {
-    "title": "Core Features"
+    "title": "Core Features",
+    "eyebrow": "01 — Capabilities",
+    "desc": "Block attacks, feed crawlers, get indexed. Every capability lives in one Go binary."
   },
   "features": {
     "waf": {
@@ -62,7 +65,8 @@
   },
   "useCasesSection": {
     "title": "Use Cases",
-    "desc": "Whatever your business scale, Prerender Shield has the right solution"
+    "desc": "Whatever your business scale, Prerender Shield has the right solution",
+    "eyebrow": "03 — Use Cases"
   },
   "useCases": {
     "enterprise": {
@@ -122,5 +126,32 @@
   "cta": {
     "title": "Get Started Now",
     "desc": "Paste the command into your server terminal — deployed in under a minute"
+  },
+  "workflow": {
+    "eyebrow": "02 — Request Lifecycle",
+    "title": "What happens when a request arrives?",
+    "desc": "From TCP handshake to HTML response — every stage has a clear job.",
+    "steps": [
+      {
+        "tag": "Edge",
+        "title": "Ingress & Identify",
+        "desc": "The site proxy accepts the request and classifies UA, IP, path and crawler type (search / social / AI / generic)."
+      },
+      {
+        "tag": "WAF",
+        "title": "Security Decision",
+        "desc": "15 detectors screen in sequence: injection, XSS, CC, GeoIP, allow/deny lists. Matches are blocked and logged."
+      },
+      {
+        "tag": "Router",
+        "title": "Route & Render",
+        "desc": "Humans and normal requests go to origin; crawlers use cache or Chromium render per policy, with identical requests coalesced."
+      },
+      {
+        "tag": "Cache",
+        "title": "Cache & Respond",
+        "desc": "Memory + Redis tiers with 304 / ETag / gzip. Hits return immediately; misses render and refill."
+      }
+    ]
   }
 }

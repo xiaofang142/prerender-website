@@ -44,7 +44,7 @@
         "title": "Redis 缓存与分级 TTL 系统",
         "subtitle": "高性能缓存架构设计",
         "category": "技术文档",
-        "excerpt": "Prerender Shield 采用 Redis 单级缓存架构，渲染输出与设备无关（统一 @desktop 单桶，旧键自动回退），支持 TTL 分级规则、304 / ETag 条件响应、gzip 与 sitemap 预热..."
+        "excerpt": "Prerender Shield 采用 Redis 单级缓存架构，渲染输出与设备无关（统一 {'@'}desktop 单桶，旧键自动回退），支持 TTL 分级规则、304 / ETag 条件响应、gzip 与 sitemap 预热..."
       }
     }
   },

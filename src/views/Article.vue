@@ -191,8 +191,8 @@ watch(article, (newArticle: typeof article.value) => {
 
 .meta-item {
   padding: 5px 15px;
-  background: rgba(0, 255, 136, 0.1);
-  border: 1px solid rgba(0, 255, 136, 0.3);
+  background: rgba(69, 227, 164, 0.1);
+  border: 1px solid rgba(69, 227, 164, 0.3);
   border-radius: 20px;
   font-size: 14px;
   color: var(--text-secondary);
@@ -271,7 +271,7 @@ watch(article, (newArticle: typeof article.value) => {
   color: var(--accent);
   margin-bottom: 20px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(0, 255, 136, 0.3);
+  border-bottom: 1px solid rgba(69, 227, 164, 0.3);
 }
 
 .related-list {
@@ -284,7 +284,7 @@ watch(article, (newArticle: typeof article.value) => {
   display: block;
   padding: 12px 15px;
   background: rgba(26, 26, 46, 0.5);
-  border: 1px solid rgba(0, 255, 136, 0.2);
+  border: 1px solid rgba(69, 227, 164, 0.2);
   border-radius: 8px;
   color: var(--text-secondary);
   text-decoration: none;
@@ -293,7 +293,7 @@ watch(article, (newArticle: typeof article.value) => {
 }
 
 .related-item:hover {
-  background: rgba(0, 255, 136, 0.1);
+  background: rgba(69, 227, 164, 0.1);
   border-color: var(--accent);
   color: var(--accent);
   transform: translateX(5px);

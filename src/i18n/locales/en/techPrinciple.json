@@ -44,7 +44,7 @@
         "title": "Redis Caching & Tiered TTL",
         "subtitle": "High-performance cache architecture",
         "category": "Documentation",
-        "excerpt": "Prerender Shield uses a Redis-only cache: render output is device-independent (single @desktop bucket with legacy-key fallback), with tiered TTL rules, 304 / ETag conditional responses, gzip and sitemap warmup..."
+        "excerpt": "Prerender Shield uses a Redis-only cache: render output is device-independent (single {'@'}desktop bucket with legacy-key fallback), with tiered TTL rules, 304 / ETag conditional responses, gzip and sitemap warmup..."
       }
     }
   },

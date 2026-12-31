@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import AppIcon from '../components/AppIcon.vue'
 
 const { t, tm } = useI18n()
 
@@ -11,17 +12,17 @@ interface PainPoint {
   problems: string[]
 }
 
-const pointMeta: { key: string; icon: string }[] = [
-  { key: 'crawler', icon: '🔍' },
-  { key: 'security', icon: '🛡️' },
-  { key: 'fragmentation', icon: '🔄' },
-  { key: 'cost', icon: '💰' }
+const pointMeta: { key: string; num: string }[] = [
+  { key: 'crawler', num: '01' },
+  { key: 'security', num: '02' },
+  { key: 'fragmentation', num: '03' },
+  { key: 'cost', num: '04' }
 ]
 
 const painPoints = computed<PainPoint[]>(() =>
   pointMeta.map((meta, index) => ({
     id: index + 1,
-    icon: meta.icon,
+    icon: meta.num,
     title: t(`painPoints.points.${meta.key}.title`),
     problems: tm(`painPoints.points.${meta.key}.problems`) as unknown as string[]
   }))
@@ -76,7 +77,7 @@ const comparisonShield = computed(() =>
             <div class="pain-point-content">
               <ul class="problem-list">
                 <li v-for="(problem, index) in point.problems" :key="index" class="problem-item">
-                  <span class="problem-bullet">▶</span>
+                  <span class="problem-bullet" aria-hidden="true">—</span>
                   <span class="problem-text">{{ problem }}</span>
                 </li>
               </ul>
@@ -94,7 +95,7 @@ const comparisonShield = computed(() =>
           <h3 class="solution-title">{{ $t('painPoints.solution.valueProposition') }}</h3>
           <div class="solution-highlights">
             <div v-for="(highlight, index) in solutionHighlights" :key="index" class="highlight-item">
-              <span class="highlight-icon">✅</span>
+              <span class="highlight-icon"><AppIcon name="check" :size="16" /></span>
               <span class="highlight-text">{{ highlight }}</span>
             </div>
           </div>
@@ -262,14 +263,14 @@ const comparisonShield = computed(() =>
   align-items: center;
   gap: 10px;
   padding: 15px;
-  background: rgba(0, 255, 136, 0.1);
-  border: 1px solid rgba(0, 255, 136, 0.3);
+  background: rgba(69, 227, 164, 0.1);
+  border: 1px solid rgba(69, 227, 164, 0.3);
   border-radius: 8px;
   transition: all 0.3s ease;
 }
 
 .highlight-item:hover {
-  background: rgba(0, 255, 136, 0.2);
+  background: rgba(69, 227, 164, 0.2);
   transform: translateX(5px);
 }
 
@@ -332,13 +333,13 @@ const comparisonShield = computed(() =>
 }
 
 .comparison-point.positive {
-  background: rgba(0, 255, 136, 0.1);
-  border: 1px solid rgba(0, 255, 136, 0.3);
+  background: rgba(69, 227, 164, 0.1);
+  border: 1px solid rgba(69, 227, 164, 0.3);
 }
 
 .comparison-point.negative {
-  background: rgba(255, 0, 102, 0.1);
-  border: 1px solid rgba(255, 0, 102, 0.3);
+  background: rgba(242, 180, 92, 0.1);
+  border: 1px solid rgba(242, 180, 92, 0.3);
 }
 
 .comparison-point:hover {

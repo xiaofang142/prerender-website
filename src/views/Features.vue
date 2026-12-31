@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AppIcon from '../components/AppIcon.vue'
+
 interface FeatureModule {
   id: string
   icon: string
@@ -7,134 +9,135 @@ interface FeatureModule {
 
 // 模块顺序与代码路径（代码路径为仓库真实目录，不随语言变化）
 const modules: FeatureModule[] = [
-  { id: 'waf', icon: '🛡️', code: 'internal/firewall · internal/firewall/detectors' },
-  { id: 'prerender', icon: '🎨', code: 'internal/prerender · internal/prerender/pool' },
-  { id: 'cache', icon: '💾', code: 'internal/cache · internal/prerender/cache · internal/prerender/preheat' },
-  { id: 'seo', icon: '🔍', code: 'internal/seo · internal/prerender/seo_injector.go' },
-  { id: 'ssl', icon: '🔒', code: 'internal/ssl' },
-  { id: 'monitoring', icon: '📊', code: 'internal/monitoring · internal/monitoring/alerting' },
-  { id: 'console', icon: '⚙️', code: 'web/src/pages · web/src/services' },
-  { id: 'security', icon: '🔐', code: 'internal/auth · internal/crypto · internal/audit · internal/config' },
-  { id: 'deploy', icon: '🚀', code: 'install.sh · docker/ · deploy/ · cmd/api' }
+  { id: 'waf', icon: 'shield', code: 'internal/firewall · detectors' },
+  { id: 'prerender', icon: 'render', code: 'internal/prerender · pool' },
+  { id: 'cache', icon: 'database', code: 'internal/cache · prerender/cache' },
+  { id: 'seo', icon: 'search', code: 'internal/seo · seo_injector' },
+  { id: 'ssl', icon: 'lock', code: 'internal/ssl' },
+  { id: 'monitoring', icon: 'chart', code: 'internal/monitoring · alerting' },
+  { id: 'console', icon: 'terminal', code: 'web/src/pages · services' },
+  { id: 'security', icon: 'lock', code: 'internal/auth · crypto · audit' },
+  { id: 'deploy', icon: 'layers', code: 'install.sh · docker · deploy' },
 ]
 </script>
 
 <template>
   <div class="features-page">
-    <!-- Hero -->
     <section class="page-hero">
       <div class="container">
+        <p class="eyebrow">02 — Modules</p>
         <h1 class="page-title gradient-text">{{ $t('features.hero.title') }}</h1>
         <p class="page-subtitle">{{ $t('features.hero.subtitle') }}</p>
       </div>
     </section>
 
-    <!-- 说明 -->
-    <section class="introduction-section">
-      <div class="container">
-        <div class="cyber-card">
-          <p class="intro-text">
-            {{ $t('features.intro.line1') }}<br>
-            {{ $t('features.intro.line2') }}
-          </p>
-        </div>
+    <section class="intro-section">
+      <div class="container intro-grid">
+        <p class="intro-lead">{{ $t('features.intro.line1') }}</p>
+        <p class="intro-sub">{{ $t('features.intro.line2') }}</p>
       </div>
     </section>
 
-    <!-- 模块清单 -->
     <section class="modules-section">
       <div class="container">
-        <h2 class="section-title gradient-text">{{ $t('features.modulesTitle') }}</h2>
+        <div class="modules-head">
+          <h2 class="block-title">{{ $t('features.modulesTitle') }}</h2>
+          <span class="modules-count">09 MODULES</span>
+        </div>
         <div class="modules-grid">
-          <article v-for="feature in modules" :key="feature.id" class="feature-card cyber-card">
-            <div class="feature-header">
-              <div class="feature-icon" aria-hidden="true">{{ feature.icon }}</div>
-              <div class="feature-heading">
-                <div class="feature-meta">
-                  <span class="group-badge">{{ $t(`features.modules.${feature.id}.group`) }}</span>
-                  <span class="status-badge">{{ $t('features.status.implemented') }}</span>
-                </div>
-                <h3 class="feature-title">{{ $t(`features.modules.${feature.id}.title`) }}</h3>
+          <article v-for="(feature, index) in modules" :key="feature.id" class="module-card">
+            <header class="module-head">
+              <div class="module-title-row">
+                <span class="module-icon"><AppIcon :name="feature.icon" :size="19" /></span>
+                <span class="module-index">{{ String(index + 1).padStart(2, '0') }}</span>
               </div>
-            </div>
+              <div class="module-meta">
+                <span class="module-group">{{ $t(`features.modules.${feature.id}.group`) }}</span>
+                <span class="module-status">
+                  <i class="status-dot" aria-hidden="true"></i>
+                  {{ $t('features.status.implemented') }}
+                </span>
+              </div>
+              <h3 class="module-title">{{ $t(`features.modules.${feature.id}.title`) }}</h3>
+            </header>
 
-            <p class="feature-description">{{ $t(`features.modules.${feature.id}.summary`) }}</p>
+            <p class="module-summary">{{ $t(`features.modules.${feature.id}.summary`) }}</p>
 
-            <ul class="feature-details">
+            <ul class="module-points">
               <li
                 v-for="(detail, detailIndex) in ($tm(`features.modules.${feature.id}.points`) as unknown as string[])"
                 :key="detailIndex"
-                class="feature-detail-item"
               >
-                <span class="detail-bullet" aria-hidden="true">▸</span>
-                <span class="detail-text">{{ detail }}</span>
+                <span class="point-dash" aria-hidden="true"></span>
+                <span>{{ $t(detail) }}</span>
               </li>
             </ul>
 
-            <p class="feature-code">
+            <footer class="module-code">
               <span class="code-label">{{ $t('features.codeLabel') }}</span>
               <code>{{ feature.code }}</code>
-            </p>
+            </footer>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 实现边界（未包含或受条件约束的能力） -->
     <section class="boundary-section">
-      <div class="container">
-        <h2 class="section-title gradient-text">{{ $t('features.boundary.title') }}</h2>
-        <div class="cyber-card boundary-card">
-          <p class="boundary-desc">{{ $t('features.boundary.desc') }}</p>
-          <ul class="boundary-list">
-            <li
-              v-for="(item, i) in ($tm('features.boundary.items') as unknown as string[])"
-              :key="i"
-              class="boundary-item"
-            >
-              <span class="boundary-mark" aria-hidden="true">—</span>
-              <span>{{ item }}</span>
-            </li>
-          </ul>
+      <div class="container split-grid">
+        <div class="split-intro">
+          <p class="eyebrow">Boundaries</p>
+          <h2 class="block-title">{{ $t('features.boundary.title') }}</h2>
+          <p class="split-desc">{{ $t('features.boundary.desc') }}</p>
         </div>
+        <ul class="boundary-list">
+          <li
+            v-for="(item, i) in ($tm('features.boundary.items') as unknown as string[])"
+            :key="i"
+            class="boundary-item"
+          >
+            <AppIcon name="alert" :size="16" />
+            <span>{{ item }}</span>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- 技术选型边界：动态渲染 vs SSR/SSG -->
     <section class="selection-section">
       <div class="container">
-        <h2 class="section-title gradient-text">{{ $t('features.selection.title') }}</h2>
-        <div class="cyber-card boundary-card">
-          <p class="boundary-desc">{{ $t('features.selection.desc') }}</p>
-          <div class="boundary-table-wrap">
-            <table class="boundary-table">
-              <thead>
-                <tr>
-                  <th>{{ $t('features.selection.scenarioHead') }}</th>
-                  <th>{{ $t('features.selection.recommendHead') }}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(row, index) in ($tm('features.selection.rows') as any[])" :key="index">
-                  <td>{{ $rt(row.scenario) }}</td>
-                  <td>{{ $rt(row.recommendation) }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="boundary-note">{{ $t('features.selection.note') }}</p>
+        <div class="split-intro narrow">
+          <p class="eyebrow">Decision Guide</p>
+          <h2 class="block-title">{{ $t('features.selection.title') }}</h2>
+          <p class="split-desc">{{ $t('features.selection.desc') }}</p>
         </div>
+        <div class="table-panel">
+          <table class="selection-table">
+            <thead>
+              <tr>
+                <th>{{ $t('features.selection.scenarioHead') }}</th>
+                <th>{{ $t('features.selection.recommendHead') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(row, index) in ($tm('features.selection.rows') as any[])" :key="index">
+                <td>{{ $rt(row.scenario) }}</td>
+                <td>{{ $rt(row.recommendation) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="selection-note">{{ $t('features.selection.note') }}</p>
       </div>
     </section>
 
-    <!-- CTA -->
     <section class="cta-section">
       <div class="container">
-        <div class="cyber-card">
-          <h2 class="cta-title">{{ $t('features.cta.title') }}</h2>
-          <p class="cta-description">{{ $t('features.cta.description') }}</p>
+        <div class="cta-band">
+          <div>
+            <h2>{{ $t('features.cta.title') }}</h2>
+            <p>{{ $t('features.cta.description') }}</p>
+          </div>
           <div class="cta-actions">
-            <router-link to="/installation" class="cyber-button">{{ $t('features.cta.installButton') }}</router-link>
+            <router-link to="/installation" class="cyber-button primary">{{ $t('features.cta.installButton') }}</router-link>
             <router-link to="/tech-doc" class="cyber-button">{{ $t('features.cta.docsButton') }}</router-link>
           </div>
         </div>
@@ -144,314 +147,96 @@ const modules: FeatureModule[] = [
 </template>
 
 <style scoped>
-.page-hero {
-  padding: 60px 0;
-  text-align: center;
-  background: rgba(0, 0, 0, 0.2);
-}
+.intro-section { padding: 56px 0 8px; }
+.intro-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start; }
+.intro-lead { font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.45; letter-spacing: -0.025em; color: var(--text-primary); font-weight: 550; margin: 0; }
+.intro-sub { font-size: 0.95rem; line-height: 1.8; color: var(--text-secondary); margin: 0; }
 
-.page-title {
-  font-size: 3rem;
-  margin-bottom: 15px;
-  font-weight: bold;
-}
+.block-title { font-size: clamp(1.5rem, 2.6vw, 2.05rem); letter-spacing: -0.03em; margin: 0; }
 
-.page-subtitle {
-  font-size: 1.2rem;
-  color: var(--text-secondary);
-  max-width: 720px;
-  margin: 0 auto;
-}
+.modules-section { padding: 64px 0 80px; }
+.modules-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--border-default); margin-bottom: 28px; }
+.modules-count { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; color: var(--text-tertiary); }
 
-.introduction-section {
-  padding: 40px 0;
+.modules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.module-card {
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0) 40%), var(--bg-card);
+  border: 1px solid var(--border-subtle); border-radius: 15px; padding: 24px;
+  transition: border-color var(--transition-base), transform var(--transition-base);
 }
+.module-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
 
-.intro-text {
-  font-size: 1.1rem;
-  line-height: 1.8;
-  color: var(--text-secondary);
-  margin-bottom: 0;
+.module-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.module-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--accent); background: rgba(69, 227, 164, 0.07);
+  border: 1px solid rgba(69, 227, 164, 0.16);
 }
+.module-index { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-tertiary); }
 
-.modules-section {
-  padding: 40px 0 60px;
-  background: rgba(0, 0, 0, 0.2);
-}
+.module-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.module-group { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); border: 1px solid var(--border-default); border-radius: 999px; padding: 2px 8px; }
+.module-status { display: inline-flex; align-items: center; gap: 5px; font-size: 0.7rem; color: var(--accent); }
+.status-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: inline-block; }
 
-.section-title {
-  font-size: 2.5rem;
-  text-align: center;
-  margin-bottom: 40px;
-  font-weight: bold;
-}
+.module-title { font-size: 1.18rem; letter-spacing: -0.02em; margin-bottom: 10px; }
+.module-summary { font-size: 0.87rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 16px; }
 
-.modules-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-  gap: 28px;
-}
+.module-points { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.module-points li { display: flex; gap: 9px; align-items: flex-start; font-size: 0.83rem; line-height: 1.6; color: var(--text-secondary); }
+.point-dash { flex: 0 0 auto; width: 5px; height: 1px; background: var(--accent); margin-top: 9px; opacity: 0.8; }
 
-.feature-card {
-  display: flex;
-  flex-direction: column;
-  transition: all 0.3s ease;
-}
+.module-code { margin-top: auto; padding-top: 13px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 8px; min-width: 0; }
+.code-label { font-family: var(--font-mono); font-size: 0.64rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; flex: 0 0 auto; }
+.module-code code { background: none; border: none; padding: 0; color: var(--text-tertiary); font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.feature-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0 20px var(--accent-dim);
-}
-
-.feature-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-  margin-bottom: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(0, 255, 136, 0.2);
-}
-
-.feature-icon {
-  flex: 0 0 auto;
-  font-size: 1.9rem;
-  color: var(--accent);
-  width: 54px;
-  height: 54px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 255, 136, 0.1);
-  border-radius: 50%;
-}
-
-.feature-heading {
-  min-width: 0;
-}
-
-.feature-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.group-badge,
-.status-badge {
-  font-size: 0.72rem;
-  line-height: 1.5;
-  padding: 1px 9px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.group-badge {
-  color: var(--text-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.status-badge {
-  color: var(--accent);
-  border: 1px solid var(--accent-dim);
-  background: rgba(0, 255, 136, 0.08);
-}
-
-.feature-title {
-  font-size: 1.3rem;
-  margin: 0;
-  color: var(--text-primary);
-}
-
-.feature-description {
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--text-secondary);
-  margin-bottom: 18px;
-}
-
-.feature-details {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 18px;
-}
-
-.feature-detail-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  margin-bottom: 10px;
-  line-height: 1.55;
-}
-
-.detail-bullet {
-  color: var(--accent);
-  font-weight: bold;
-  flex: 0 0 auto;
-}
-
-.detail-text {
-  color: var(--text-secondary);
-  font-size: 0.94rem;
-}
-
-.feature-code {
-  margin: auto 0 0;
-  padding-top: 12px;
-  border-top: 1px dashed rgba(0, 255, 136, 0.18);
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  word-break: break-all;
-}
-
-.code-label {
-  margin-right: 8px;
-  color: var(--accent);
-  opacity: 0.9;
-}
-
-.feature-code code {
-  font-family: var(--font-mono, monospace);
-  color: var(--text-secondary);
-}
-
-.boundary-section,
-.selection-section {
-  padding: 60px 0;
-}
-
-.selection-section {
-  background: rgba(0, 0, 0, 0.2);
-}
-
-.boundary-card {
-  padding: 32px;
-}
-
-.boundary-desc {
-  font-size: 1.02rem;
-  line-height: 1.8;
-  color: var(--text-secondary);
-  margin-bottom: 20px;
-}
-
-.boundary-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
+/* Boundary split */
+.boundary-section { padding: 72px 0; border-top: 1px solid var(--border-subtle); background: rgba(5, 8, 12, 0.35); }
+.split-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: start; }
+.split-intro.narrow { max-width: 720px; margin-bottom: 28px; }
+.split-desc { margin: 14px 0 0; font-size: 0.93rem; line-height: 1.8; }
+.boundary-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border-default); }
 .boundary-item {
-  display: flex;
-  gap: 12px;
-  padding: 10px 0;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  border-bottom: 1px solid rgba(0, 255, 136, 0.12);
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 15px 0; border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.9rem; line-height: 1.7; color: var(--text-secondary);
 }
+.boundary-item :deep(.app-icon) { color: var(--accent-amber); margin-top: 4px; opacity: 0.9; }
 
-.boundary-item:last-child {
-  border-bottom: none;
+/* Selection */
+.selection-section { padding: 76px 0; border-top: 1px solid var(--border-subtle); }
+.table-panel { border: 1px solid var(--border-default); border-radius: 14px; overflow: hidden; background: var(--bg-card); }
+.selection-table th { background: rgba(255, 255, 255, 0.02); }
+.selection-table td { padding: 16px 20px; line-height: 1.65; }
+.selection-table td:first-child { color: var(--text-primary); width: 46%; }
+.selection-note { margin-top: 20px; font-size: 0.82rem; line-height: 1.7; color: var(--text-tertiary); max-width: 820px; }
+
+/* CTA */
+.cta-section { padding: 0 0 80px; }
+.cta-band {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+  padding: 32px 36px; border: 1px solid var(--border-default); border-radius: 18px;
+  background:
+    radial-gradient(420px 180px at 12% 0%, rgba(69, 227, 164, 0.08), transparent 70%),
+    var(--bg-card);
 }
+.cta-band h2 { font-size: 1.5rem; letter-spacing: -0.03em; margin-bottom: 6px; }
+.cta-band p { margin: 0; font-size: 0.92rem; }
+.cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
-.boundary-mark {
-  color: var(--accent-red, #ff5c7a);
-  flex: 0 0 auto;
+@media (max-width: 1024px) {
+  .intro-grid { grid-template-columns: 1fr; gap: 18px; }
+  .modules-grid { grid-template-columns: repeat(2, 1fr); }
+  .split-grid { grid-template-columns: 1fr; gap: 28px; }
 }
-
-.boundary-table-wrap {
-  overflow-x: auto;
-}
-
-.boundary-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.98rem;
-}
-
-.boundary-table th,
-.boundary-table td {
-  border: 1px solid rgba(0, 255, 136, 0.25);
-  padding: 12px 16px;
-  text-align: left;
-  line-height: 1.6;
-}
-
-.boundary-table th {
-  color: var(--accent);
-  background: rgba(0, 255, 136, 0.08);
-  white-space: nowrap;
-}
-
-.boundary-table td {
-  color: var(--text-secondary);
-}
-
-.boundary-note {
-  margin-top: 24px;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  opacity: 0.85;
-  line-height: 1.7;
-}
-
-.cta-section {
-  padding: 60px 0;
-}
-
-.cta-title {
-  font-size: 2rem;
-  margin-bottom: 16px;
-  color: var(--text-primary);
-  text-align: center;
-}
-
-.cta-description {
-  font-size: 1.05rem;
-  margin-bottom: 28px;
-  color: var(--text-secondary);
-  text-align: center;
-  line-height: 1.6;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.cta-actions {
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
 @media (max-width: 768px) {
-  .page-title {
-    font-size: 2.4rem;
-  }
-
-  .section-title {
-    font-size: 1.9rem;
-  }
-
-  .modules-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .feature-icon {
-    width: 46px;
-    height: 46px;
-    font-size: 1.6rem;
-  }
-
-  .boundary-table th,
-  .boundary-table td {
-    padding: 8px 10px;
-    font-size: 0.9rem;
-  }
-
-  .cta-actions {
-    flex-direction: column;
-    align-items: center;
-  }
+  .intro-section { padding: 40px 0 0; }
+  .modules-section { padding: 44px 0 56px; }
+  .modules-grid { grid-template-columns: 1fr; }
+  .boundary-section, .selection-section { padding: 52px 0; }
+  .cta-band { padding: 24px 20px; }
+  .selection-table td { padding: 12px 14px; font-size: 0.84rem; }
 }
 </style>

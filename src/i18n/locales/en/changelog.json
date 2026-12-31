@@ -25,7 +25,7 @@
         "Conditional crawler responses: weak ETag / Last-Modified, 304 without body on If-None-Match",
         "gzip compression for crawler responses (>1KB with gzip accepted)",
         "Tiered cache TTL rules (ttl_rules): URL pattern → site TTL → default 24h",
-        "Cache buckets collapsed to a single @desktop bucket; render output is UA-independent with legacy-key fallback",
+        "Cache buckets collapsed to a single {'@'}desktop bucket; render output is UA-independent with legacy-key fallback",
         "Per-URL render budget report and cache entry management API (invalidate / recache / list / delete)"
       ]
     },

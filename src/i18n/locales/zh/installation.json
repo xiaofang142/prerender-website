@@ -4,7 +4,7 @@
     "subtitle": "复制命令到服务器终端，自动完成部署"
   },
   "quickStart": {
-    "label": "🚀 一分钟部署",
+    "label": "一分钟部署",
     "copy": "复制",
     "autoDetectLabel": "脚本自动检测：",
     "tags": [

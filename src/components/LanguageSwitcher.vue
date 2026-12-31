@@ -24,16 +24,22 @@ function toggle() {
 
 <style scoped>
 .lang-switch {
-  background: none;
-  border: 1px solid var(--border-color);
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  padding: 2px 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 500;
+  height: 30px;
+  min-width: 36px;
+  padding: 0 8px;
+  border-radius: 8px;
   cursor: pointer;
   font-family: var(--font-mono, monospace);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
 }
 .lang-switch:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
 }
 </style>

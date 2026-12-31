@@ -4,7 +4,7 @@
     "subtitle": "Copy the command to your server terminal and let it handle the deployment"
   },
   "quickStart": {
-    "label": "🚀 Deploy in One Minute",
+    "label": "Deploy in One Minute",
     "copy": "Copy",
     "autoDetectLabel": "Auto-detected by the script:",
     "tags": [

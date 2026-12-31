@@ -35,7 +35,7 @@
       "points": [
         "Headless Chromium via chromedp; waits for the page to settle (supports awaitPromise) before capturing HTML",
         "Browser instance pool + concurrency control + render queue + timeouts and retries",
-        "Cache key decoupled from UA: render output is device-independent, stored in a single @desktop bucket with legacy-key fallback",
+        "Cache key decoupled from UA: render output is device-independent, stored in a single {'@'}desktop bucket with legacy-key fallback",
         "Concurrent requests for the same URL are coalesced into a single render",
         "Empty-shell quality check: thin content gets noindex injected and is never cached",
         "Crawler classification (search / social / ai / generic) with per-category policies: live render, cache-only, or passthrough",
@@ -48,7 +48,7 @@
       "title": "Caching & Warmup",
       "summary": "Rendered pages are stored in Redis so crawler hits skip the browser.",
       "points": [
-        "Redis cache: device-independent output in a single @desktop bucket, with legacy-key fallback",
+        "Redis cache: device-independent output in a single {'@'}desktop bucket, with legacy-key fallback",
         "Stale-while-revalidate serving + 304 / ETag conditional responses + gzip",
         "Per-URL regex TTL tier rules",
         "Single-URL invalidation API and site-level cache purge",

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import AppIcon from '../components/AppIcon.vue'
 
 const { t } = useI18n()
 
@@ -15,12 +16,12 @@ interface TechArticle {
 }
 
 const articleMeta: { id: string; icon: string; date: string }[] = [
-  { id: 'prerender-tech', icon: '🚀', date: '2026-01-02' },
-  { id: 'crawler-identification', icon: '🔍', date: '2026-01-05' },
-  { id: 'smart-routing', icon: '🔄', date: '2026-01-06' },
-  { id: 'rendering-warming', icon: '🔥', date: '2026-01-07' },
-  { id: 'headless-chromium', icon: '⚡', date: '2026-01-08' },
-  { id: 'redis-cache', icon: '💾', date: '2026-01-09' }
+  { id: 'prerender-tech', icon: 'render', date: '2026-01-02' },
+  { id: 'crawler-identification', icon: 'search', date: '2026-01-05' },
+  { id: 'smart-routing', icon: 'route', date: '2026-01-06' },
+  { id: 'rendering-warming', icon: 'zap', date: '2026-01-07' },
+  { id: 'headless-chromium', icon: 'layers', date: '2026-01-08' },
+  { id: 'redis-cache', icon: 'database', date: '2026-01-09' }
 ]
 
 const techArticles = computed<TechArticle[]>(() =>
@@ -62,7 +63,7 @@ const techArticles = computed<TechArticle[]>(() =>
         <div class="articles-grid">
           <div v-for="article in techArticles" :key="article.id" class="article-card cyber-card">
             <div class="article-header">
-              <span class="article-icon">{{ article.icon }}</span>
+              <span class="article-icon"><AppIcon :name="article.icon" :size="18" /></span>
               <span class="article-category">{{ article.category }}</span>
             </div>
             <h3 class="article-title">{{ article.title }}</h3>
@@ -85,17 +86,17 @@ const techArticles = computed<TechArticle[]>(() =>
         <h2 class="section-title gradient-text">{{ $t('techPrinciple.related.title') }}</h2>
         <div class="related-grid">
           <router-link to="/features" class="related-card cyber-card">
-            <span class="related-icon">🛡️</span>
+            <span class="related-icon"><AppIcon name="shield" :size="18" /></span>
             <h3 class="related-title">{{ $t('techPrinciple.related.features.title') }}</h3>
             <p class="related-desc">{{ $t('techPrinciple.related.features.desc') }}</p>
           </router-link>
           <router-link to="/tech-doc" class="related-card cyber-card">
-            <span class="related-icon">📖</span>
+            <span class="related-icon"><AppIcon name="book" :size="18" /></span>
             <h3 class="related-title">{{ $t('techPrinciple.related.docs.title') }}</h3>
             <p class="related-desc">{{ $t('techPrinciple.related.docs.desc') }}</p>
           </router-link>
           <router-link to="/installation" class="related-card cyber-card">
-            <span class="related-icon">⚙️</span>
+            <span class="related-icon"><AppIcon name="layers" :size="18" /></span>
             <h3 class="related-title">{{ $t('techPrinciple.related.installation.title') }}</h3>
             <p class="related-desc">{{ $t('techPrinciple.related.installation.desc') }}</p>
           </router-link>
@@ -159,9 +160,9 @@ const techArticles = computed<TechArticle[]>(() =>
   font-size: 1.1rem;
   line-height: 1.8;
   color: var(--text-secondary);
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
+  text-align: left;
+  max-width: none;
+  margin: 0;
 }
 
 /* Articles Section */
@@ -190,7 +191,7 @@ const techArticles = computed<TechArticle[]>(() =>
 
 .article-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+  box-shadow: 0 0 30px rgba(69, 227, 164, 0.3);
 }
 
 .article-header {
@@ -206,8 +207,8 @@ const techArticles = computed<TechArticle[]>(() =>
 
 .article-category {
   padding: 5px 12px;
-  background: rgba(0, 255, 136, 0.1);
-  border: 1px solid rgba(0, 255, 136, 0.3);
+  background: rgba(69, 227, 164, 0.1);
+  border: 1px solid rgba(69, 227, 164, 0.3);
   border-radius: 20px;
   font-size: 12px;
   color: var(--accent);
@@ -238,7 +239,7 @@ const techArticles = computed<TechArticle[]>(() =>
   justify-content: space-between;
   align-items: center;
   padding-top: 15px;
-  border-top: 1px solid rgba(0, 255, 136, 0.2);
+  border-top: 1px solid rgba(69, 227, 164, 0.2);
 }
 
 .article-date {

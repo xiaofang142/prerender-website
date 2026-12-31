@@ -147,7 +147,7 @@ const devDeps = computed(
               <h4 class="responsibilities-title">{{ $t('techDoc.components.responsibilitiesTitle') }}</h4>
               <ul class="responsibilities-list">
                 <li v-for="(responsibility, respIndex) in component.responsibilities" :key="respIndex" class="responsibility-item">
-                  <span class="resp-bullet">▶</span>
+                  <span class="resp-bullet" aria-hidden="true">—</span>
                   <span class="resp-text">{{ responsibility }}</span>
                 </li>
               </ul>
@@ -185,7 +185,7 @@ const devDeps = computed(
             <h3 class="tech-stack-title">{{ card.title }}</h3>
             <ul class="tech-list">
               <li v-for="(tech, index) in card.items" :key="index" class="tech-item">
-                <span class="tech-icon">✅</span>
+                <span class="tech-icon" aria-hidden="true">✓</span>
                 <span class="tech-text">{{ tech }}</span>
               </li>
             </ul>
@@ -218,7 +218,7 @@ const devDeps = computed(
                 <h4 class="pros-cons-title">{{ $t('techDoc.deployment.prosLabel') }}</h4>
                 <ul class="pros-list">
                   <li v-for="(pro, proIndex) in option.pros" :key="proIndex" class="pro-item">
-                    <span class="pro-icon">✅</span>
+                    <span class="pro-icon" aria-hidden="true">✓</span>
                     <span class="pro-text">{{ pro }}</span>
                   </li>
                 </ul>
@@ -227,7 +227,7 @@ const devDeps = computed(
                 <h4 class="pros-cons-title">{{ $t('techDoc.deployment.consLabel') }}</h4>
                 <ul class="cons-list">
                   <li v-for="(con, conIndex) in option.cons" :key="conIndex" class="con-item">
-                    <span class="con-icon">❌</span>
+                    <span class="con-icon" aria-hidden="true">✕</span>
                     <span class="con-text">{{ con }}</span>
                   </li>
                 </ul>
@@ -237,7 +237,7 @@ const devDeps = computed(
               <h4 class="enhancements-title">{{ $t('techDoc.deployment.enhancementsTitle') }}</h4>
               <ul class="enhancements-list">
                 <li v-for="(enhancement, eIndex) in option.enhancements" :key="eIndex" class="enhancement-item">
-                  <span class="enhancement-bullet">⚡</span>
+                  <span class="enhancement-bullet" aria-hidden="true">+</span>
                   <span class="enhancement-text">{{ enhancement }}</span>
                 </li>
               </ul>

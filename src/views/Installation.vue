@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import AppIcon from '../components/AppIcon.vue'
 import { computed } from 'vue'
 
-const { t, tm } = useI18n()
+const { t, tm, rt } = useI18n()
 
 const INSTALL_CMD = 'curl -fsSL https://prerender.websitetool.cn/install.sh | bash'
 
@@ -26,13 +27,14 @@ const reqRows = computed(() =>
 
 const SCRIPTS = ['build.sh', 'install.sh', 'start.sh']
 
-const scriptRows = computed(() =>
-  SCRIPTS.map((script) => ({
+const scriptRows = computed(() => {
+  const rows = tm('installation.scripts.rows') as unknown as Record<string, { role: string; desc: string }>
+  return SCRIPTS.map((script) => ({
     script,
-    role: t(`installation.scripts.rows.${script}.role`),
-    desc: t(`installation.scripts.rows.${script}.desc`),
-  })),
-)
+    role: String(rt(rows[script]?.role ?? '')),
+    desc: String(rt(rows[script]?.desc ?? '')),
+  }))
+})
 
 const SVC_ACTIONS: { action: string; cmd: string }[] = [
   { action: 'start', cmd: './start.sh start' },
@@ -123,9 +125,12 @@ const verifyCards = computed(() => [
 <template>
   <div class="install-page">
     <!-- Hero -->
-    <section class="hero">
-      <h1 class="gradient-text">{{ $t('installation.hero.title') }}</h1>
-      <p class="subtitle">{{ $t('installation.hero.subtitle') }}</p>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">05 — Install</p>
+        <h1 class="page-title gradient-text">{{ $t('installation.hero.title') }}</h1>
+        <p class="page-subtitle">{{ $t('installation.hero.subtitle') }}</p>
+      </div>
     </section>
 
     <!-- One-Click Install -->
@@ -211,7 +216,7 @@ const verifyCards = computed(() => [
         <p class="section-desc">{{ $t('installation.services.subtitle') }}</p>
         <div class="svc-grid">
           <div v-for="a in svcActions" :key="a.action" class="svc-card">
-            <div class="svc-icon">▶️</div>
+            <div class="svc-icon"><AppIcon name="terminal" :size="20" /></div>
             <h4>{{ a.title }}</h4>
             <code>{{ a.cmd }}</code>
           </div>
@@ -286,44 +291,49 @@ const verifyCards = computed(() => [
 </template>
 
 <style scoped>
-.hero { padding: 60px 20px; text-align: center; }
-.hero h1 { font-size: 3rem; margin-bottom: 12px; }
-.subtitle { font-size: 1.2rem; color: var(--text-secondary); }
-
 .section { padding: 60px 0; }
-.section.dark { background: rgba(0,0,0,0.2); }
+.section.dark { background: rgba(5, 8, 12, 0.35); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
 
 .install-card {
-  max-width: 750px; margin: 0 auto 48px;
-  background: rgba(0,255,136,0.06); border: 1px solid var(--accent);
-  border-radius: 12px; padding: 32px;
+  max-width: 820px; margin: 0 auto 44px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0) 40%), var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: 16px; padding: 26px 28px;
 }
-.card-label { font-size: 0.85rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
-
+.card-label {
+  font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent);
+  text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 14px;
+}
 .command-box {
   display: flex; gap: 12px; align-items: center;
-  background: rgba(0,0,0,0.6); border-radius: 8px; padding: 16px 20px; margin-bottom: 16px;
+  background: var(--bg-inset); border: 1px solid var(--border-subtle);
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 16px;
 }
-.command-box code { flex: 1; min-width: 0; font-size: 1rem; color: var(--accent); font-family: var(--font-mono); word-break: break-all; }
+.command-box code {
+  flex: 1; min-width: 0; font-size: 0.82rem; color: var(--text-primary); background: none;
+  border: none; padding: 0; font-family: var(--font-mono); word-break: break-all;
+}
 .copy-btn {
-  background: var(--accent); color: #000; border: none;
-  padding: 8px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;
+  background: var(--accent); color: #04120c; border: none;
+  padding: 7px 15px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 0.8rem;
+  transition: background var(--transition-fast);
 }
-.copy-btn:hover { box-shadow: 0 0 15px var(--accent); }
+.copy-btn:hover { background: var(--accent-hover); }
 
 .auto-detect { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.auto-detect p { color: var(--text-secondary); font-size: 0.9rem; margin: 0; }
-.tag {
-  background: rgba(0,255,136,0.12); color: var(--accent);
-  padding: 4px 12px; border-radius: 4px; font-size: 0.85rem;
+.auto-detect p { color: var(--text-tertiary); font-size: 0.82rem; margin: 0; }
+.auto-detect .tag {
+  background: rgba(255,255,255,0.025); color: var(--text-secondary);
+  border: 1px solid var(--border-subtle); padding: 3px 10px; border-radius: 999px; font-size: 0.76rem;
 }
 
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 32px; }
-.step { display: flex; gap: 16px; align-items: flex-start; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--border-subtle); max-width: 1040px; margin-left: auto; margin-right: auto; }
+.step { display: flex; gap: 14px; align-items: flex-start; }
 .step-num {
-  width: 40px; height: 40px; min-width: 40px;
-  background: var(--accent); color: #000; font-weight: bold;
-  border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  width: 30px; height: 30px; min-width: 30px;
+  background: rgba(69,227,164,0.06); color: var(--accent); font-weight: 500;
+  border: 1px solid rgba(69,227,164,0.25); font-family: var(--font-mono);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.76rem;
 }
 .step h3 { font-size: 1.1rem; margin-bottom: 4px; }
 .step p { font-size: 0.9rem; color: var(--text-secondary); }
@@ -333,14 +343,14 @@ const verifyCards = computed(() => [
 .sub-title { font-size: 1.3rem; margin: 40px 0 20px; color: var(--text-primary); }
 
 .port-table { margin-bottom: 32px; }
-.port-row { display: grid; grid-template-columns: 120px 1fr 100px; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(0,255,136,0.12); }
+.port-row { display: grid; grid-template-columns: 120px 1fr 100px; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(69,227,164,0.12); }
 .port-row.header { color: var(--accent); font-weight: bold; border-bottom: 2px solid var(--accent); }
 .port { font-weight: bold; color: var(--accent); font-family: monospace; }
 .yes { color: #52c41a; }
 .no { color: var(--text-secondary); }
 
 .cmd-card {
-  background: rgba(0,0,0,0.5); border: 1px solid rgba(0,255,136,0.2);
+  background: rgba(0,0,0,0.5); border: 1px solid rgba(69,227,164,0.2);
   border-radius: 8px; padding: 20px; margin-bottom: 16px;
 }
 .cmd-card h4 { font-size: 1rem; margin-bottom: 12px; color: var(--accent); }
@@ -349,7 +359,7 @@ const verifyCards = computed(() => [
 
 .cloud-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .cloud-card {
-  background: rgba(26,26,46,0.8); border: 1px solid rgba(0,255,136,0.2);
+  background: rgba(26,26,46,0.8); border: 1px solid rgba(69,227,164,0.2);
   border-radius: 8px; padding: 20px; transition: all 0.3s;
 }
 .cloud-card:hover { border-color: var(--accent); }
@@ -359,14 +369,14 @@ const verifyCards = computed(() => [
 
 /* System Requirements */
 .req-table { max-width: 800px; margin: 0 auto; }
-.req-row { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(0,255,136,0.12); }
+.req-row { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(69,227,164,0.12); }
 .req-row.header { color: var(--accent); font-weight: bold; border-bottom: 2px solid var(--accent); }
 .req-label { font-weight: bold; color: var(--text-primary); }
 .req-rec { color: var(--accent); }
 
 /* Script System */
 .script-table { max-width: 800px; margin: 0 auto; }
-.script-row { display: grid; grid-template-columns: 120px 160px 1fr; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(0,255,136,0.12); }
+.script-row { display: grid; grid-template-columns: 120px 160px 1fr; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(69,227,164,0.12); }
 .script-row.header { color: var(--accent); font-weight: bold; border-bottom: 2px solid var(--accent); }
 .script-name { font-family: 'Courier New', monospace; color: var(--accent); font-weight: bold; }
 .script-role { color: var(--text-primary); }
@@ -377,7 +387,7 @@ const verifyCards = computed(() => [
 /* Service Management */
 .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 40px; }
 .svc-card {
-  background: rgba(26,26,46,0.8); border: 1px solid rgba(0,255,136,0.2);
+  background: rgba(26,26,46,0.8); border: 1px solid rgba(69,227,164,0.2);
   border-radius: 8px; padding: 24px 20px; text-align: center; transition: all 0.3s;
 }
 .svc-card:hover { border-color: var(--accent); transform: translateY(-2px); }
@@ -386,8 +396,9 @@ const verifyCards = computed(() => [
 .svc-card code { font-size: 0.85rem; color: var(--accent); background: rgba(0,0,0,0.4); padding: 6px 12px; border-radius: 4px; }
 
 @media (max-width: 768px) {
-  .command-box { flex-direction: column; }
-  .command-box code { text-align: center; }
+  .command-box { flex-direction: column; align-items: stretch; }
+  .command-box code { text-align: left; }
+  .steps { grid-template-columns: 1fr; gap: 18px; }
   .port-row { grid-template-columns: 1fr 1fr; font-size: 0.9rem; }
   .req-row { grid-template-columns: 1fr; font-size: 0.9rem; gap: 4px; }
   .req-row.header { display: none; }
