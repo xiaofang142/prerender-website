@@ -135,7 +135,7 @@
         "security": "✅ 完整OWASP防护",
         "rendering": "✅ 智能渲染预热",
         "gateway": "✅ 多站点代理",
-        "cost": "1 站点免费"
+        "cost": "MIT 开源，不限站点"
       },
       {
         "type": "纯WAF产品",
@@ -159,7 +159,7 @@
         "security": "⚠️ 基础防护",
         "rendering": "❌ 不支持",
         "gateway": "✅ 完整网关",
-        "cost": "1 站点免费"
+        "cost": "开源免费"
       },
       {
         "type": "商业云服务",
@@ -257,7 +257,7 @@
   },
   "cost": {
     "title": "成本对比",
-    "description": "Prerender Shield 单站点免费使用，显著降低企业长期运维成本",
+    "description": "Prerender Shield 全面开源免费、不限站点数量，显著降低企业长期运维成本",
     "headers": {
       "plan": "对比方案",
       "annualCost": "年化成本",

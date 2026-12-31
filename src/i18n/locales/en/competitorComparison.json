@@ -135,7 +135,7 @@
         "security": "✅ Full OWASP protection",
         "rendering": "✅ Smart rendering warm-up",
         "gateway": "✅ Multi-site proxy",
-        "cost": "1 站点免费"
+        "cost": "MIT open source, unlimited sites"
       },
       {
         "type": "Pure WAF products",
@@ -159,7 +159,7 @@
         "security": "⚠️ Basic protection",
         "rendering": "❌ Not supported",
         "gateway": "✅ Full gateway capabilities",
-        "cost": "1 站点免费"
+        "cost": "MIT open source, unlimited sites"
       },
       {
         "type": "Commercial cloud services",
