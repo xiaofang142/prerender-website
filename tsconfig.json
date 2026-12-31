@@ -25,7 +25,7 @@
         "src/*"
       ],
       "@prerender/design-tokens": [
-        "../../packages/design-tokens/src/main.ts"
+        "./packages/design-tokens/src/main.ts"
       ]
     }
   },
@@ -34,7 +34,7 @@
     "src/**/*.d.ts",
     "src/**/*.tsx",
     "src/**/*.vue",
-    "../../packages/design-tokens/src/index.ts"
+    "./packages/design-tokens/src/index.ts"
   ],
   "references": [
     {
