@@ -4,11 +4,20 @@
     "subtitle": "Every release ships its feature list on GitHub Releases, fully traceable."
   },
   "latest": "Latest release",
-  "version": "v3.2.0",
+  "version": "v3.2.1",
   "date": "2026-12-31",
   "githubButton": "View Release on GitHub",
   "installButton": "One-line Install",
   "sections": [
+    {
+      "title": "Stability & Quality (v3.2.1)",
+      "items": [
+        "Fixed WebSocket Hub broadcast concurrency hazards (write lock for slow-client removal; locked per-client channel subscriptions)",
+        "Fixed shared-reference data race in preheat task test mock; full -race suite passes",
+        "CI all green: Go Tests(-race) / Go Lint / Frontend Tests / E2E smoke gate / Build Binary",
+        "E2E gate rebuilt as a critical-path smoke suite (health → first-run admin login → site creation → WAF observe mode & punishment → API audit → browser login & new pages)"
+      ]
+    },
     {
       "title": "WAF & Security (v3.2.0)",
       "items": [
@@ -59,6 +68,7 @@
   ],
   "previousTitle": "Previous Releases",
   "previous": [
+    "v3.2.0 — 2026-12-31: IP punishment model, API audit, plugin extension, JSON body scanning, IPv6, semantic PoC, WAF benchmark",
     "v3.1.0 — 2026-12-31: WAF observe mode and configurable actions, render/cache/SEO upgrades, release pipeline",
     "v3.0.0 — 2026-06-10: Redis-only architecture, AES-256-GCM config encryption, 14 audit event types, multi-channel alerting, RBAC, Docker / K8s deployment, Prometheus metrics",
     "v2.x — 2026-01: WAF detector chain, Headless Chromium render pool, warmup and push, automatic SSL certificates"
